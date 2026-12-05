@@ -79,7 +79,7 @@ See the Greater Durban geographical master plan, road atlas and landmark documen
 | VEH-007 | Garages and storage | Selected safe locations store vehicles | P2 | Stored vehicle can be retrieved consistently | Deferred |
 | VEH-008 | Customisation | Limited visual and performance upgrades | P3 | Chosen upgrades are saved and visible | Deferred |
 | VEH-009 | Traffic mix | Streets contain a limited but believable mix of local vehicles | P1 | Traffic follows basic road direction and avoids obvious permanent gridlock | Planned |
-| VEH-010 | Public transport presence | Taxis, buses and selected public transport nodes support local identity | P1 | Transport appears in appropriate places and does not obstruct core play | Prototype |
+| VEH-010 | Public transport presence | Taxis, buses and selected public transport nodes support local identity | P1 | Route-based transport visits the four core areas, stops safely and does not obstruct core play | Prototype |
 | VEH-011 | Boats and specialist vehicles | Consider only where the map and story justify them | P3 | A clear gameplay purpose exists before development begins | Deferred |
 
 ## 6. NPCs, pedestrians and living-world behaviour
