@@ -247,3 +247,10 @@ Sprint 30 records the eThekwini Environmental Services Publisher layers for Rive
 Sprint 31 adds a standard-library GIS screening workflow that compares road line segments from the Sprint 22 GeoJSON with river line segments from the Sprint 30 GeoJSON. It writes a review queue containing source identifiers, names and candidate coordinates, plus a separate blank bridge registry for verified structures. The screening uses a local city-scale projection and is not a survey-grade coordinate transform.
 
 A geometric line crossing is not proof of a bridge. It may represent a bridge, culvert, ford, tunnel, grade-separated crossing, or source-data alignment error. No bridge locations, types, dimensions, deck elevations or clearances are assumed. The full road/river datasets must be downloaded, audited and screened using a reviewed origin; each candidate must then be checked against reliable imagery, elevation and other authoritative references before it is approved for the game. See [Sprint 31 – Greater Durban River Crossings and Bridge Foundation](SPRINT_31_GREATER_DURBAN_RIVER_CROSSINGS_AND_BRIDGES.md).
+
+
+## 19. Crossing evidence and verified structure register
+
+Sprint 32 adds a human-review process for the road/river intersection candidates. Reviewers classify each candidate as a bridge, culvert, ford, tunnel, causeway, another crossing type, or not a crossing. A verified record must include an evidence method, evidence URL, access date and reviewer. Source road/river identifiers and candidate coordinates are protected against accidental edits.
+
+Only valid records explicitly marked verified are exported to a GeoJSON point register. Rejected, pending and invalid records are excluded. The script records evidence references but does not independently authenticate them, inspect structure condition, infer dimensions or establish engineering suitability. No crossing has been verified yet, and the point register is not bridge-deck geometry. See [Sprint 32 – Greater Durban Crossing Verification](SPRINT_32_GREATER_DURBAN_CROSSING_VERIFICATION.md).
