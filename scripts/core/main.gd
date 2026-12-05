@@ -14,6 +14,7 @@ func _ready() -> void:
 	add_to_group("game_hud")
 	print("Project Mzansi: player, CBD block, vehicle and pedestrian systems loaded.")
 	print("Controls: WASD move, Shift run, Space jump, mouse look, E interact/vehicle.")
+	WantedSystem.wanted_message.connect(show_message)
 
 
 func _unhandled_input(event: InputEvent) -> void:
