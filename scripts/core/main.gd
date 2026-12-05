@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 		"PROJECT MZANSI  |  GREATER DURBAN PROTOTYPE\n"
 		+ "WASD Move   Shift Run   Space Jump\n"
 		+ "E Talk / Enter Vehicle   W/S Drive   A/D Steer\n"
-		+ "Speed: %.1f m/s   State: %s\n%s" % [horizontal_speed, floor_state, mission_manager.get_status_text()]
+		+ "Speed: %.1f m/s   State: %s   Cash: R%d\n%s" % [horizontal_speed, floor_state, GameState.money, mission_manager.get_status_text()]
 	)
 	if message_time_remaining > 0.0:
 		message_time_remaining -= delta
