@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Document version:** 1.9  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation, Sprint 22 GIS extraction and Sprint 23 graph-conversion prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -322,11 +322,25 @@ See [Sprint 21 – Police Road-Network Navigation](SPRINT_21_POLICE_ROAD_NETWORK
 
 See [Sprint 22 – Greater Durban GIS Road Import and Validation](SPRINT_22_GREATER_DURBAN_GIS_ROAD_IMPORT_AND_VALIDATION.md).
 
+## Sprint 23 – Greater Durban road graph conversion
+
+**Status:** Standard-library GeoJSON-to-game-graph converter committed. Actual dataset conversion, map QA, geographic calibration and Godot integration remain pending.
+
+- [x] Add a repeatable converter for LineString and MultiLineString road geometry.
+- [x] Require a reviewed WGS84 origin and document local game-space scale.
+- [x] Add configurable vertex snapping, duplicate-edge handling and road-name/source-ID preservation.
+- [x] Produce QA counts for connected components, isolated nodes and node degree.
+- [ ] Run Sprint 22 extraction and generate the full selected-area graph.
+- [ ] Review geometry, regional coverage, junctions, false joins and grade-separated crossings on a map.
+- [ ] Calibrate origin/scale against known landmarks and the world blockout.
+- [ ] Load the reviewed graph in Godot and migrate police/vehicle route consumers.
+
+See [Sprint 23 – Greater Durban Road Graph Conversion](SPRINT_23_GREATER_DURBAN_ROAD_GRAPH_CONVERSION.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 23 – Greater Durban road graph and map integration:** after Sprint 22's GeoJSON extraction and validation, build a routable graph and replace the provisional waypoint network.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
