@@ -8,6 +8,7 @@ config_version=5
 config/name="Project Mzansi"
 run/main_scene="res://scenes/core/main.tscn"
 config/description="An original South African open-world adventure game."
+config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]
 
