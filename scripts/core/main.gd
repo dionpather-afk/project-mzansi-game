@@ -18,6 +18,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_G:
+		if $PoliceResponse.try_comply():
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6 and OS.is_debug_build():
 		WantedSystem.report_incident(2, "Development test incident", "sprint19_test_witness", "Temporary Sprint 19 debug evidence")
 		get_viewport().set_input_as_handled()
