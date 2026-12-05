@@ -88,7 +88,8 @@ func _build_building_clusters(parent: Node3D, kind: int) -> void:
 			index += 1
 
 
-func _add_box(node_name: String, dimensions: Vector3, centre: Vector3, colour: Color, solid: bool, parent: Node3D = self) -> void:
+func _add_box(node_name: String, dimensions: Vector3, centre: Vector3, colour: Color, solid: bool, parent: Node3D = null) -> void:
+	var target_parent: Node3D = self if parent == null else parent
 	var mesh_instance := MeshInstance3D.new()
 	mesh_instance.name = node_name
 	var mesh := BoxMesh.new()
@@ -99,7 +100,7 @@ func _add_box(node_name: String, dimensions: Vector3, centre: Vector3, colour: C
 	material.roughness = 0.95
 	mesh_instance.material_override = material
 	mesh_instance.position = centre
-	parent.add_child(mesh_instance)
+	target_parent.add_child(mesh_instance)
 	if solid:
 		var body := StaticBody3D.new()
 		body.name = node_name + "_Collision"
@@ -109,4 +110,4 @@ func _add_box(node_name: String, dimensions: Vector3, centre: Vector3, colour: C
 		shape.size = dimensions
 		collision.shape = shape
 		body.add_child(collision)
-		parent.add_child(body)
+		target_parent.add_child(body)
