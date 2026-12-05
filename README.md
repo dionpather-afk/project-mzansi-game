@@ -67,6 +67,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 15 – Greater Durban landmarks](docs/SPRINT_15_DURBAN_REGIONAL_IDENTITY_AND_LANDMARKS.md)
 - [Sprint 16 – Living Greater Durban](docs/SPRINT_16_LIVING_GREATER_DURBAN.md)
 - [Sprint 17 – Durban Protagonist and Character Framework](docs/SPRINT_17_DURBAN_PROTAGONIST_AND_CHARACTER_FRAMEWORK.md)
+- [Sprint 18 – Police and Wanted Framework](docs/SPRINT_18_POLICE_AND_WANTED_FRAMEWORK.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
 - [Known issues and unverified work](docs/KNOWN_ISSUES.md)
@@ -75,7 +76,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 Durban protagonist framework committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic prototype committed. Sprint 12 remains reserved for full integration, testing and fixes.  
 **Repository:** Private.  
 **Release:** Not exported or published. Product Owner approval is required before distribution.
 
