@@ -114,9 +114,9 @@ See the Greater Durban geographical master plan, road atlas and landmark documen
 
 | ID | Feature | Required behaviour | Priority | Acceptance check | Initial status |
 |---|---|---|---|---|---|
-| LAW-001 | Witness/reporting | Certain events can be noticed and reported | P2 | A test event can create a valid report state | Deferred |
+| LAW-001 | Witness/reporting | Certain events can be noticed and reported | P2 | A test event can create a valid report state | Prototype |
 | LAW-002 | Wanted levels | Escalating six-level wanted design | P2 | Levels change according to documented game rules | Prototype |
-| LAW-003 | Pursuit | Police units can pursue the player using simplified driving AI | P2 | Pursuit starts, follows and ends in a test scenario | Deferred |
+| LAW-003 | Pursuit | Police units can pursue the player using simplified driving AI | P2 | Pursuit starts, follows and ends in a test scenario | Prototype |
 | LAW-004 | Search and escape | Losing direct sight does not automatically erase all consequences | P2 | Search/heat state behaves consistently after line of sight is broken | Prototype |
 | LAW-005 | Evidence and identification | Selected witnesses, clothing, vehicles or other evidence can affect lingering heat | P2 | Evidence is recorded and can be resolved by defined game rules | Prototype |
 | LAW-006 | Arrest outcome | Being caught creates a clear, fair gameplay consequence | P2 | Arrest resolves safely and restores a valid playable state | Deferred |
