@@ -1,6 +1,6 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.0  
+**Document version:** 1.1  
 **Status:** Initial planning baseline  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
@@ -16,8 +16,12 @@ Work in small, demonstrable steps. At the end of each sprint, review what works,
 - Verify that the proposed free tools can be installed and used.
 - Create a prioritised backlog and asset licence register.
 - Establish backup and change-control rules.
+- Confirm Greater Durban as the first complete world scope: CBD/beachfront, Cato Manor, KwaMashu and Umlazi.
+- Establish the geographical master plan and authoritative GIS/planning sources.
+- Identify the road, suburb, contour and transport layers needed for detailed mapping.
+- Record unverified geography and data-licensing questions.
 
-**Exit check:** The project is organised, the toolchain is verified and the first technical test can begin.
+**Exit check:** The project is organised, the toolchain is verified, the four-region Greater Durban scope is documented, and the first technical test can begin. Detailed GIS extraction remains a tracked task until completed.
 
 ## Sprint 1 – Game foundation
 
@@ -97,6 +101,17 @@ Work in small, demonstrable steps. At the end of each sprint, review what works,
 - Review third-party licences and credits.
 - Obtain Product Owner approval before any public upload or announcement.
 
+## Greater Durban world expansion after the vertical slice
+
+Once the CBD vertical slice proves the technology, build the wider world in this order:
+
+1. Cato Manor / Umkhumbane and its western connections.
+2. KwaMashu and its northern connections.
+3. Umlazi and its southern connections.
+4. Integrate and test all four regions as one Greater Durban world.
+
+This regional build sequence does not remove any of the four regions from the agreed first-world scope.
+
 ## Important planning limits
 
-This roadmap targets a first playable Durban experience, not a complete large-scale game. Sprint duration and feature scope may change after the first hardware and engine tests. Do not commit to a release date until the work has been measured.
+This roadmap targets a playable starting point and a staged path to a detailed Greater Durban world, not an immediate full-scale commercial production. Sprint duration and feature scope may change after the first hardware and engine tests. Do not commit to a release date until the work has been measured.
