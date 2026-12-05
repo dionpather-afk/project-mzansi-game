@@ -47,12 +47,15 @@ func handle_target(target: Node) -> void:
 		return
 	if mission_stage == 0 and target.target_id == "pickup":
 		mission_stage = 1
+		GameState.add_item("parcel", 1)
 		time_remaining = mission_time_limit
 		_show("Parcel collected. Deliver it to the marked community centre.")
 	elif mission_stage == 1 and target.target_id == "dropoff":
 		mission_stage = 2
 		mission_completed = true
-		_show("Delivery complete! You earned R%d." % reward_amount)
+		GameState.add_item("parcel", -1)
+		GameState.add_money(reward_amount)
+		_show("Delivery complete! R%d added to your balance." % reward_amount)
 
 
 func get_status_text() -> String:
@@ -68,11 +71,34 @@ func get_status_text() -> String:
 
 
 func retry_mission() -> void:
+	GameState.add_item("parcel", -1)
 	mission_stage = 0
 	time_remaining = 0.0
 	mission_failed = false
 	mission_completed = false
 	_show("Task restarted. Collect the parcel from the marked pickup point.")
+
+
+func get_save_data() -> Dictionary:
+	return {
+		"stage": mission_stage,
+		"time_remaining": time_remaining,
+		"failed": mission_failed,
+		"completed": mission_completed,
+		"reward": reward_amount,
+		"time_limit": mission_time_limit
+	}
+
+
+func load_save_data(data: Variant) -> void:
+	if typeof(data) != TYPE_DICTIONARY:
+		return
+	mission_stage = clampi(int(data.get("stage", 0)), 0, 2)
+	time_remaining = maxf(0.0, float(data.get("time_remaining", 0.0)))
+	mission_failed = bool(data.get("failed", false))
+	mission_completed = bool(data.get("completed", false))
+	reward_amount = maxi(0, int(data.get("reward", reward_amount)))
+	mission_time_limit = maxf(30.0, float(data.get("time_limit", mission_time_limit)))
 
 
 func _show(message: String) -> void:
