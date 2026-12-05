@@ -640,3 +640,19 @@ See [Sprint 39 – Greater Durban Road Network Route Planning](SPRINT_39_GREATER
 - [ ] Connect taxi/bus and general traffic vehicles to the road network in later work.
 
 See [Sprint 40 – Police Vehicle Road-Route Following](SPRINT_40_POLICE_VEHICLE_ROUTE_FOLLOWING.md).
+
+
+## Sprint 41 – Greater Durban minibus taxi route service
+
+**Status:** One route-based minibus taxi prototype committed. Godot runtime and real-world geography validation remain outstanding.
+
+- [x] Replace the short CBD shuttle with a repeating CBD–Cato Manor–CBD–KwaMashu–CBD–Umlazi service pattern.
+- [x] Request every leg from the shared road graph and use bounded route snapping.
+- [x] Follow road waypoints and retry after route failures instead of driving directly to a destination.
+- [x] Add named taxi/bus stop markers in all four core areas.
+- [x] Add stop dwell, overhead route status and abstract passenger counting.
+- [ ] Validate the complete route cycle, stop behaviour and failure/retry behaviour in Godot.
+- [ ] Replace provisional stop positions with geographically reviewed taxi ranks/stops after GIS calibration.
+- [ ] Add multiple vehicles, passenger AI, fares, timetables, traffic rules and realistic vehicle physics in later work.
+
+See [Sprint 41 – Greater Durban Minibus Taxi Route Service](SPRINT_41_GREATER_DURBAN_MINIBUS_TAXI_ROUTE_SERVICE.md).
