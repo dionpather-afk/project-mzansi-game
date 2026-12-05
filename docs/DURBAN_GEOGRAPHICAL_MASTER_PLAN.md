@@ -235,3 +235,8 @@ The municipal road layer schema and query capabilities have been checked, but th
 Sprint 29 establishes a terrain pipeline for the four-region Greater Durban world. The initial free global baseline candidate is USGS/NASA SRTM 1 Arc-Second Global (approximately 30 m). The source uses WGS84 horizontal datum and EGM96 vertical datum, with elevations in metres. It is a broad terrain reference, not a survey-grade bare-earth model. The planned processing path is QGIS reprojection to EPSG:32736 (WGS 84 / UTM zone 36S), clipping to a reviewed study boundary and export to ESRI ASCII Grid. The repository converter then creates heightfield tiles for Godot.
 
 No real terrain raster, verified UTM origin or final study boundary has yet been committed. Do not treat the current flat/provisional world blockout as geographically accurate. See [Sprint 29 – Greater Durban Terrain and Elevation](SPRINT_29_GREATER_DURBAN_TERRAIN_AND_ELEVATION.md).
+
+
+## 17. Rivers, coast and water references
+
+Sprint 30 records the eThekwini Environmental Services Publisher layers for Rivers (layer 7), Coastal Zone (layer 3), Coastal Erosion Line (layer 6) and Contours 2m (layer 2). The river layer is polyline geometry. Coastal erosion lines are not a surveyed shoreline, and coastal-zone polygons are not ocean-water polygons. The first game pipeline converts river centre-lines only; final water boundaries, banks, bridge crossings and coastline geometry require GIS review and alignment with the shared road/terrain coordinate origin. See [Sprint 30 – Greater Durban Water and Coast](SPRINT_30_GREATER_DURBAN_WATER_AND_COAST.md).
