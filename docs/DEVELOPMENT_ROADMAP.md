@@ -1,0 +1,102 @@
+# Project Mzansi – Development Roadmap
+
+**Document version:** 1.0  
+**Status:** Initial planning baseline  
+**Sprint duration:** One week is a planning assumption, not a fixed promise.
+
+## Delivery approach
+
+Work in small, demonstrable steps. At the end of each sprint, review what works, what failed, what remains and what should happen next. A milestone is not complete merely because files have been created.
+
+## Sprint 0 – Foundation
+
+- Confirm repository privacy and access.
+- Establish project documentation and working rules.
+- Confirm the development PC specifications and available storage.
+- Verify that the proposed free tools can be installed and used.
+- Create a prioritised backlog and asset licence register.
+- Establish backup and change-control rules.
+
+**Exit check:** The project is organised, the toolchain is verified and the first technical test can begin.
+
+## Sprint 1 – Game foundation
+
+- Create the Godot project.
+- Establish the initial folder and scene structure.
+- Add basic project settings and input actions.
+- Confirm the project opens and runs on the target PC.
+
+## Sprint 2 – Player
+
+- Create a temporary player character.
+- Implement walking, running and jumping as appropriate.
+- Add a usable camera.
+- Test movement and collision.
+
+## Sprint 3 – First Durban environment
+
+- Build a compact fictionalised CBD test area.
+- Add a small road, pavements, buildings and street props.
+- Add basic lighting and navigation space.
+- Check performance.
+
+## Sprint 4 – First vehicle
+
+- Add one original or properly licensed test vehicle.
+- Implement entry and exit.
+- Implement steering, acceleration and braking.
+- Add a basic driving camera.
+
+## Sprint 5 – Living world
+
+- Add a small number of pedestrians.
+- Add simple pedestrian movement and reactions.
+- Test basic traffic or local transport presence if performance allows.
+- Keep activity believable and respectful.
+
+## Sprint 6 – Interaction
+
+- Add interaction prompts.
+- Allow the player to speak to a character.
+- Add a simple dialogue flow.
+- Add interaction with at least one world object.
+
+## Sprint 7 – Mission system
+
+- Add mission start, objective tracking and completion.
+- Add failure/retry behaviour.
+- Add a basic reward.
+- Test mission state changes.
+
+## Sprint 8 – Opening story chapter
+
+- Introduce the main character and opening situation.
+- Add the first story characters and clues.
+- Add a meaningful player choice.
+- Record any consequence needed by later missions.
+
+## Sprint 9 – Economy and saving
+
+- Add basic money and inventory.
+- Connect mission rewards to the economy.
+- Implement save and load.
+- Test progress persistence after closing and reopening the game.
+
+## Sprint 10 – Polish and reliability
+
+- Improve controls, UI, audio and feedback.
+- Fix priority bugs.
+- Test performance and stability.
+- Prepare controller support where practical.
+
+## Sprint 11 – Demo preparation
+
+- Run a full test of the vertical slice.
+- Fix release-blocking issues.
+- Prepare a build and simple player instructions.
+- Review third-party licences and credits.
+- Obtain Product Owner approval before any public upload or announcement.
+
+## Important planning limits
+
+This roadmap targets a first playable Durban experience, not a complete large-scale game. Sprint duration and feature scope may change after the first hardware and engine tests. Do not commit to a release date until the work has been measured.
