@@ -124,17 +124,17 @@ Do not invent road names, junctions or direct connections. Confirm them against 
 
 ### Primary municipal sources
 
-1. **eThekwini cadastral and planning GIS service**  
-   https://gis.durban.gov.za/server/rest/services/WebViewers/EXT_Cadastral/MapServer  
-   Available layer groups include addressing, RIFSA roads, roads, road ownership, contours, suburb boundaries, wards, zoning, CBD districts and planning layers.
+1. **eThekwini external cadastral and planning GIS service**  
+   https://gis.durban.gov.za/server/rest/services/WebViewers/External_Cadastral_Services_Publisher/MapServer  
+   This current public-facing service lists Addressing layers (including RIFSA road classification, roads and road ownership), cadastral layers (including 2-metre contours and suburb polygons), planning layers, and a 2026 ward layer. Its road feature layer exposes fields such as road name, road type, alternate name, suburb, district, road status and length. The suburb layer exposes suburb and district names. These are promising source layers for the master map.
 
 2. **eThekwini Roads map service**  
    https://gis.durban.gov.za/server/rest/services/MapServices/Roads/MapServer  
-   Municipal road layer. Use it to validate road geometry and connections.
+   Municipal road feature layer. The published schema includes road name, road type, road label, alternate name, suburb, district, road status and length. Use it to validate road geometry and connections.
 
 3. **eThekwini 2026–2027 Spatial Development Framework and transport map**  
    https://gallery.durban.gov.za/uploads/0000/13/2026/06/03/ethekwini-2026-27-idp-may-2026.pdf  
-   Use for regional structure, transport hierarchy, urban nodes, land-use context and broad corridors. The 2026–2027 framework material is a planning reference and must not be mistaken for a surveyed property boundary.
+   Use for regional structure, transport hierarchy, urban nodes, land-use context and broad corridors. Council approved the draft 2026/27 framework for public consultation; treat it as a planning reference, not a final surveyed boundary or proof that every proposal has been adopted.
 
 4. **eThekwini Comprehensive Integrated Transport Plan 2024–2029**  
    https://economic.durban.gov.za/uploads/0000/6/2025/08/07/comprehensive-integrated-transport-plan-2024-2029.pdf  
@@ -154,14 +154,15 @@ Google Maps or satellite imagery may be used for visual research and orientation
 
 Before creating detailed game roads or neighbourhood boundaries:
 
-1. Open the municipal GIS services and identify the exact road, suburb, contour and transport layers.
-2. Confirm the coordinate reference system and data export options.
-3. Obtain or inspect the relevant Greater Durban data for the four agreed regions.
+1. Use the external cadastral service's road layer and suburb polygon layer as the first extraction targets; inspect the 2026 ward layer only as supporting administrative context.
+2. Confirm the coordinate reference system, layer freshness, query limits and data export options.
+3. Obtain or inspect the relevant Greater Durban road and suburb features for the four agreed regions.
 4. Check road continuity, junctions, bridges, rail crossings and major barriers.
 5. Cross-check suburb and township names against municipal planning documents.
 6. Create a simplified, game-ready road network while retaining recognisable geography.
-7. Record the source, date accessed, licence/usage conditions and any modifications.
-8. Have the Product Owner review the geographical layout before detailed environment production.
+7. Confirm permitted use with the data owner before redistributing derived municipal GIS data in a commercial game. A publicly viewable GIS service is not, by itself, proof of a licence for commercial reuse.
+8. Record the source, date accessed, licence/usage conditions and any modifications.
+9. Have the Product Owner review the geographical layout before detailed environment production.
 
 ## 9. Map and data deliverables
 
@@ -201,7 +202,7 @@ The geographical foundation is ready for implementation planning when:
 
 - eThekwini Municipality, Spatial Development Framework 2026–2027.
 - eThekwini Municipality, Comprehensive Integrated Transport Plan 2024–2029.
-- eThekwini Municipality, EXT_Cadastral GIS MapServer.
+- eThekwini Municipality, External Cadastral Services Publisher GIS MapServer (including Roads, Suburbs and Wards 2026 layers).
 - eThekwini Municipality, Roads GIS MapServer.
 - eThekwini Municipality, 2026–2027 planning map annexures.
 
