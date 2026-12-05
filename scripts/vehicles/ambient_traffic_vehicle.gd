@@ -6,6 +6,8 @@ class_name AmbientTrafficVehicle
 
 static var active_vehicles: Array = []
 
+const TRAFFIC_SIGNAL_APPROACH: Script = preload("res://scripts/vehicles/traffic_signal_approach.gd")
+
 var route_points := PackedVector3Array()
 var route_index := 0
 var travel_speed := 7.0
@@ -53,6 +55,7 @@ func _process(delta: float) -> void:
 	var desired_speed := _calculate_turn_speed(direction)
 	desired_speed = _apply_vehicle_spacing(direction, desired_speed)
 	desired_speed = _apply_pedestrian_safety(direction, desired_speed)
+	desired_speed = TRAFFIC_SIGNAL_APPROACH.calculate_safe_speed(get_tree(), global_position, direction, desired_speed, current_speed, acceleration_rate)
 	current_speed = move_toward(current_speed, desired_speed, acceleration_rate * delta)
 
 	var movement := minf(current_speed * delta, distance)
