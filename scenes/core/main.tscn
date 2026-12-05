@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/cities/durban/cbd/cbd_block.tscn" id="3_cbd"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/test_vehicle.tscn" id="4_vehicle"]
+[ext_resource type="PackedScene" path="res://scenes/characters/pedestrian.tscn" id="5_pedestrian"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -28,6 +29,15 @@ position = Vector3(0, 0, 0)
 [node name="TestVehicle" parent="." instance=ExtResource("4_vehicle")]
 position = Vector3(4, 0, 0)
 
+[node name="Pedestrian_A" parent="." instance=ExtResource("5_pedestrian")]
+position = Vector3(-9.5, 0.31, -42)
+
+[node name="Pedestrian_B" parent="." instance=ExtResource("5_pedestrian")]
+position = Vector3(9.5, 0.31, -18)
+
+[node name="Pedestrian_C" parent="." instance=ExtResource("5_pedestrian")]
+position = Vector3(-9.5, 0.31, 18)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="StatusLabel" type="Label" parent="CanvasLayer"]
@@ -37,4 +47,4 @@ offset_right = 1000.0
 offset_bottom = 220.0
 theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
 theme_override_font_sizes/font_size = 22
-text = "PROJECT MZANSI  |  SPRINT 4\nWASD Move   Shift Run   Space Jump\nE Enter/Exit Vehicle   W/S Drive   A/D Steer   Space Brake\nMouse Look   Esc Release/Capture Mouse"
+text = "PROJECT MZANSI  |  SPRINT 5\nWASD Move   Shift Run   Space Jump\nE Enter/Exit Vehicle   W/S Drive   A/D Steer   Space Brake\nMouse Look   Esc Release/Capture Mouse"
