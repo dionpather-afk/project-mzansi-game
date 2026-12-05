@@ -1,0 +1,208 @@
+# Project Mzansi – Greater Durban Geographical Master Plan
+
+**Document version:** 0.1  
+**Status:** Working planning baseline – boundaries and street-level routes still require GIS validation  
+**Project phase:** Sprint 0 – Foundation  
+**Geographical rule:** Complete and validate Greater Durban before planning another city.
+
+## 1. Purpose
+
+This document establishes the geographical scope for the first game world. The aim is a connected, believable and respectful fictionalised Greater Durban, informed by real geography, transport links, neighbourhood patterns, landmarks and everyday activity.
+
+The game must not feel like four disconnected maps. Durban CBD, Cato Manor, KwaMashu and Umlazi are parts of one wider urban region, connected by roads, public transport and daily movement.
+
+## 2. Agreed world scope
+
+The initial Greater Durban world includes all four areas below:
+
+1. **Durban CBD and beachfront** – the central city, harbour edge, beachfront and major civic/commercial spaces.
+2. **Cato Manor / Umkhumbane** – the western city-transition area, with its own neighbourhoods, community facilities and road connections.
+3. **KwaMashu** – the northern township region, including its relationship to Bridge City and surrounding northern communities.
+4. **Umlazi** – the southern township region, including its sections, local nodes, transport links and relationship to the wider southern urban area.
+
+These are all part of the intended world. Development may be staged, but none is being dropped from the geographical plan.
+
+## 3. Proposed build sequence
+
+The proposed production sequence is:
+
+1. **CBD and beachfront foundation:** establish the central road and street scale, city blocks, key landmarks and the first playable area.
+2. **Cato Manor / Umkhumbane:** build the western transition and connect it to the central city.
+3. **KwaMashu:** build the northern region and its connection to the CBD and northern transport corridor.
+4. **Umlazi:** build the southern region and its connection to the CBD and southern transport corridor.
+5. **Greater Durban integration:** validate continuous journeys, travel times, road hierarchy, public transport links, transitions and world performance.
+
+This is a development order, not a statement that the later regions are optional.
+
+## 4. Geographic planning principles
+
+- Use real-world geography as the reference for relative position, road direction, terrain, coastline, rivers and settlement patterns.
+- Preserve recognisable road connections and important public places where feasible.
+- Represent local areas with variety: residential streets, business nodes, schools, clinics, sports grounds, taxi ranks, rail stations, shops, community facilities, industrial edges, green spaces and ordinary homes.
+- Show everyday life and community identity. Do not reduce any township or neighbourhood to crime, poverty or a single stereotype.
+- Use fictional businesses, characters, signs and story events unless permission or an appropriate licence exists.
+- Design a coherent, playable interpretation rather than promising a centimetre-perfect replica of every building.
+- Keep the world modular so regions can be built, tested and loaded in manageable sections.
+
+## 5. Region planning checklist
+
+### 5.1 Durban CBD and beachfront
+
+Map and verify:
+- CBD street grid and major roads
+- City Hall and surrounding civic area
+- Warwick Junction and transport interchange
+- Durban Station and rail connections
+- Victoria Street Market area
+- Point / harbour edge and port-facing roads
+- North Beach, South Beach and beachfront promenade
+- Moses Mabhida Stadium and nearby sports precinct
+- Berea, Greyville, Musgrave, Morningside, Glenwood and Umbilo as adjoining urban areas where they help connect the playable map
+
+The exact playable boundary is to be defined using the municipal GIS and a scale/performance test.
+
+### 5.2 Cato Manor / Umkhumbane
+
+Treat Cato Manor as a diverse, connected urban area rather than a single uniform settlement. Confirm the actual suburb and neighbourhood extents from municipal GIS before drawing game boundaries.
+
+Investigate:
+- Cato Manor and Umkhumbane identity and history
+- Cato Crest, Wiggins, Bonela, Chesterville, Mayville and nearby neighbourhoods as candidate sub-areas; confirm official layer names and boundaries
+- Main connecting roads and links to Berea, Sherwood, Westville and the CBD
+- Community facilities, schools, clinics, libraries, sports grounds and local commercial nodes
+- Terrain, slopes, drainage and green/open-space areas
+
+### 5.3 KwaMashu
+
+Map the township together with its wider northern connections. Do not treat Bridge City as an isolated point; understand its relationship to KwaMashu and neighbouring communities.
+
+Investigate:
+- KwaMashu sections and their street network
+- Bridge City as a major mixed-use and transport node
+- KwaMashu rail stations and public transport connections
+- Links towards Inanda, Ntuzuma and Phoenix where they help explain the regional edge
+- Local shopping areas, schools, clinics, sports grounds, community facilities and open spaces
+- Main routes linking the northern area to Durban CBD
+
+### 5.4 Umlazi
+
+Umlazi must be represented as a large area with distinct sections and local nodes, not one generic township environment.
+
+Investigate:
+- Umlazi sections and their official names/boundaries
+- Umlazi Mega City / Glebe node
+- Umlazi-V and other established local nodes
+- KwaMnyandu and Mangosuthu University of Technology surroundings
+- Umlazi rail stations and public transport routes
+- Griffiths Mxenge Highway and other major connecting roads
+- Links to Isipingo, Mobeni and the wider southern urban area
+- Community facilities, schools, clinics, sports grounds, businesses and open spaces
+
+## 6. Connecting transport structure
+
+The regional plan must account for three broad movement directions:
+
+- **Central-west:** CBD and Berea towards Cato Manor and adjoining western areas.
+- **Central-north:** CBD towards KwaMashu and Bridge City.
+- **Central-south:** CBD towards Umlazi and the southern urban area.
+
+The eThekwini Comprehensive Integrated Transport Plan identifies the KwaMashu–Durban–Umlazi corridor as a major public transport connection. The municipal spatial framework also identifies key urban investment nodes and transport corridors. These are useful planning references; detailed road geometry and route continuity must still be extracted and checked in GIS.
+
+Road hierarchy to capture:
+- National routes
+- Metropolitan routes
+- Provincial routes
+- Local distributor roads
+- Neighbourhood streets and access roads
+- Rail corridors and stations
+- Bus/IRPTN corridors and taxi/public transport nodes
+- Pedestrian links, bridges and crossings where relevant
+
+Do not invent road names, junctions or direct connections. Confirm them against the municipal road layer and other reliable map data before implementation.
+
+## 7. GIS and reference data
+
+### Primary municipal sources
+
+1. **eThekwini cadastral and planning GIS service**  
+   https://gis.durban.gov.za/server/rest/services/WebViewers/EXT_Cadastral/MapServer  
+   Available layer groups include addressing, RIFSA roads, roads, road ownership, contours, suburb boundaries, wards, zoning, CBD districts and planning layers.
+
+2. **eThekwini Roads map service**  
+   https://gis.durban.gov.za/server/rest/services/MapServices/Roads/MapServer  
+   Municipal road layer. Use it to validate road geometry and connections.
+
+3. **eThekwini 2026–2027 Spatial Development Framework and transport map**  
+   https://gallery.durban.gov.za/uploads/0000/13/2026/06/03/ethekwini-2026-27-idp-may-2026.pdf  
+   Use for regional structure, transport hierarchy, urban nodes, land-use context and broad corridors. The 2026–2027 framework material is a planning reference and must not be mistaken for a surveyed property boundary.
+
+4. **eThekwini Comprehensive Integrated Transport Plan 2024–2029**  
+   https://economic.durban.gov.za/uploads/0000/6/2025/08/07/comprehensive-integrated-transport-plan-2024-2029.pdf  
+   Use for public transport corridors, rail and transport network context.
+
+5. **eThekwini planning document centre**  
+   https://planning.durban.gov.za/pages/government/documents?d=2026-2027+Annexure+15  
+   Includes current municipal map annexures such as environment, floodlines/rivers, existing land use, transport, densification corridors and the spatial development framework.
+
+### Supplementary sources
+
+OpenStreetMap may help with road and place-name cross-checking, subject to its Open Database Licence (ODbL), attribution and share-alike requirements. Record the source and licence before incorporating any data into the game.
+
+Google Maps or satellite imagery may be used for visual research and orientation only. Do not copy Google map tiles, imagery, labels or proprietary assets into the game.
+
+## 8. Required GIS validation work
+
+Before creating detailed game roads or neighbourhood boundaries:
+
+1. Open the municipal GIS services and identify the exact road, suburb, contour and transport layers.
+2. Confirm the coordinate reference system and data export options.
+3. Obtain or inspect the relevant Greater Durban data for the four agreed regions.
+4. Check road continuity, junctions, bridges, rail crossings and major barriers.
+5. Cross-check suburb and township names against municipal planning documents.
+6. Create a simplified, game-ready road network while retaining recognisable geography.
+7. Record the source, date accessed, licence/usage conditions and any modifications.
+8. Have the Product Owner review the geographical layout before detailed environment production.
+
+## 9. Map and data deliverables
+
+Sprint 0 geographical outputs:
+
+- Greater Durban overview map showing all four regions
+- Separate region maps for CBD/beachfront, Cato Manor, KwaMashu and Umlazi
+- Road hierarchy and key corridor map
+- Rail and public transport reference map
+- Neighbourhood/suburb boundary reference
+- Landmark and community-facility shortlist
+- GIS source and licence register
+- Open questions and unverified geography list
+
+A map is not approved as geographically accurate until its important roads, boundaries and connections have been checked against source data.
+
+## 10. Known limitations and decisions still required
+
+- Exact game-world outer boundary is not yet approved.
+- Exact neighbourhood boundaries and street-level road geometry have not yet been extracted and validated.
+- The full building footprint and terrain workflow is not yet selected.
+- Final map scale and playable driving distances must be tested against the development PC's performance limits.
+- The game will be a carefully constructed fictionalised interpretation, not a claim of a perfect one-to-one replica.
+
+## 11. Sprint 0 acceptance criteria
+
+The geographical foundation is ready for implementation planning when:
+
+- All four agreed regions appear on one Greater Durban overview.
+- The major road and transport corridors connecting them are mapped.
+- Important suburb boundaries and local nodes have been checked against municipal sources.
+- Every source dataset has a recorded licence/usage assessment.
+- Unverified items are clearly labelled rather than guessed.
+- The Product Owner has reviewed and approved the master layout.
+
+## 12. Reference notes
+
+- eThekwini Municipality, Spatial Development Framework 2026–2027.
+- eThekwini Municipality, Comprehensive Integrated Transport Plan 2024–2029.
+- eThekwini Municipality, EXT_Cadastral GIS MapServer.
+- eThekwini Municipality, Roads GIS MapServer.
+- eThekwini Municipality, 2026–2027 planning map annexures.
+
+This document is a working planning baseline. It is not a substitute for municipal survey data, legal boundary information or a final approved game map.
