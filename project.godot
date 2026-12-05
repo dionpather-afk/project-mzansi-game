@@ -83,6 +83,7 @@ load_game={
 GameState="*res://scripts/core/game_state.gd"
 CharacterRoster="*res://scripts/characters/character_roster.gd"
 WantedSystem="*res://scripts/police/wanted_system.gd"
+DurbanRoadNetwork="*res://scripts/world/durban/durban_road_network.gd"
 
 [rendering]
 
