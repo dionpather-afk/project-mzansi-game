@@ -33,6 +33,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			nearby_person.interact()
 			get_viewport().set_input_as_handled()
 			return
+		var nearby_target := get_tree().get_first_node_in_group("nearby_mission_target")
+		if nearby_target and nearby_target.has_method("interact"):
+			nearby_target.interact()
+			get_viewport().set_input_as_handled()
+			return
 
 	if event.is_action_pressed("pause"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
