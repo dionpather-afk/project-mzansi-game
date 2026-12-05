@@ -56,3 +56,6 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 
 
 - Sprint 34 adds an isolated procedural straight-bridge blockout script using built-in Godot box meshes and optional collision. It is not attached to any scene, has not been tested in Godot, and has not generated a real Durban bridge. Dimensions default to zero and must be supplied explicitly; support count/depth are blockout parameters, not engineering guidance. Bearing, elevation, span, bank geometry and road approaches still require verified data and calibration.
+
+
+- Sprint 35 adds an isolated bridge-road approach generator with explicit dimensions and elevations. It has not been run in Godot or connected to the bridge blockout, road graph or live world. The configured grade threshold is a prototype rejection guard, not an engineering or accessibility standard. Real road snapping, terrain conformity, curved approaches and verified elevations remain outstanding.
