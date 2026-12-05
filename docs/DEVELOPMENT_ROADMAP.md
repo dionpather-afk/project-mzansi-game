@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.3  
-**Status:** Active delivery roadmap – Sprint 1 local validation pending; Sprint 2 prototype scaffold started  
+**Document version:** 1.4  
+**Status:** Sprint 1 local validation pending; Sprint 2 prototype scaffold committed, local testing pending  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -49,8 +49,9 @@ The [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) is the pro
 - [x] Implement walking, running, jumping and gravity.
 - [x] Add a third-person spring-arm camera.
 - [x] Add a simple test arena with floor collision.
+- [x] Add mouse-look with pitch limits and mouse capture toggle.
 - [ ] Open and run the prototype in Godot on the target PC.
-- [ ] Test movement, jumping, camera follow and collision; fix any errors.
+- [ ] Test movement, jumping, mouse-look, camera follow and collision; fix any errors.
 
 See [Sprint 2 – Player Movement](SPRINT_2_PLAYER_MOVEMENT.md).
 
