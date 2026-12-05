@@ -256,17 +256,23 @@ func _spawn_region_pedestrians(region: Node3D, region_title: String) -> void:
 
 
 func _build_transport_stops() -> void:
-	for region_name in ["CatoManor", "Kwamashu", "Umlazi"]:
-		var region: Node3D = get_node(region_name)
+	var stop_definitions := [
+		{"node": ".", "title": "DURBAN CBD"},
+		{"node": "CatoManor", "title": "CATO MANOR"},
+		{"node": "Kwamashu", "title": "KWAMASHU / BRIDGE CITY"},
+		{"node": "Umlazi", "title": "UMLAZI"}
+	]
+	for definition: Dictionary in stop_definitions:
+		var region: Node3D = self if definition["node"] == "." else get_node(str(definition["node"]))
 		var stop := Node3D.new()
-		stop.name = "LocalTransportStop"
+		stop.name = "LocalTransportStop_" + str(definition["node"]).replace(".", "CBD")
 		stop.position = Vector3(10.0, 0.0, 0.0)
 		region.add_child(stop)
 		_add_box("Stop_Pole", Vector3(0.18, 2.8, 0.18), Vector3(0, 1.4, 0), Color(0.18, 0.22, 0.24), false, stop)
 		_add_box("Stop_Sign", Vector3(1.1, 0.75, 0.12), Vector3(0, 2.55, 0), Color(0.82, 0.72, 0.36), false, stop)
 		_add_box("Stop_Bench", Vector3(2.2, 0.45, 0.55), Vector3(1.2, 0.25, 1.8), Color(0.38, 0.34, 0.28), false, stop)
 		var label := Label3D.new()
-		label.text = "MINIBUS TAXI / BUS STOP"
+		label.text = str(definition["title"]) + " | TAXI / BUS STOP"
 		label.font_size = 20
 		label.outline_size = 5
 		label.position = Vector3(0, 3.2, 0)
@@ -277,7 +283,7 @@ func _build_transport_stops() -> void:
 func _build_moving_minibus_taxi() -> void:
 	_taxi_node = Node3D.new()
 	_taxi_node.name = "Prototype_Minibus_Taxi"
-	_taxi_node.global_position = TAXI_STOPS[0]["position"]
+	_taxi_node.position = TAXI_STOPS[0]["position"]
 	add_child(_taxi_node)
 	_add_box("Taxi_Body", Vector3(2.1, 1.35, 4.6), Vector3(0, 0.7, 0), Color(0.78, 0.78, 0.72), false, _taxi_node)
 	_add_box("Taxi_Roof", Vector3(1.85, 0.55, 2.5), Vector3(0, 1.6, -0.15), Color(0.25, 0.42, 0.58), false, _taxi_node)
