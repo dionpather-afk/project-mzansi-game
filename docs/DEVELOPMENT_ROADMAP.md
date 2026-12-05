@@ -499,3 +499,20 @@ No public upload, distribution or announcement without explicit Product Owner ap
 - [ ] Build only verified crossing structures into the game world in a later sprint.
 
 See [Sprint 31 – Greater Durban River Crossings and Bridge Foundation](SPRINT_31_GREATER_DURBAN_RIVER_CROSSINGS_AND_BRIDGES.md).
+
+
+## Sprint 32 – Greater Durban crossing verification system
+
+**Status:** Human-review template, controlled crossing classification, evidence validation and verified-only GeoJSON export committed. No candidate has been reviewed or approved yet.
+
+- [x] Generate a review template from Sprint 31 candidate records without overwriting an existing review.
+- [x] Support bridge, culvert, ford, tunnel, causeway, other crossing and not-a-crossing classifications.
+- [x] Require evidence method, evidence URL, access date and reviewer for verified records.
+- [x] Protect source IDs, road/river names and candidate coordinates from accidental edits.
+- [x] Export only valid records explicitly marked verified.
+- [x] Report rejected, pending and invalid records separately.
+- [ ] Run the workflow against actual Greater Durban road/river candidates.
+- [ ] Complete human verification for priority crossings in CBD/Point, Cato Manor, KwaMashu and Umlazi.
+- [ ] Approve verified crossing records for later game geometry preparation.
+
+See [Sprint 32 – Greater Durban Crossing Verification](SPRINT_32_GREATER_DURBAN_CROSSING_VERIFICATION.md).
