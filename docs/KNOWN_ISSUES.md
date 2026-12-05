@@ -25,6 +25,8 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 - The four agreed Greater Durban regions have a provisional connected-world blockout; road geometry, scale, terrain, landmarks and travel connections still need geographic and in-engine validation.
 - Commercial reuse permissions for municipal GIS-derived data require confirmation before incorporation.
 
+- Sprint 31 adds a road/river 2D intersection screening tool and blank bridge registry, but it has not been run against full downloaded datasets. Any output will be an unverified candidate only; no crossing is automatically classified as a bridge. Elevation, grade separation, culverts, fords, bridge dimensions and real-world structure verification remain outstanding.
+
 ## Gameplay
 
 - The Durban lead now has an original low-poly placeholder body and identity resource; final character artwork, clothing detail, animation, voice and biography are not complete.
