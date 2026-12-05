@@ -592,3 +592,19 @@ See [Sprint 36 – Greater Durban Bridge Terrain Alignment QA](SPRINT_36_GREATER
 - [ ] Review candidate nodes on maps and approve explicit connections.
 
 See [Sprint 37 – Greater Durban Road and Bridge Integration](SPRINT_37_GREATER_DURBAN_ROAD_BRIDGE_INTEGRATION.md).
+
+
+## Sprint 38 – Greater Durban explicit road and bridge connection registry
+
+**Status:** Empty registry schema and read-only validator committed. No actual Durban connection records have been approved or added.
+
+- [x] Add an empty connection registry without invented crossing IDs or coordinates.
+- [x] Require common reviewed origin, scale and coordinate method.
+- [x] Validate crossing IDs against verified crossing placements.
+- [x] Validate explicit start/end road node IDs against the generated road graph.
+- [x] Require source evidence, human approval, measured geometry and passing terrain-alignment review.
+- [x] Keep validation read-only; do not create graph edges or scene geometry.
+- [ ] Populate records only after actual GIS data and crossing evidence have been reviewed.
+- [ ] Run registry validation against generated data and review the QA report.
+
+See [Sprint 38 – Greater Durban Explicit Road and Bridge Connection Registry](SPRINT_38_GREATER_DURBAN_CONNECTION_REGISTRY.md).
