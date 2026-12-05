@@ -1,0 +1,20 @@
+{
+  "format": "project-mzansi-road-bridge-connection-registry-v1",
+  "registry_status": "template_only",
+  "coordinate_reference": {
+    "required_road_graph_format": "project-mzansi-road-graph-v1",
+    "required_crossing_placement_format": "project-mzansi-crossing-placement-v1",
+    "origin_wgs84": {
+      "longitude": null,
+      "latitude": null
+    },
+    "game_units_per_metre": null,
+    "coordinate_method": "local_equirectangular_spherical_radius_6371008_8m_x_east_z_south"
+  },
+  "connections": [],
+  "notes": [
+    "Empty starter registry. No Greater Durban crossing has been approved or connected by this file.",
+    "Only add a connection after the road graph, crossing placement, bridge dimensions, terrain alignment and source evidence have been reviewed.",
+    "Node IDs must be copied from the generated road graph. Never invent or infer them."
+  ]
+}
