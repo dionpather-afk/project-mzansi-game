@@ -1,12 +1,12 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.4  
-**Status:** Sprint 1 local validation pending; Sprint 2 prototype scaffold committed, local testing pending  
+**Document version:** 1.5  
+**Status:** Build-ahead approach approved; Sprint 1–3 implementation scaffolds in progress; full integration and local testing deferred until the planned sprint build is assembled  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
 
-Work in small, demonstrable steps. At the end of each sprint, review what works, what failed, what remains and what should happen next. A milestone is not complete merely because files have been created.
+Work in small, reviewable steps. Product Owner has approved a build-ahead sequence: continue implementing the planned sprints before the first full local play-test. Keep every sprint labelled as implemented-but-unverified until it is run in Godot. After the planned build is assembled, perform a dedicated integration, bug-fix and performance test pass. A milestone is not technically validated merely because files have been created.
 
 The [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) is the product checklist for feature scope, priorities and acceptance checks. Keep it updated as decisions are made. A planned feature is not a completed feature.
 
@@ -142,6 +142,6 @@ Once the CBD vertical slice proves the technology, build the wider world in this
 
 This regional build sequence does not remove any of the four regions from the agreed first-world scope.
 
-## Important planning limits
+## Deferred integration and test pass\n\nAt the Product Owner's direction, continue building through the planned sprints before the first full local test session. Do not describe any unrun feature as working or complete. Once the planned systems are assembled, carry out a dedicated integration pass covering project import, scene/resource references, scripts, controls, collisions, missions, vehicles, saving/loading, performance and bugs. Fix issues found before any demo or release.\n\n## Important planning limits
 
 This roadmap targets a playable starting point and a staged path to a detailed Greater Durban world, not an immediate full-scale commercial production. Sprint duration and feature scope may change after the first hardware and engine tests. Do not commit to a release date until the work has been measured.
