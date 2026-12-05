@@ -13,14 +13,15 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-EARTH_M_PER_DEG_LAT = 110540.0
-EARTH_M_PER_DEG_LON = 111320.0
+EARTH_RADIUS_M = 6371008.8
 ALLOWED_TYPES = {"bridge", "culvert", "ford", "tunnel", "causeway", "other_crossing"}
 
 
 def project(lon: float, lat: float, lon0: float, lat0: float) -> tuple[float, float]:
-    return ((lon - lon0) * EARTH_M_PER_DEG_LON * math.cos(math.radians(lat0)),
-            (lat - lat0) * EARTH_M_PER_DEG_LAT)
+    lat0_rad = math.radians(lat0)
+    east_m = EARTH_RADIUS_M * math.radians(lon - lon0) * math.cos(lat0_rad)
+    north_m = EARTH_RADIUS_M * math.radians(lat - lat0)
+    return east_m, north_m
 
 
 def finite_number(value, label: str, minimum: float = 0.0):
@@ -103,7 +104,7 @@ def main() -> int:
         "format": "project-mzansi-crossing-placement-v1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": str(args.verified),
-        "coordinate_method": "local_equirectangular_from_reviewed_wgs84_origin",
+        "coordinate_method": "local_equirectangular_spherical_radius_6371008_8m_x_east_z_south",
         "origin_wgs84": {"longitude": args.origin_lon, "latitude": args.origin_lat},
         "game_units_per_metre": args.game_units_per_metre,
         "placement_count": len(placements),
