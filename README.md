@@ -75,6 +75,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 23 – Greater Durban Road Graph Conversion](docs/SPRINT_23_GREATER_DURBAN_ROAD_GRAPH_CONVERSION.md)
 - [Sprint 24 – Generate and Inspect Greater Durban Road Data](docs/SPRINT_24_GENERATE_AND_INSPECT_GREATER_DURBAN_ROAD_DATA.md)
 - [Sprint 25 – GIS Graph Calibration and Godot Integration](docs/SPRINT_25_GIS_GRAPH_CALIBRATION_AND_GODOT_INTEGRATION.md)
+- [Sprint 26 – Greater Durban Road Connectivity QA](docs/SPRINT_26_GREATER_DURBAN_ROAD_CONNECTIVITY_QA.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
 - [Known issues and unverified work](docs/KNOWN_ISSUES.md)
@@ -83,7 +84,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation Sprint 22 GIS extraction-pipeline and Sprint 23 road-graph conversion and Sprint 24 GIS QA and Sprint 25 GIS runtime-loader prototypes committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation Sprint 22 GIS extraction-pipeline and Sprint 23 road-graph conversion and Sprint 24 GIS QA and Sprint 25 GIS runtime-loader and Sprint 26 road-connectivity QA prototypes committed. Sprint 12 remains reserved for full integration, testing and fixes.  
 **Repository:** Private.  
 **Release:** Not exported or published. Product Owner approval is required before distribution.
 
