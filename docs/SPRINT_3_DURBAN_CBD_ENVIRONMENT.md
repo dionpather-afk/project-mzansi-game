@@ -1,0 +1,39 @@
+# Project Mzansi – Sprint 3: First Durban CBD Environment
+
+**Status:** Initial procedural environment committed; local Godot validation and geographic review pending.
+
+## Goal
+
+Create the first small, lightweight, fictionalised city block to replace the empty test floor. This is an original low-poly block inspired by the broad urban form of Durban CBD, not a surveyed or exact reproduction of a real street.
+
+## Files
+
+- `scenes/cities/durban/cbd/cbd_block.tscn` – reusable environment scene.
+- `scripts/world/durban/cbd_block.gd` – creates roads, pavements, placeholder buildings, windows, road markings and street lamps.
+- `scenes/core/main.tscn` – loads the block as the current player test environment.
+
+## Current layout
+
+- One north-south road and one crossing road.
+- Raised pavements.
+- Eight simple building masses.
+- Basic windows, road markings and street lamps.
+- Static collision for the pavements and building masses.
+- No copied map tiles, photographs, logos or third-party models.
+
+## Accuracy warning
+
+All dimensions, placements and building shapes are temporary game-design placeholders. They are not claimed to match the measured position, height or footprint of any real Durban building or street. The Greater Durban geographical master plan and municipal GIS layers remain the reference for the next geography pass. Commercial reuse conditions for any external GIS data must be checked before derived data is incorporated.
+
+## Performance approach
+
+The block uses simple box meshes and materials with no high-resolution textures. It is intended as a small performance-conscious first environment for the target 8 GB laptop. Actual frame rate and stability must be measured on the Dell.
+
+## Validation still required
+
+- [ ] Open the project in Godot and confirm no parse or resource errors.
+- [ ] Confirm player can walk along the road and pavements.
+- [ ] Confirm building and pavement collisions.
+- [ ] Check camera behaviour near buildings.
+- [ ] Check frame rate on the target PC.
+- [ ] Compare the block's scale and orientation with the approved Durban map plan before replacing placeholders with geographically grounded geometry.
