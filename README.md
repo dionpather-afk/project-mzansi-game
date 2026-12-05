@@ -38,6 +38,7 @@ The project is designed to use free tools wherever practical. Check current lice
 
 ## Project documents
 - [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Master game features register](docs/MASTER_GAME_FEATURES_REGISTER.md)
 - [Character switching and wanted-system design](docs/CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md)
 - [Greater Durban geographical master plan](docs/DURBAN_GEOGRAPHICAL_MASTER_PLAN.md)
 - [Greater Durban road reference atlas](docs/DURBAN_ROAD_REFERENCE_ATLAS.md)
