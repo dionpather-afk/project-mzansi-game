@@ -58,7 +58,8 @@ func validate_terrain_contact() -> Dictionary:
 			continue
 
 		var expected_world_y := to_global(Vector3(xz.x, expected_y, xz.y)).y
-		var actual_world_y := (hit["position"] as Vector3).y
+		var hit_position: Vector3 = hit["position"]
+		var actual_world_y := hit_position.y
 		var difference := actual_world_y - expected_world_y
 		var within_tolerance := absf(difference) <= allowed_height_difference_m
 		if not within_tolerance:
