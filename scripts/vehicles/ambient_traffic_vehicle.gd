@@ -52,6 +52,7 @@ func _process(delta: float) -> void:
 	var direction := offset / distance
 	var desired_speed := _calculate_turn_speed(direction)
 	desired_speed = _apply_vehicle_spacing(direction, desired_speed)
+	desired_speed = _apply_pedestrian_safety(direction, desired_speed)
 	current_speed = move_toward(current_speed, desired_speed, acceleration_rate * delta)
 
 	var movement := minf(current_speed * delta, distance)
@@ -108,6 +109,37 @@ func _apply_vehicle_spacing(direction: Vector3, desired_speed: float) -> float:
 		speed_limit = minf(speed_limit, travel_speed * gap_factor)
 
 	return speed_limit
+
+
+func _apply_pedestrian_safety(direction: Vector3, desired_speed: float) -> float:
+	# Pedestrians are treated as vulnerable road users. This is a simple
+	# visual-prototype slowdown, not a full collision or traffic-law system.
+	var safe_speed := desired_speed
+	var detection_distance := 9.0
+	var stopping_distance := 1.8
+
+	for pedestrian in get_tree().get_nodes_in_group("pedestrians"):
+		if not is_instance_valid(pedestrian) or not pedestrian is Node3D:
+			continue
+
+		var offset: Vector3 = pedestrian.global_position - global_position
+		offset.y = 0.0
+		var ahead_distance := offset.dot(direction)
+		if ahead_distance <= 0.0 or ahead_distance >= detection_distance:
+			continue
+
+		var lateral_offset := offset - direction * ahead_distance
+		if lateral_offset.length() > 2.2:
+			continue
+
+		var clearance := clampf(
+			(ahead_distance - stopping_distance) / (detection_distance - stopping_distance),
+			0.0,
+			1.0
+		)
+		safe_speed = minf(safe_speed, travel_speed * clearance)
+
+	return safe_speed
 
 
 func _advance_waypoint() -> void:
