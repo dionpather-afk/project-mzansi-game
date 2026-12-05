@@ -87,8 +87,8 @@ def main():
                         max_slope = max(max_slope, abs(samples[r][c + 1] - value) / cell)
                     if r + 1 < len(samples):
                         max_slope = max(max_slope, abs(samples[r + 1][c] - value) / cell)
-            top_northing = yll + (nrows - 1 - row_start) * cell
-            tile_x = xll + col_start * cell - args.origin_easting
+            top_northing = yll + (nrows - row_start - 0.5) * cell
+            tile_x = xll + (col_start + 0.5) * cell - args.origin_easting
             tile_z = -(top_northing - args.origin_northing)
             name = f"terrain_r{row_start:06d}_c{col_start:06d}.json"
             payload = {
