@@ -427,6 +427,22 @@ See [Sprint 28 – Greater Durban Landmark Control Points](SPRINT_28_GREATER_DUR
 
 See [Sprint 29 – Greater Durban Terrain and Elevation](SPRINT_29_GREATER_DURBAN_TERRAIN_AND_ELEVATION.md).
 
+## Sprint 30 – Greater Durban rivers, coast and water foundation
+
+**Status:** Official eThekwini hydrology layers identified; source downloader, coordinate converter and Godot river-ribbon renderer committed. Actual source extraction, map review, alignment and Godot validation remain pending.
+
+- [x] Identify municipal Rivers, Coastal Zone and Coastal Erosion Line reference layers.
+- [x] Add a paginated source downloader with WGS84 GeoJSON output and metadata.
+- [x] Add a river centreline converter requiring the reviewed shared game origin and scale.
+- [x] Add a lightweight Godot ribbon renderer with optional collision disabled by default.
+- [ ] Download and inspect source features and metadata.
+- [ ] Review river routes, coastline references and crossings in all four Greater Durban regions.
+- [ ] Align water, roads, terrain and landmark control points.
+- [ ] Build reviewed water surfaces, banks and bridge structures in later integration work.
+- [ ] Test geometry, seams, collision and performance in Godot on the target Dell.
+
+See [Sprint 30 – Greater Durban Water and Coast](SPRINT_30_GREATER_DURBAN_WATER_AND_COAST.md).
+
 ## Next planned build stages
 
 The next geographical stages depend on real source-data processing rather than adding more placeholder map systems:
