@@ -9,6 +9,7 @@ var time_remaining: float = 0.0
 var reward_amount: int = 250
 var mission_failed: bool = false
 var mission_completed: bool = false
+var story_choice: String = ""
 
 
 func _ready() -> void:
@@ -29,6 +30,16 @@ func _process(delta: float) -> void:
 		if time_remaining <= 0.0:
 			mission_failed = true
 			_show("Delivery time expired. Press R to retry the task.")
+
+
+func apply_story_choice(choice: String) -> void:
+	story_choice = choice
+	if choice == "help_neighbour":
+		mission_time_limit = 240.0
+		reward_amount = 200
+	elif choice == "prioritise_delivery":
+		mission_time_limit = 150.0
+		reward_amount = 300
 
 
 func handle_target(target: Node) -> void:
