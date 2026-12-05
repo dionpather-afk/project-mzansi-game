@@ -35,6 +35,7 @@ The project is designed to use free tools wherever practical. Check current lice
 - [Greater Durban geographical master plan](docs/DURBAN_GEOGRAPHICAL_MASTER_PLAN.md)
 - [Greater Durban road reference atlas](docs/DURBAN_ROAD_REFERENCE_ATLAS.md)
 - [Greater Durban landmarks, businesses and visual reference atlas](docs/DURBAN_LANDMARKS_AND_BUSINESS_ATLAS.md)
+- [Greater Durban landmark map and priority road corridors](docs/DURBAN_LANDMARK_MAP_AND_PRIORITY_CORRIDORS.md)
 - [Technical architecture](docs/ARCHITECTURE.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Working rules and safety](docs/WORKING_RULES.md)
