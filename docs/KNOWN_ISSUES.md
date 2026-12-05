@@ -13,6 +13,7 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 - Sprint 23 adds a GeoJSON-to-game-graph converter, but it has not yet been run against the full dataset. Its vertex snapping does not detect every geometric crossing; bridge/overpass joins and disconnected components require map QA. The provisional Sprint 21 graph remains active.
 - Sprint 24 adds automated GeoJSON validation and an SVG overview preview, but neither has yet been run against the full selected-area extraction. Live service sampling confirms LineString and MultiLineString responses; complete data and visual QA are still pending.
 - Sprint 25 adds a Godot runtime loader for the Sprint 23 graph format with automatic fallback to the provisional network. The generated graph has not been created or loaded in Godot; calibration and engine validation remain pending.
+- Sprint 26 adds a read-only graph topology QA tool for components, isolated/dangling nodes, duplicate/invalid edges and long segments. It has not been run on a real calibrated Greater Durban graph; its warnings require map interpretation and do not prove roads are missing.
 - Sprint 20 uses simple obstacle-aware steering. Sprint 21 adds a provisional waypoint graph for the patrol vehicle only; officers still use direct steering. Full road-network navigation, geographic accuracy and a navigation mesh are not yet validated.
 
 ## Geography and environment
