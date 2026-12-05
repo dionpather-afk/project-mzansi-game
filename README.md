@@ -47,11 +47,12 @@ The project is designed to use free tools wherever practical. Check current lice
 - [Technical architecture](docs/ARCHITECTURE.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Sprint 1 – Game foundation](docs/SPRINT_1_GAME_FOUNDATION.md)
+- [Sprint 2 – Player movement prototype](docs/SPRINT_2_PLAYER_MOVEMENT.md)
 - [Working rules and safety](docs/WORKING_RULES.md)
 - [Third-party asset register](docs/ASSET_REGISTER.md)
 
 ## Current status
-**Phase:** Sprint 1 – Game foundation (project scaffold committed; local Godot launch test pending)  
+**Phase:** Sprint 1 local validation pending; Sprint 2 player prototype scaffold committed (local Godot test pending)  
 **Repository:** Private  
 **First target:** A playable Durban CBD vertical slice, designed as the starting point for the connected Greater Durban world.
 
