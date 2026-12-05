@@ -50,8 +50,7 @@ func _on_wanted_state_changed(stars: int, phase_name: String) -> void:
 		_hide_response()
 		return
 
-	if officers.is_empty():
-		_spawn_response(stars)
+	_spawn_response(stars)
 
 	if phase_name == "Reported":
 		WantedSystem.start_pursuit()
@@ -65,14 +64,15 @@ func _spawn_response(stars: int) -> void:
 		return
 
 	var officer_count := mini(3, maxi(1, stars))
-	for index in range(officer_count):
+	while officers.size() < officer_count:
+		var index := officers.size()
 		var officer := _create_officer()
 		officer.name = "Response_Officer_%02d" % (index + 1)
 		officer.global_position = player.global_position + Vector3(-8.0 + float(index) * 5.0, 0.0, -18.0 - float(index) * 3.0)
 		add_child(officer)
 		officers.append(officer)
 
-	if stars >= 2:
+	if stars >= 2 and not is_instance_valid(patrol_vehicle):
 		patrol_vehicle = _create_patrol_vehicle()
 		patrol_vehicle.name = "Police_Patrol_Vehicle"
 		patrol_vehicle.global_position = player.global_position + Vector3(0.0, 0.0, -30.0)
@@ -93,7 +93,7 @@ func _create_officer() -> CharacterBody3D:
 	officer.add_child(collision)
 
 	_add_mesh(officer, CapsuleMesh.new(), Vector3(0, 1.0, 0), uniform_material)
-	_add_mesh(officer, SphereMesh.new(), Vector3(0, 1.83, 0), skin_material)
+	_add_mesh(officer, SphereMesh.new(), Vector3(0, 1.83, 0), skin_material, Vector3(0.22, 0.22, 0.22))
 	_add_mesh(officer, BoxMesh.new(), Vector3(0, 1.08, -0.20), uniform_material, Vector3(0.34, 0.25, 0.12))
 	_add_mesh(officer, BoxMesh.new(), Vector3(0, 0.43, 0), trouser_material, Vector3(0.45, 0.76, 0.34))
 	_add_mesh(officer, BoxMesh.new(), Vector3(0, 1.98, 0), uniform_material, Vector3(0.42, 0.12, 0.42))
