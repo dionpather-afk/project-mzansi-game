@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds committed; Sprint 13 connected Greater Durban framework committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds committed; Sprint 13 connected Greater Durban framework and Sprint 14 municipal GIS pipeline documented; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -180,6 +180,21 @@ See [Sprint 12 – Integration Test Plan](INTEGRATION_TEST_PLAN.md).
 - [ ] Validate scene loading, collision, scale and performance during Sprint 12.
 
 See [Sprint 13 – Greater Durban World Framework](SPRINT_13_GREATER_DURBAN_WORLD_FRAMEWORK.md).
+
+## Sprint 14 – Durban GIS road data pipeline
+
+**Status:** Official municipal source and safe ingestion requirements documented; geometry export and CRS validation outstanding.
+
+- [x] Identify the eThekwini Roads feature layer and query endpoint.
+- [x] Record available road attributes, formats and pagination limit.
+- [x] Record that the layer reports an unknown spatial reference (WKID 0).
+- [x] Define a source-preserving extraction and validation workflow.
+- [ ] Export the actual road geometry.
+- [ ] Confirm coordinate reference system, datum and axis order.
+- [ ] Validate known intersections and control points.
+- [ ] Convert to documented game coordinates and replace provisional roads.
+
+See [Sprint 14 – Durban GIS Road Data Pipeline](SPRINT_14_GIS_ROAD_DATA_PIPELINE.md).
 
 ## Next planned build stages
 
