@@ -79,18 +79,18 @@ See the Greater Durban geographical master plan, road atlas and landmark documen
 | VEH-007 | Garages and storage | Selected safe locations store vehicles | P2 | Stored vehicle can be retrieved consistently | Deferred |
 | VEH-008 | Customisation | Limited visual and performance upgrades | P3 | Chosen upgrades are saved and visible | Deferred |
 | VEH-009 | Traffic mix | Streets contain a limited but believable mix of local vehicles | P1 | Traffic follows basic road direction and avoids obvious permanent gridlock | Planned |
-| VEH-010 | Public transport presence | Taxis, buses and selected public transport nodes support local identity | P1 | Transport appears in appropriate places and does not obstruct core play | Planned |
+| VEH-010 | Public transport presence | Taxis, buses and selected public transport nodes support local identity | P1 | Transport appears in appropriate places and does not obstruct core play | Prototype |
 | VEH-011 | Boats and specialist vehicles | Consider only where the map and story justify them | P3 | A clear gameplay purpose exists before development begins | Deferred |
 
 ## 6. NPCs, pedestrians and living-world behaviour
 
 | ID | Feature | Required behaviour | Priority | Acceptance check | Initial status |
 |---|---|---|---|---|---|
-| NPC-001 | Pedestrian presence | People populate appropriate streets and public areas | P0 | NPCs spawn, move and despawn without severe performance drops | Planned |
-| NPC-002 | Basic pedestrian movement | NPCs use walkable paths and avoid simple obstacles | P0 | NPCs do not routinely walk through walls or remain stuck | Planned |
+| NPC-001 | Pedestrian presence | People populate appropriate streets and public areas | P0 | NPCs spawn, move and despawn without severe performance drops | Prototype |
+| NPC-002 | Basic pedestrian movement | NPCs use walkable paths and avoid simple obstacles | P0 | NPCs do not routinely walk through walls or remain stuck | Prototype |
 | NPC-003 | Reactions | NPCs can notice and react to nearby player actions | P1 | At least a small set of clear, appropriate reactions works | Planned |
 | NPC-004 | Daily routines | Selected NPCs follow simple schedules | P2 | NPCs can change location/activity by time or schedule | Deferred |
-| NPC-005 | Local variety | NPC appearance, clothing and behaviour vary by place and role without caricature | P1 | Variety feels grounded and respectful | Planned |
+| NPC-005 | Local variety | NPC appearance, clothing and behaviour vary by place and role without caricature | P1 | Variety feels grounded and respectful | Prototype |
 | NPC-006 | Dialogue | Selected characters can speak to the player | P0 | Dialogue starts, advances and ends correctly | Planned |
 | NPC-007 | Crowd management | Population density adapts to available hardware and location | P1 | Frame rate remains within the agreed test target | Planned |
 | NPC-008 | Social world activity | Selected public spaces show appropriate everyday activity | P2 | Activities add life without overwhelming the player or hardware | Deferred |
