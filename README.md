@@ -64,6 +64,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 12 – Integration test plan](docs/INTEGRATION_TEST_PLAN.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
+- [Known issues and unverified work](docs/KNOWN_ISSUES.md)
 - [Working rules and safety](docs/WORKING_RULES.md)
 - [Third-party asset register](docs/ASSET_REGISTER.md)
 
