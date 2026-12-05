@@ -108,24 +108,129 @@ func _build_landmarks() -> void:
 
 
 var _taxi_node: Node3D
-var _taxi_route: Array[Vector3] = [Vector3(0, 0.08, -54), Vector3(0, 0.08, 54)]
-var _taxi_target_index: int = 1
+var _taxi_status_label: Label3D
+var _taxi_route := PackedVector3Array()
+var _taxi_route_index := 0
+var _taxi_current_stop := 0
+var _taxi_destination_stop := 1
+var _taxi_dwell_remaining := 0.0
+var _taxi_retry_remaining := 0.0
+var _taxi_passengers := 0
+var _taxi_route_status := "Starting"
+const TAXI_SPEED := 6.5
+const TAXI_STOP_RADIUS := 2.5
+const TAXI_MAX_PASSENGERS := 8
+const TAXI_DWELL_SECONDS := 3.0
+const TAXI_ROUTE_SNAP_LIMIT := 65.0
+const TAXI_STOPS := [
+	{"name": "Durban CBD", "position": Vector3(10, 0.2, 0)},
+	{"name": "Cato Manor", "position": Vector3(-240, 0.2, 0)},
+	{"name": "Durban CBD", "position": Vector3(10, 0.2, 0)},
+	{"name": "KwaMashu / Bridge City", "position": Vector3(10, 0.2, -330)},
+	{"name": "Durban CBD", "position": Vector3(10, 0.2, 0)},
+	{"name": "Umlazi", "position": Vector3(10, 0.2, 330)}
+]
 const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/characters/pedestrian.tscn")
 
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(_taxi_node):
 		return
-	var target: Vector3 = _taxi_route[_taxi_target_index]
-	var offset := target - _taxi_node.position
-	if offset.length() < 1.8:
-		_taxi_target_index = 0 if _taxi_target_index == 1 else 1
-		target = _taxi_route[_taxi_target_index]
-		offset = target - _taxi_node.position
-	var direction := offset.normalized()
-	_taxi_node.position += direction * 7.0 * delta
+
+	if _taxi_dwell_remaining > 0.0:
+		_taxi_dwell_remaining = maxf(0.0, _taxi_dwell_remaining - delta)
+		if _taxi_dwell_remaining <= 0.0:
+			_depart_taxi_stop()
+		return
+
+	if _taxi_route.is_empty():
+		_taxi_retry_remaining -= delta
+		if _taxi_retry_remaining <= 0.0:
+			_start_taxi_leg()
+		return
+
+	while _taxi_route_index < _taxi_route.size():
+		var waypoint := _taxi_route[_taxi_route_index]
+		var flat_distance := Vector2(
+			waypoint.x - _taxi_node.global_position.x,
+			waypoint.z - _taxi_node.global_position.z
+		).length()
+		if flat_distance <= TAXI_STOP_RADIUS:
+			_taxi_route_index += 1
+		else:
+			break
+
+	if _taxi_route_index >= _taxi_route.size():
+		_arrive_at_taxi_stop()
+		return
+
+	var target := _taxi_route[_taxi_route_index]
+	var offset := target - _taxi_node.global_position
+	offset.y = 0.0
+	var distance := offset.length()
+	if distance <= 0.05:
+		return
+
+	var direction := offset / distance
+	var movement := minf(TAXI_SPEED * delta, distance)
+	_taxi_node.global_position += direction * movement
 	if direction.length_squared() > 0.01:
-		_taxi_node.rotation.y = atan2(-direction.x, -direction.z)
+		var desired_yaw := atan2(-direction.x, -direction.z)
+		_taxi_node.rotation.y = lerp_angle(_taxi_node.rotation.y, desired_yaw, clampf(5.0 * delta, 0.0, 1.0))
+
+
+func _start_taxi_leg() -> void:
+	if not is_instance_valid(_taxi_node):
+		return
+	var destination: Dictionary = TAXI_STOPS[_taxi_destination_stop]
+	var result: Dictionary = DurbanRoadNetwork.get_route_details(
+		_taxi_node.global_position,
+		destination["position"],
+		TAXI_ROUTE_SNAP_LIMIT
+	)
+	if not result.get("success", false):
+		_taxi_route_status = "Route unavailable"
+		_update_taxi_status()
+		_taxi_retry_remaining = 5.0
+		return
+
+	_taxi_route = result.get("path", PackedVector3Array())
+	_taxi_route_index = 0
+	_taxi_route_status = "To " + str(destination["name"])
+	_update_taxi_status()
+	if _taxi_route.is_empty():
+		_arrive_at_taxi_stop()
+
+
+func _arrive_at_taxi_stop() -> void:
+	_taxi_route = PackedVector3Array()
+	_taxi_route_index = 0
+	_taxi_current_stop = _taxi_destination_stop
+
+	# Lightweight passenger accounting: passengers leave at each stop and
+	# waiting passengers board. No unsupported claim of animated boarding.
+	if _taxi_current_stop == 0 or _taxi_current_stop == 2 or _taxi_current_stop == 4:
+		_taxi_passengers = 0
+	else:
+		_taxi_passengers = maxi(0, _taxi_passengers - 2)
+		_taxi_passengers = mini(TAXI_MAX_PASSENGERS, _taxi_passengers + 3)
+
+	_taxi_route_status = "At " + str(TAXI_STOPS[_taxi_current_stop]["name"])
+	_update_taxi_status()
+	_taxi_dwell_remaining = TAXI_DWELL_SECONDS
+
+
+func _depart_taxi_stop() -> void:
+	_taxi_destination_stop = (_taxi_current_stop + 1) % TAXI_STOPS.size()
+	_start_taxi_leg()
+
+
+func _update_taxi_status() -> void:
+	if not is_instance_valid(_taxi_status_label):
+		return
+	_taxi_status_label.text = "MINIBUS TAXI | %s | %d/%d" % [
+		_taxi_route_status, _taxi_passengers, TAXI_MAX_PASSENGERS
+	]
 
 
 func _build_daily_life() -> void:
@@ -161,7 +266,7 @@ func _build_transport_stops() -> void:
 		_add_box("Stop_Sign", Vector3(1.1, 0.75, 0.12), Vector3(0, 2.55, 0), Color(0.82, 0.72, 0.36), false, stop)
 		_add_box("Stop_Bench", Vector3(2.2, 0.45, 0.55), Vector3(1.2, 0.25, 1.8), Color(0.38, 0.34, 0.28), false, stop)
 		var label := Label3D.new()
-		label.text = "TAXI / BUS STOP"
+		label.text = "MINIBUS TAXI / BUS STOP"
 		label.font_size = 20
 		label.outline_size = 5
 		label.position = Vector3(0, 3.2, 0)
@@ -172,7 +277,7 @@ func _build_transport_stops() -> void:
 func _build_moving_minibus_taxi() -> void:
 	_taxi_node = Node3D.new()
 	_taxi_node.name = "Prototype_Minibus_Taxi"
-	_taxi_node.position = _taxi_route[0]
+	_taxi_node.global_position = TAXI_STOPS[0]["position"]
 	add_child(_taxi_node)
 	_add_box("Taxi_Body", Vector3(2.1, 1.35, 4.6), Vector3(0, 0.7, 0), Color(0.78, 0.78, 0.72), false, _taxi_node)
 	_add_box("Taxi_Roof", Vector3(1.85, 0.55, 2.5), Vector3(0, 1.6, -0.15), Color(0.25, 0.42, 0.58), false, _taxi_node)
@@ -192,6 +297,15 @@ func _build_moving_minibus_taxi() -> void:
 			wheel.material_override = material
 			_taxi_node.add_child(wheel)
 	_add_box("Taxi_Windscreen", Vector3(1.6, 0.65, 0.08), Vector3(0, 1.15, -2.32), Color(0.18, 0.3, 0.38), false, _taxi_node)
+	_taxi_status_label = Label3D.new()
+	_taxi_status_label.name = "Taxi_Route_Status"
+	_taxi_status_label.text = "MINIBUS TAXI | Starting | 0/8"
+	_taxi_status_label.font_size = 15
+	_taxi_status_label.outline_size = 4
+	_taxi_status_label.position = Vector3(0, 2.65, 0)
+	_taxi_status_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_taxi_node.add_child(_taxi_status_label)
+	_start_taxi_leg()
 
 
 func _add_civic_hall(parent: Node3D, origin: Vector3, title_text: String) -> void:
