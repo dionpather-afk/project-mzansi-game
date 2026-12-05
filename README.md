@@ -9,6 +9,11 @@ These four regions are all part of the agreed initial world. They will be develo
 
 The game takes inspiration from the broad freedom and systemic gameplay of the open-world genre, but it will use original characters, stories, locations, missions, dialogue, art, audio and designs. It is not a remake or copy of an existing game.
 
+## Long-term protagonist design
+The planned main cast has three regionally rooted protagonists: a black South African Zulu man from Durban, a Coloured South African man from Cape Town, and a white South African man from Gauteng. Character switching, story restrictions, independent character routines and a layered wanted/police-response system are recorded as long-term requirements. These systems are not part of Sprint 0 or the first vertical slice.
+
+See [Character switching and wanted-system design](docs/CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md).
+
 ## First milestone
 Build a small, polished PC vertical slice containing:
 - A compact fictionalised Durban CBD environment
@@ -32,6 +37,7 @@ The project is designed to use free tools wherever practical. Check current lice
 
 ## Project documents
 - [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Character switching and wanted-system design](docs/CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md)
 - [Greater Durban geographical master plan](docs/DURBAN_GEOGRAPHICAL_MASTER_PLAN.md)
 - [Greater Durban road reference atlas](docs/DURBAN_ROAD_REFERENCE_ATLAS.md)
 - [Greater Durban landmarks, businesses and visual reference atlas](docs/DURBAN_LANDMARKS_AND_BUSINESS_ATLAS.md)
