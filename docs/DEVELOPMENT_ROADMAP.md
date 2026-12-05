@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response and Sprint 20 police-reaction prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -274,11 +274,28 @@ See [Sprint 18 – Police and Wanted Framework](SPRINT_18_POLICE_AND_WANTED_FRAM
 
 See [Sprint 19 – Visible Police Response](SPRINT_19_VISIBLE_POLICE_RESPONSE.md).
 
+## Sprint 20 – Police navigation and player reactions
+
+**Status:** Obstacle-aware pursuit steering, officer line-of-sight checks, police warnings, G-key compliance and a basic arrest outcome with a fictional in-game fine committed; local Godot validation pending.
+
+- [x] Add lightweight obstacle raycasts for officers and the patrol vehicle.
+- [x] Add simple steering adjustments around detected obstacles.
+- [x] Add officer line-of-sight checks.
+- [x] Warn the player when an officer is close and has a clear view.
+- [x] Add G-key compliance when close to responding officers.
+- [x] Add a short capture window and automatic arrest resolution if the player does not comply.
+- [x] Clear immediate wanted stars after arrest while preserving evidence and lingering heat.
+- [x] Apply a fictional R200 in-game fine, limited to available cash.
+- [ ] Validate obstacle avoidance, line of sight, compliance, arrest, save/load and performance in Godot.
+- [ ] Build full road-network navigation only after the Greater Durban road graph is validated.
+
+See [Sprint 20 – Police Navigation and Player Reactions](SPRINT_20_POLICE_NAVIGATION_AND_PLAYER_REACTIONS.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 20 – Police navigation and player reactions:** improve road-aware pursuit, obstacle avoidance, detection, warning and fair arrest outcomes.
+- **Sprint 21 – Police road-network navigation:** connect response units to a validated Greater Durban road graph, then test junctions, route choices and traffic-aware pursuit.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
