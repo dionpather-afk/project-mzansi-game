@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist and Sprint 18 wanted-system frameworks committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -257,11 +257,28 @@ See [Sprint 17 – Durban Protagonist and Character Framework](SPRINT_17_DURBAN_
 
 See [Sprint 18 – Police and Wanted Framework](SPRINT_18_POLICE_AND_WANTED_FRAMEWORK.md).
 
+## Sprint 19 – Visible police response prototype
+
+**Status:** Original low-poly officers, patrol vehicle placeholder, wanted-state response connection, direct pursuit steering, search-state reacquisition and debug-only F6 test trigger committed; local Godot validation pending.
+
+- [x] Add a police response controller to the main game scene.
+- [x] Add original low-poly officer placeholders and one patrol vehicle placeholder.
+- [x] Spawn visible response when an incident is reported.
+- [x] Scale the visible response up to three officers as wanted level rises.
+- [x] Add direct-steering officer and patrol-vehicle pursuit prototypes.
+- [x] Add a short search grace period and reacquisition near the last-known position.
+- [x] Remove response visuals when wanted status clears.
+- [x] Add debug-only F6 test incident trigger.
+- [ ] Validate scene loading, officer movement, vehicle movement, search/reacquisition and clearing in Godot.
+- [ ] Replace direct steering with road-aware navigation and add arrest/interaction behaviour in later stages.
+
+See [Sprint 19 – Visible Police Response](SPRINT_19_VISIBLE_POLICE_RESPONSE.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 19 – Visible police response prototype:** introduce original police character/vehicle placeholders and connect them to the wanted-state framework.
+- **Sprint 20 – Police navigation and player reactions:** improve road-aware pursuit, obstacle avoidance, detection, warning and fair arrest outcomes.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
