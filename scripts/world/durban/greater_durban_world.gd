@@ -23,6 +23,7 @@ const REGION_DATA := [
 func _ready() -> void:
 	_build_corridors()
 	_build_region_nodes()
+	_build_landmarks()
 
 
 func _build_corridors() -> void:
@@ -95,7 +96,7 @@ func _build_landmarks() -> void:
 	_add_stadium_arch(self, Vector3(105, 0, 30), "Moses Mabhida Stadium")
 	_add_waterfront_complex(self, Vector3(155, 0, 75), "uShaka Marine World")
 
-	var cato: Node3D = get_node("Cato_Manor")
+	var cato: Node3D = get_node("CatoManor")
 	_add_heritage_centre(cato, Vector3(75, 0, -45), "Cato Manor Heritage Centre")
 
 	var kwamashu: Node3D = get_node("Kwamashu")
