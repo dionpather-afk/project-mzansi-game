@@ -22,8 +22,8 @@ func _ready() -> void:
 
 
 func _build_roads() -> void:
-	_box(self, "MainStreet", Vector3(14.0, 0.12, 130.0), Vector3(0, 0.02, 0), ROAD_DARK, false)
-	_box(self, "CrossStreet", Vector3(110.0, 0.12, 14.0), Vector3(0, 0.025, 0), ROAD_DARK, false)
+	_box(self, "MainStreet", Vector3(14.0, 0.12, 130.0), Vector3(0, 0.02, 0), ROAD_DARK, true)
+	_box(self, "CrossStreet", Vector3(110.0, 0.12, 14.0), Vector3(0, 0.025, 0), ROAD_DARK, true)
 
 	# Raised pavements on both sides of the north-south street.
 	for side in [-1.0, 1.0]:
