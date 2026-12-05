@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.3  
-**Status:** Active delivery roadmap – Sprint 1 in progress  
+**Status:** Active delivery roadmap – Sprint 1 local validation pending; Sprint 2 prototype scaffold started  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -43,10 +43,16 @@ The [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) is the pro
 
 ## Sprint 2 – Player
 
-- Create a temporary player character.
-- Implement walking, running and jumping as appropriate.
-- Add a usable camera.
-- Test movement and collision.
+**Status:** Prototype files committed; local testing pending. Sprint 1 local validation remains outstanding.
+
+- [x] Create a temporary capsule player character.
+- [x] Implement walking, running, jumping and gravity.
+- [x] Add a third-person spring-arm camera.
+- [x] Add a simple test arena with floor collision.
+- [ ] Open and run the prototype in Godot on the target PC.
+- [ ] Test movement, jumping, camera follow and collision; fix any errors.
+
+See [Sprint 2 – Player Movement](SPRINT_2_PLAYER_MOVEMENT.md).
 
 ## Sprint 3 – First Durban environment
 
