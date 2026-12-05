@@ -1,6 +1,6 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 2.0  
+**Document version:** 2.1  
 **Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation, Sprint 22 GIS extraction and Sprint 23 graph-conversion prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
@@ -351,11 +351,25 @@ See [Sprint 23 – Greater Durban Road Graph Conversion](SPRINT_23_GREATER_DURBA
 
 See [Sprint 24 – Generate and Inspect Greater Durban Road Data](SPRINT_24_GENERATE_AND_INSPECT_GREATER_DURBAN_ROAD_DATA.md).
 
+## Sprint 25 – GIS graph calibration and Godot integration
+
+**Status:** Runtime loader and fallback protection committed. The real municipal graph is not yet generated or calibrated.
+
+- [x] Add a generated-graph loader to the DurbanRoadNetwork autoload.
+- [x] Validate graph format and basic node/edge structure before activation.
+- [x] Preserve the Sprint 21 provisional graph as an automatic fallback.
+- [x] Keep the existing route API stable for police vehicle consumers.
+- [ ] Extract and visually inspect the full road dataset.
+- [ ] Confirm a real-world origin and game-space scale using mapped control points.
+- [ ] Generate the reviewed graph JSON and test loading/routing in Godot.
+
+See [Sprint 25 – GIS Graph Calibration and Godot Integration](SPRINT_25_GIS_GRAPH_CALIBRATION_AND_GODOT_INTEGRATION.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 25 – GIS graph calibration and Godot integration:** only after full extraction and map QA; load a reviewed graph without removing the provisional fallback until tested.
+- **Sprint 25 – GIS graph calibration and Godot integration:** runtime loader with provisional fallback committed; real graph generation, calibration and engine testing remain pending.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
