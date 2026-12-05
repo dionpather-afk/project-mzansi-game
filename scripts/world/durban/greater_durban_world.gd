@@ -283,17 +283,21 @@ func _build_ambient_traffic() -> void:
 		var route: PackedVector3Array = route_result.get("path", PackedVector3Array())
 		if route.size() < 2 or float(route_result.get("total_cost", 0.0)) < 20.0:
 			continue
-		var start_index := clampi(int(float(route.size() - 1) * 0.42), 1, route.size() - 1)
-		var vehicle: Node3D = AMBIENT_TRAFFIC_SCRIPT.new()
-		vehicle.call(
-			"configure",
-			route,
-			float(route_definition["speed"]),
-			route_definition["colour"],
-			str(route_definition["name"]),
-			start_index
-		)
-		traffic_root.add_child(vehicle)
+		# Two vehicles per corridor create a small, low-cost flow and allow
+		# the shared follower to demonstrate same-direction spacing behaviour.
+		for vehicle_index in range(2):
+			var route_fraction := 0.28 if vehicle_index == 0 else 0.62
+			var start_index := clampi(int(float(route.size() - 1) * route_fraction), 1, route.size() - 1)
+			var vehicle: Node3D = AMBIENT_TRAFFIC_SCRIPT.new()
+			vehicle.call(
+				"configure",
+				route,
+				float(route_definition["speed"]),
+				route_definition["colour"],
+				str(route_definition["name"]) + "_%02d" % (vehicle_index + 1),
+				start_index
+			)
+			traffic_root.add_child(vehicle)
 
 
 func _spawn_region_pedestrians(region: Node3D, region_title: String) -> void:
