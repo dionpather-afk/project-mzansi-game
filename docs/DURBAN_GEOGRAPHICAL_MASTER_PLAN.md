@@ -279,3 +279,8 @@ Sprint 36 adds a read-only Godot QA component that probes terrain collision at m
 ## 24. Road and bridge integration control
 
 Sprint 37 aligns the crossing placement projection with the road graph projection and adds a read-only QA tool that checks common origin/scale metadata and reports nearby road graph node candidates for verified crossing anchors. It does not create graph connections, snap geometry or generate structures. Candidate proximity is not proof of a real connection. The full source datasets, calibration and map review remain outstanding. See [Sprint 37 – Greater Durban Road and Bridge Integration](SPRINT_37_GREATER_DURBAN_ROAD_BRIDGE_INTEGRATION.md).
+
+
+## 25. Explicit road and bridge connection registry
+
+Sprint 38 adds an empty registry and read-only validator for future approved road-to-bridge-to-road links. Each record must reference an existing verified crossing, existing road graph nodes, common coordinate calibration, measured bridge and approach geometry, evidence and a passing terrain-alignment review. The registry contains no pre-approved Durban crossings and does not create graph edges or scene geometry. Populate only after source GIS data and crossing evidence are reviewed. See [Sprint 38 – Greater Durban Explicit Road and Bridge Connection Registry](SPRINT_38_GREATER_DURBAN_CONNECTION_REGISTRY.md).
