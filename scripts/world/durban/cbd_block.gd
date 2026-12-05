@@ -25,6 +25,7 @@ var _signal_heads: Array[Dictionary] = []
 
 
 func _ready() -> void:
+	add_to_group("traffic_signal_controllers")
 	_build_roads()
 	_build_pedestrian_crossings()
 	_build_buildings()
@@ -45,6 +46,26 @@ func _process(delta: float) -> void:
 		_signal_timer = 0.0
 		_signal_phase = (_signal_phase + 1) % 4
 		_update_traffic_signals()
+
+
+func get_signal_state_for_direction(travel_direction: Vector3) -> String:
+	var flat_direction := travel_direction
+	flat_direction.y = 0.0
+	if flat_direction.length_squared() < 0.001:
+		return "red"
+
+	if absf(flat_direction.z) >= absf(flat_direction.x):
+		if _signal_phase == 0:
+			return "green"
+		if _signal_phase == 1:
+			return "amber"
+		return "red"
+
+	if _signal_phase == 2:
+		return "green"
+	if _signal_phase == 3:
+		return "amber"
+	return "red"
 
 
 func _build_traffic_signals() -> void:
