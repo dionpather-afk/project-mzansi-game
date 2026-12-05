@@ -274,3 +274,8 @@ Sprint 35 adds an isolated Godot component that generates two straight wedge-sha
 ## 23. Bridge-to-terrain alignment checks
 
 Sprint 36 adds a read-only Godot QA component that probes terrain collision at manually supplied approach/road points and compares hit elevations with expected surface heights. It reports gaps or height differences but never changes terrain or road geometry. Its collision layer, probe locations and expected heights require careful setup. No real Greater Durban terrain has been processed or tested in Godot. See [Sprint 36 – Greater Durban Bridge Terrain Alignment QA](SPRINT_36_GREATER_DURBAN_BRIDGE_TERRAIN_ALIGNMENT.md).
+
+
+## 24. Road and bridge integration control
+
+Sprint 37 aligns the crossing placement projection with the road graph projection and adds a read-only QA tool that checks common origin/scale metadata and reports nearby road graph node candidates for verified crossing anchors. It does not create graph connections, snap geometry or generate structures. Candidate proximity is not proof of a real connection. The full source datasets, calibration and map review remain outstanding. See [Sprint 37 – Greater Durban Road and Bridge Integration](SPRINT_37_GREATER_DURBAN_ROAD_BRIDGE_INTEGRATION.md).
