@@ -32,6 +32,7 @@ func _ready() -> void:
 	_build_street_signs()
 	_build_bus_stop()
 	_build_public_realm_details()
+	_build_street_activity()
 	_build_traffic_signals()
 	_update_traffic_signals()
 
@@ -380,6 +381,87 @@ func _build_public_realm_details() -> void:
 		_box(cabinet, "CabinetBody", Vector3(0.85, 1.35, 0.62), Vector3(0, 0.68, 0), Color(0.38, 0.43, 0.42), false)
 		_box(cabinet, "CabinetDoor", Vector3(0.68, 1.12, 0.035), Vector3(0, 0.68, -0.33), Color(0.31, 0.36, 0.35), false)
 		_box(cabinet, "CabinetHandle", Vector3(0.05, 0.22, 0.05), Vector3(0.24, 0.68, -0.37), Color(0.12, 0.13, 0.13), false)
+
+
+func _build_street_activity() -> void:
+	# Original, lightweight street-life props. Dynamic vendors and pedestrians
+	# belong to later NPC/economy sprints; these are visual scene dressing only.
+	_add_vendor_stall(Vector3(-10.7, 0.0, 38.0), "FRUIT & VEG")
+	_add_vendor_stall(Vector3(10.7, 0.0, -36.0), "SNACKS")
+	_add_a_frame_board(Vector3(-10.5, 0.0, -3.0), "TODAY'S SPECIAL")
+	_add_a_frame_board(Vector3(10.5, 0.0, 18.0), "WELCOME")
+	_add_display_crates(Vector3(-10.8, 0.0, -24.0))
+	_add_display_crates(Vector3(10.8, 0.0, 52.0))
+	_add_community_noticeboard(Vector3(10.7, 0.0, -18.0))
+
+
+func _add_vendor_stall(centre: Vector3, stall_label: String) -> void:
+	var stall := Node3D.new()
+	stall.name = "StreetVendorDisplay_" + stall_label.replace(" ", "_").replace("&", "AND")
+	stall.position = centre
+	add_child(stall)
+	var frame := Color(0.18, 0.20, 0.19)
+	var counter := Color(0.42, 0.27, 0.16)
+	_box(stall, "Counter", Vector3(2.5, 0.95, 1.15), Vector3(0, 0.58, 0), counter, false)
+	_box(stall, "CounterTop", Vector3(2.65, 0.12, 1.25), Vector3(0, 1.12, 0), Color(0.28, 0.30, 0.27), false)
+	for leg_x in [-1.05, 1.05]:
+		_box(stall, "CanopySupport_%s" % leg_x, Vector3(0.10, 2.25, 0.10), Vector3(leg_x, 1.55, -0.42), frame, false)
+	_box(stall, "Canopy", Vector3(2.9, 0.16, 1.65), Vector3(0, 2.72, 0), Color(0.68, 0.30, 0.16), false)
+	_box(stall, "FrontApron", Vector3(2.5, 0.38, 0.08), Vector3(0, 0.68, -0.59), Color(0.20, 0.32, 0.25), false)
+	var sign := Label3D.new()
+	sign.name = "VendorLabel"
+	sign.text = stall_label
+	sign.font_size = 34
+	sign.pixel_size = 0.012
+	sign.outline_size = 4
+	sign.position = Vector3(0, 1.32, -0.64)
+	stall.add_child(sign)
+	# Simple colourful produce/stock shapes: decorative only, not interactive.
+	for stock_index in range(5):
+		var stock_x := -0.85 + float(stock_index) * 0.42
+		_sphere(stall, "StockDisplay_%02d" % stock_index, 0.18, Vector3(stock_x, 1.34, 0.12), [Color(0.72, 0.22, 0.12), Color(0.82, 0.58, 0.12), Color(0.25, 0.52, 0.22)][stock_index % 3])
+
+
+func _add_a_frame_board(centre: Vector3, wording: String) -> void:
+	var board := Node3D.new()
+	board.name = "PavementAFrame_" + wording.replace(" ", "_").replace("'", "")
+	board.position = centre
+	add_child(board)
+	_box(board, "BoardFace", Vector3(0.10, 1.05, 0.72), Vector3(0, 0.78, 0), Color(0.16, 0.25, 0.23), false)
+	_box(board, "BoardFoot", Vector3(0.55, 0.10, 0.9), Vector3(0, 0.12, 0), Color(0.13, 0.14, 0.13), false)
+	var lettering := Label3D.new()
+	lettering.name = "BoardText"
+	lettering.text = wording
+	lettering.font_size = 25
+	lettering.pixel_size = 0.009
+	lettering.outline_size = 4
+	lettering.position = Vector3(0.065, 0.83, 0)
+	lettering.rotation.y = PI * 0.5
+	board.add_child(lettering)
+
+
+func _add_display_crates(centre: Vector3) -> void:
+	var display := Node3D.new()
+	display.name = "ShopDeliveryDisplay"
+	display.position = centre
+	add_child(display)
+	for crate_index in range(3):
+		var offset_x := float(crate_index % 2) * 0.72
+		var offset_z := float(crate_index / 2) * 0.62
+		_box(display, "DeliveryCrate_%02d" % crate_index, Vector3(0.62, 0.58, 0.58), Vector3(offset_x, 0.30, offset_z), Color(0.42, 0.29, 0.17), false)
+		_box(display, "CrateBand_%02d" % crate_index, Vector3(0.64, 0.08, 0.60), Vector3(offset_x, 0.34, offset_z), Color(0.28, 0.20, 0.13), false)
+
+
+func _add_community_noticeboard(centre: Vector3) -> void:
+	var noticeboard := Node3D.new()
+	noticeboard.name = "CommunityNoticeboard"
+	noticeboard.position = centre
+	add_child(noticeboard)
+	_box(noticeboard, "NoticeboardPostLeft", Vector3(0.12, 2.1, 0.12), Vector3(-0.72, 1.05, 0), Color(0.20, 0.21, 0.19), false)
+	_box(noticeboard, "NoticeboardPostRight", Vector3(0.12, 2.1, 0.12), Vector3(0.72, 1.05, 0), Color(0.20, 0.21, 0.19), false)
+	_box(noticeboard, "NoticeboardPanel", Vector3(1.65, 1.15, 0.14), Vector3(0, 1.55, 0), Color(0.38, 0.27, 0.17), false)
+	for notice_index in range(3):
+		_box(noticeboard, "CommunityNotice_%02d" % notice_index, Vector3(0.38, 0.56, 0.035), Vector3(-0.48 + float(notice_index) * 0.48, 1.58, -0.09), [Color(0.84, 0.76, 0.56), Color(0.70, 0.78, 0.72), Color(0.82, 0.68, 0.59)][notice_index], false)
 
 
 func _cylinder(parent: Node3D, node_name: String, radius: float, height: float, centre: Vector3, colour: Color) -> void:
