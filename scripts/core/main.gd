@@ -1,6 +1,6 @@
 extends Node3D
 
-## Sprint 1 boot check. Gameplay systems are added in later sprints.
+## Main-scene startup confirmation for the Sprint 2 player prototype.
 
 func _ready() -> void:
 	print("Project Mzansi: Sprint 2 player movement prototype loaded.")
