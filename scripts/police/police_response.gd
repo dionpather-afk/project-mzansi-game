@@ -8,6 +8,12 @@ extends Node3D
 const OFFICER_SPEED := 3.2
 const VEHICLE_SPEED := 7.5
 const SEARCH_REACQUIRE_RADIUS := 18.0
+const OFFICER_WARNING_RANGE := 6.5
+const CAPTURE_DISTANCE := 1.8
+const CAPTURE_HOLD_SECONDS := 1.2
+const COMPLY_WINDOW_SECONDS := 3.5
+const OBSTACLE_CHECK_DISTANCE := 5.0
+const ARREST_FINE := 200
 
 var player: CharacterBody3D
 var officers: Array[CharacterBody3D] = []
@@ -15,6 +21,10 @@ var patrol_vehicle: Node3D
 var search_centre := Vector3.ZERO
 var search_grace := 0.0
 var active_phase := "Clear"
+var warning_active := false
+var capture_hold := 0.0
+var comply_window := 0.0
+var arrest_prompt_sent := false
 
 var uniform_material: StandardMaterial3D
 var trouser_material: StandardMaterial3D
@@ -38,6 +48,7 @@ func _physics_process(delta: float) -> void:
 	if active_phase == "Pursuit":
 		_move_officers_towards_player(delta)
 		_move_vehicle_towards_player(delta)
+		_update_player_detection(delta)
 	elif active_phase == "Search":
 		search_grace = maxf(0.0, search_grace - delta)
 		if search_grace <= 0.0 and player.global_position.distance_to(search_centre) <= SEARCH_REACQUIRE_RADIUS:
@@ -48,6 +59,10 @@ func _on_wanted_state_changed(stars: int, phase_name: String) -> void:
 	active_phase = phase_name
 	if stars <= 0 or phase_name == "Clear":
 		_hide_response()
+		warning_active = false
+		capture_hold = 0.0
+		comply_window = 0.0
+		arrest_prompt_sent = false
 		return
 
 	_spawn_response(stars)
@@ -132,7 +147,8 @@ func _move_officers_towards_player(delta: float) -> void:
 		var direction := target - officer.global_position
 		direction.y = 0.0
 		if direction.length() > 2.2:
-			officer.velocity = direction.normalized() * OFFICER_SPEED
+			var safe_direction := _steer_around_obstacles(officer.global_position + Vector3.UP * 0.8, direction.normalized(), OBSTACLE_CHECK_DISTANCE, officer)
+			officer.velocity = safe_direction * OFFICER_SPEED
 			officer.move_and_slide()
 			officer.look_at(Vector3(target.x, officer.global_position.y, target.z), Vector3.UP)
 
@@ -144,8 +160,76 @@ func _move_vehicle_towards_player(delta: float) -> void:
 	var direction := target - patrol_vehicle.global_position
 	direction.y = 0.0
 	if direction.length() > 5.0:
-		patrol_vehicle.global_position += direction.normalized() * VEHICLE_SPEED * delta
-		patrol_vehicle.look_at(Vector3(target.x, patrol_vehicle.global_position.y, target.z), Vector3.UP)
+		var safe_direction := _steer_around_obstacles(patrol_vehicle.global_position + Vector3.UP * 0.8, direction.normalized(), OBSTACLE_CHECK_DISTANCE, patrol_vehicle)
+		patrol_vehicle.global_position += safe_direction * VEHICLE_SPEED * delta
+		patrol_vehicle.look_at(patrol_vehicle.global_position + safe_direction, Vector3.UP)
+
+
+
+func _steer_around_obstacles(origin: Vector3, direction: Vector3, distance: float, moving_body: Node3D) -> Vector3:
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * distance)
+	query.exclude = [moving_body.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return direction
+	var normal: Vector3 = hit.get("normal", Vector3.ZERO)
+	normal.y = 0.0
+	var adjusted := direction + normal.normalized() * 1.8
+	return adjusted.normalized() if adjusted.length_squared() > 0.01 else direction
+
+
+func _update_player_detection(delta: float) -> void:
+	var closest_distance := INF
+	var has_line_of_sight := false
+	for officer in officers:
+		if not is_instance_valid(officer):
+			continue
+		var distance := officer.global_position.distance_to(player.global_position)
+		if distance < closest_distance:
+			closest_distance = distance
+			has_line_of_sight = _has_line_of_sight(officer)
+	if closest_distance <= OFFICER_WARNING_RANGE and has_line_of_sight and not warning_active:
+		warning_active = true
+		WantedSystem.wanted_message.emit("Police warning: stop and press G to comply.")
+	if closest_distance <= CAPTURE_DISTANCE and has_line_of_sight:
+		capture_hold += delta
+		if capture_hold >= CAPTURE_HOLD_SECONDS and comply_window <= 0.0:
+			comply_window = COMPLY_WINDOW_SECONDS
+			arrest_prompt_sent = true
+			WantedSystem.wanted_message.emit("Police have caught up. Press G to comply now.")
+	else:
+		capture_hold = 0.0
+	if comply_window > 0.0:
+		comply_window = maxf(0.0, comply_window - delta)
+		if comply_window <= 0.0 and arrest_prompt_sent:
+			WantedSystem.resolve_arrest(ARREST_FINE)
+			arrest_prompt_sent = false
+			warning_active = false
+
+
+func _has_line_of_sight(officer: CharacterBody3D) -> bool:
+	var origin := officer.global_position + Vector3.UP * 1.4
+	var target := player.global_position + Vector3.UP * 1.0
+	var query := PhysicsRayQueryParameters3D.create(origin, target)
+	query.exclude = [officer.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.is_empty() or hit.get("collider") == player
+
+
+func try_comply() -> bool:
+	if not warning_active or not is_instance_valid(player):
+		return false
+	var closest_distance := INF
+	for officer in officers:
+		if is_instance_valid(officer):
+			closest_distance = minf(closest_distance, officer.global_position.distance_to(player.global_position))
+	if closest_distance > OFFICER_WARNING_RANGE:
+		return false
+	WantedSystem.resolve_arrest(ARREST_FINE)
+	warning_active = false
+	comply_window = 0.0
+	arrest_prompt_sent = false
+	return true
 
 
 func _hide_response() -> void:
