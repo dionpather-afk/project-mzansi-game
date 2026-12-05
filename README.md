@@ -80,6 +80,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 28 – Greater Durban Landmark Control Points](docs/SPRINT_28_GREATER_DURBAN_LANDMARK_CONTROL_POINTS.md)
 - [Sprint 29 – Greater Durban Terrain and Elevation](docs/SPRINT_29_GREATER_DURBAN_TERRAIN_AND_ELEVATION.md)
 - [Sprint 30 – Greater Durban Water and Coast](docs/SPRINT_30_GREATER_DURBAN_WATER_AND_COAST.md)
+- [Sprint 31 – Greater Durban River Crossings and Bridge Foundation](docs/SPRINT_31_GREATER_DURBAN_RIVER_CROSSINGS_AND_BRIDGES.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
 - [Known issues and unverified work](docs/KNOWN_ISSUES.md)
