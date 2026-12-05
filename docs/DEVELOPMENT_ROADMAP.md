@@ -577,3 +577,18 @@ See [Sprint 35 – Greater Durban Bridge Approaches and Road Integration](SPRINT
 - [ ] Run against calibrated, reviewed terrain and bridge/road geometry.
 
 See [Sprint 36 – Greater Durban Bridge Terrain Alignment QA](SPRINT_36_GREATER_DURBAN_BRIDGE_TERRAIN_ALIGNMENT.md).
+
+
+## Sprint 37 – Greater Durban road and bridge integration framework
+
+**Status:** Shared coordinate projection unified and read-only integration QA tool committed. No real datasets processed; no live-world changes.
+
+- [x] Use the same spherical-radius local projection in road graph and crossing placement generation.
+- [x] Require matching reviewed origin, game scale and coordinate method.
+- [x] Find nearest candidate road graph nodes for each verified crossing anchor.
+- [x] Report declared connection IDs and missing core bridge measurements.
+- [x] Keep the process read-only; never auto-connect, snap or generate geometry.
+- [ ] Run against the full extracted road graph and verified crossing placements.
+- [ ] Review candidate nodes on maps and approve explicit connections.
+
+See [Sprint 37 – Greater Durban Road and Bridge Integration](SPRINT_37_GREATER_DURBAN_ROAD_BRIDGE_INTEGRATION.md).
