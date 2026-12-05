@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes and Sprint 16 living-world prototype committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist framework committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -224,11 +224,26 @@ See [Sprint 15 – Greater Durban Regional Identity and Landmarks](SPRINT_15_DUR
 
 See [Sprint 16 – Living Greater Durban](SPRINT_16_LIVING_GREATER_DURBAN.md).
 
+## Sprint 17 – Durban protagonist and character framework
+
+**Status:** Durban protagonist profile, original low-poly placeholder, three-lead roster, story unlock foundation, switching restrictions and save-data support committed; local Godot validation pending.
+
+- [x] Add reusable protagonist profile data.
+- [x] Establish the Durban lead's approved identity and keep personal biography/name open for creative approval.
+- [x] Add an original low-poly placeholder body for the Durban protagonist.
+- [x] Register all three planned protagonists, with only Durban unlocked.
+- [x] Add story unlock and future character-switch gate methods.
+- [x] Add restrictions for pursuit, unresolved wanted state, mission lock and story control.
+- [x] Add active protagonist identity to the HUD and roster data to save/load.
+- [ ] Validate custom Resource loading, player scene, HUD, Tab response and save/load in Godot.
+- [ ] Build separate playable characters and persistent independent character states in a later sprint.
+
+See [Sprint 17 – Durban Protagonist and Character Framework](SPRINT_17_DURBAN_PROTAGONIST_AND_CHARACTER_FRAMEWORK.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 17 – Protagonist and character systems:** Durban protagonist foundation, character data, switching framework and inactive-character routines.
 - **Sprint 18 – Police and wanted systems:** identification, pursuit, search, escape, heat and consequences, including the no-switch rule during active pursuit/unresolved wanted state.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
