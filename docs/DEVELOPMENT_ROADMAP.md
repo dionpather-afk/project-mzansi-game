@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds committed; Sprint 13 connected Greater Durban framework and Sprint 14 municipal GIS pipeline documented; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline and Sprint 15 landmark silhouettes committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -195,6 +195,20 @@ See [Sprint 13 – Greater Durban World Framework](SPRINT_13_GREATER_DURBAN_WORL
 - [ ] Convert to documented game coordinates and replace provisional roads.
 
 See [Sprint 14 – Durban GIS Road Data Pipeline](SPRINT_14_GIS_ROAD_DATA_PIPELINE.md).
+
+## Sprint 15 – Greater Durban regional identity and landmark silhouettes
+
+**Status:** Original low-poly landmark silhouettes committed; local Godot and geographic validation pending.
+
+- [x] Add a Durban City Hall-inspired civic silhouette.
+- [x] Add a Moses Mabhida Stadium-inspired arch silhouette.
+- [x] Add a uShaka Marine World-inspired waterfront complex.
+- [x] Add Cato Manor Heritage Centre, Bridge City and Umlazi Mega City regional anchors.
+- [x] Add in-world labels and collision for the main landmark masses.
+- [ ] Validate scene loading, landmark placement, collision and performance in Godot.
+- [ ] Replace provisional positions and dimensions with GIS-reviewed locations and references.
+
+See [Sprint 15 – Greater Durban Regional Identity and Landmarks](SPRINT_15_DURBAN_REGIONAL_IDENTITY_AND_LANDMARKS.md).
 
 ## Next planned build stages
 
