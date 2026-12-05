@@ -548,3 +548,18 @@ See [Sprint 33 – Greater Durban Crossing Game-Geometry Preparation](SPRINT_33_
 - [ ] Add bridge approaches, terrain conformity and real-world structure detail only after validation.
 
 See [Sprint 34 – Greater Durban Bridge Structure Generation](SPRINT_34_GREATER_DURBAN_BRIDGE_STRUCTURE_GENERATION.md).
+
+
+## Sprint 35 – Greater Durban bridge approaches and road integration
+
+**Status:** Isolated bridge-approach wedge generator committed. Not connected to the live world and not tested in Godot.
+
+- [x] Generate left and right road approach wedges meeting the configured bridge deck top.
+- [x] Accept explicit outer road elevations, approach length and road width.
+- [x] Optionally create static collision from the approach meshes.
+- [x] Reject invalid dimensions and approaches exceeding the configured prototype grade limit.
+- [ ] Test mesh alignment, normals, collision and grade rejection in an isolated Godot scene.
+- [ ] Calibrate road bearings, elevations, widths and lengths from verified crossing/road data.
+- [ ] Connect to the road graph only after GIS extraction and geometry QA.
+
+See [Sprint 35 – Greater Durban Bridge Approaches and Road Integration](SPRINT_35_GREATER_DURBAN_BRIDGE_APPROACHES_AND_ROAD_INTEGRATION.md).
