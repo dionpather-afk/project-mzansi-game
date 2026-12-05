@@ -24,6 +24,7 @@ func _ready() -> void:
 	_build_corridors()
 	_build_region_nodes()
 	_build_landmarks()
+	_build_daily_life()
 
 
 func _build_corridors() -> void:
@@ -104,6 +105,93 @@ func _build_landmarks() -> void:
 
 	var umlazi: Node3D = get_node("Umlazi")
 	_add_retail_centre(umlazi, Vector3(78, 0, -42), "Umlazi Mega City")
+
+
+var _taxi_node: Node3D
+var _taxi_route: Array[Vector3] = [Vector3(0, 0.55, -54), Vector3(0, 0.55, 54)]
+var _taxi_target_index: int = 1
+const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/characters/pedestrian.tscn")
+
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(_taxi_node):
+		return
+	var target: Vector3 = _taxi_route[_taxi_target_index]
+	var offset := target - _taxi_node.position
+	if offset.length() < 1.8:
+		_taxi_target_index = 0 if _taxi_target_index == 1 else 1
+		target = _taxi_route[_taxi_target_index]
+		offset = target - _taxi_node.position
+	var direction := offset.normalized()
+	_taxi_node.position += direction * 7.0 * delta
+	if direction.length_squared() > 0.01:
+		_taxi_node.rotation.y = atan2(-direction.x, -direction.z)
+
+
+func _build_daily_life() -> void:
+	# Two low-cost pedestrians per outlying region. Their route patterns are
+	# deliberately short and local until the walkable road network is validated.
+	_spawn_region_pedestrians(get_node("CatoManor"), "Cato Manor")
+	_spawn_region_pedestrians(get_node("Kwamashu"), "KwaMashu")
+	_spawn_region_pedestrians(get_node("Umlazi"), "Umlazi")
+	_build_transport_stops()
+	_build_moving_minibus_taxi()
+
+
+func _spawn_region_pedestrians(region: Node3D, region_title: String) -> void:
+	for side in [-1.0, 1.0]:
+		var pedestrian: CharacterBody3D = PEDESTRIAN_SCENE.instantiate()
+		pedestrian.name = "%s_Pedestrian_%s" % [region.name, "A" if side < 0.0 else "B"]
+		pedestrian.position = Vector3(side * 6.5, 0.31, -12.0 if side < 0.0 else 12.0)
+		pedestrian.patrol_points = [Vector3(0, 0, -17), Vector3(0, 0, 17)]
+		pedestrian.walking_speed = 1.15 if side < 0.0 else 1.4
+		pedestrian.display_name = "Resident of %s" % region_title
+		pedestrian.greeting = "Sawubona. Busy day in the neighbourhood."
+		region.add_child(pedestrian)
+
+
+func _build_transport_stops() -> void:
+	for region_name in ["CatoManor", "Kwamashu", "Umlazi"]:
+		var region: Node3D = get_node(region_name)
+		var stop := Node3D.new()
+		stop.name = "LocalTransportStop"
+		stop.position = Vector3(10.0, 0.0, 0.0)
+		region.add_child(stop)
+		_add_box("Stop_Pole", Vector3(0.18, 2.8, 0.18), Vector3(0, 1.4, 0), Color(0.18, 0.22, 0.24), false, stop)
+		_add_box("Stop_Sign", Vector3(1.1, 0.75, 0.12), Vector3(0, 2.55, 0), Color(0.82, 0.72, 0.36), false, stop)
+		_add_box("Stop_Bench", Vector3(2.2, 0.45, 0.55), Vector3(1.2, 0.25, 1.8), Color(0.38, 0.34, 0.28), false, stop)
+		var label := Label3D.new()
+		label.text = "TAXI / BUS STOP"
+		label.font_size = 20
+		label.outline_size = 5
+		label.position = Vector3(0, 3.2, 0)
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		stop.add_child(label)
+
+
+func _build_moving_minibus_taxi() -> void:
+	_taxi_node = Node3D.new()
+	_taxi_node.name = "Prototype_Minibus_Taxi"
+	_taxi_node.position = _taxi_route[0]
+	add_child(_taxi_node)
+	_add_box("Taxi_Body", Vector3(2.1, 1.35, 4.6), Vector3(0, 0.7, 0), Color(0.78, 0.78, 0.72), false, _taxi_node)
+	_add_box("Taxi_Roof", Vector3(1.85, 0.55, 2.5), Vector3(0, 1.6, -0.15), Color(0.25, 0.42, 0.58), false, _taxi_node)
+	for x in [-1.08, 1.08]:
+		for z in [-1.45, 1.45]:
+			var wheel := MeshInstance3D.new()
+			wheel.name = "Taxi_Wheel"
+			var mesh := CylinderMesh.new()
+			mesh.top_radius = 0.38
+			mesh.bottom_radius = 0.38
+			mesh.height = 0.2
+			wheel.mesh = mesh
+			wheel.position = Vector3(x, 0.38, z)
+			wheel.rotation_degrees.z = 90
+			var material := StandardMaterial3D.new()
+			material.albedo_color = Color(0.08, 0.08, 0.08)
+			wheel.material_override = material
+			_taxi_node.add_child(wheel)
+	_add_box("Taxi_Windscreen", Vector3(1.6, 0.65, 0.08), Vector3(0, 1.15, -2.32), Color(0.18, 0.3, 0.38), false, _taxi_node)
 
 
 func _add_civic_hall(parent: Node3D, origin: Vector3, title_text: String) -> void:
