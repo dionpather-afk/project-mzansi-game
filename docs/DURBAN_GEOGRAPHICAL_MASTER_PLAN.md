@@ -212,3 +212,12 @@ The geographical foundation is ready for implementation planning when:
 - eThekwini Municipality, 2026–2027 planning map annexures.
 
 This document is a working planning baseline. It is not a substitute for municipal survey data, legal boundary information or a final approved game map.
+
+
+## 14. Real landmarks, businesses and visual identity
+
+The project will use real public place names and real company/business names as the default reference wherever reliably identified. Do not replace recognisable Durban hotels, shopping centres, public facilities or businesses with fictional names by default.
+
+The initial shortlist is recorded in the [Greater Durban Landmarks, Businesses and Visual Reference Atlas](DURBAN_LANDMARKS_AND_BUSINESS_ATLAS.md). It includes priority landmarks and public places in the CBD/beachfront, Cato Manor, KwaMashu and Umlazi, together with real shopping-centre and tenant names and a residential streetscape research checklist.
+
+Use public information broadly, but record source, date, confidence and reuse conditions. A public-facing business name or factual location is not blanket permission to copy a logo, photograph, map tile, building artwork or database. Prefer original game models, textures and signage artwork; check specific rights before copying protected material or implying endorsement.
