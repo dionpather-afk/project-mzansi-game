@@ -2,20 +2,24 @@ extends Node3D
 class_name AmbientTrafficVehicle
 
 ## Lightweight ambient vehicle that follows a supplied road-graph route.
-## This is a visual prototype: it has no rigid-body physics or collision avoidance.
+## Traffic awareness is limited to nearby vehicles on the same corridor.
+
+static var active_vehicles: Array = []
 
 var route_points := PackedVector3Array()
 var route_index := 0
 var travel_speed := 7.0
+var current_speed := 0.0
+var acceleration_rate := 3.5
 var moving_forward := true
 var vehicle_colour := Color(0.55, 0.58, 0.62)
 var vehicle_label := "Traffic_Car"
-var body_mesh: MeshInstance3D
 
 
 func configure(route: PackedVector3Array, speed: float, colour: Color, display_name: String, start_index: int) -> void:
 	route_points = route
 	travel_speed = maxf(1.0, speed)
+	current_speed = travel_speed
 	vehicle_colour = colour
 	vehicle_label = display_name
 	route_index = clampi(start_index, 0, maxi(0, route_points.size() - 1))
@@ -25,12 +29,18 @@ func configure(route: PackedVector3Array, speed: float, colour: Color, display_n
 
 func _ready() -> void:
 	name = vehicle_label
+	active_vehicles.append(self)
 	_build_vehicle()
+
+
+func _exit_tree() -> void:
+	active_vehicles.erase(self)
 
 
 func _process(delta: float) -> void:
 	if route_points.size() < 2:
 		return
+
 	var target := route_points[route_index]
 	var offset := target - global_position
 	offset.y = 0.0
@@ -38,10 +48,66 @@ func _process(delta: float) -> void:
 	if distance <= 1.6:
 		_advance_waypoint()
 		return
+
 	var direction := offset / distance
-	global_position += direction * minf(travel_speed * delta, distance)
+	var desired_speed := _calculate_turn_speed(direction)
+	desired_speed = _apply_vehicle_spacing(direction, desired_speed)
+	current_speed = move_toward(current_speed, desired_speed, acceleration_rate * delta)
+
+	var movement := minf(current_speed * delta, distance)
+	if movement > 0.0:
+		global_position += direction * movement
 	var desired_yaw := atan2(-direction.x, -direction.z)
 	rotation.y = lerp_angle(rotation.y, desired_yaw, clampf(4.0 * delta, 0.0, 1.0))
+
+
+func _calculate_turn_speed(direction: Vector3) -> float:
+	var next_index := route_index + (1 if moving_forward else -1)
+	if next_index < 0 or next_index >= route_points.size():
+		return travel_speed
+
+	var next_direction := route_points[next_index] - route_points[route_index]
+	next_direction.y = 0.0
+	if next_direction.length_squared() < 0.01:
+		return travel_speed
+
+	next_direction = next_direction.normalized()
+	var alignment := clampf(direction.dot(next_direction), -1.0, 1.0)
+	# Reduce speed for sharper upcoming turns; this is visual guidance, not
+	# a substitute for lane geometry or a real vehicle steering model.
+	var turn_factor := lerpf(0.55, 1.0, clampf((alignment + 1.0) * 0.5, 0.0, 1.0))
+	return travel_speed * turn_factor
+
+
+func _apply_vehicle_spacing(direction: Vector3, desired_speed: float) -> float:
+	var safe_gap := 4.0
+	var detection_distance := 16.0
+	var speed_limit := desired_speed
+
+	for other in active_vehicles:
+		if not is_instance_valid(other) or other == self:
+			continue
+
+		var offset: Vector3 = other.global_position - global_position
+		offset.y = 0.0
+		var ahead_distance := offset.dot(direction)
+		if ahead_distance <= 0.0 or ahead_distance >= detection_distance:
+			continue
+
+		var lateral_offset := offset - direction * ahead_distance
+		if lateral_offset.length() > 3.5:
+			continue
+
+		# Only react to a vehicle travelling in broadly the same direction.
+		var other_forward := -other.global_transform.basis.z
+		other_forward.y = 0.0
+		if other_forward.length_squared() > 0.01 and direction.dot(other_forward.normalized()) < 0.55:
+			continue
+
+		var gap_factor := clampf((ahead_distance - safe_gap) / (detection_distance - safe_gap), 0.0, 1.0)
+		speed_limit = minf(speed_limit, travel_speed * gap_factor)
+
+	return speed_limit
 
 
 func _advance_waypoint() -> void:
