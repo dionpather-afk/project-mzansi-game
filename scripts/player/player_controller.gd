@@ -17,10 +17,18 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
 func _ready() -> void:
+	add_to_group("player")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact"):
+		var nearby_vehicle := get_tree().get_first_node_in_group("nearby_vehicle")
+		if nearby_vehicle and nearby_vehicle.has_method("toggle_driver"):
+			nearby_vehicle.toggle_driver(self)
+			get_viewport().set_input_as_handled()
+			return
+
 	if event.is_action_pressed("pause"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
