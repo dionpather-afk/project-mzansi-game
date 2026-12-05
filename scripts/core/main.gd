@@ -16,6 +16,17 @@ func _ready() -> void:
 	print("Controls: WASD move, Shift run, Space jump, mouse look, E interact/vehicle.")
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("save_game"):
+		var saved := GameState.save_game()
+		show_message("Game saved." if saved else "Could not save the game.")
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("load_game"):
+		var loaded := GameState.load_game()
+		show_message("Saved game loaded." if loaded else "No valid save file found.")
+		get_viewport().set_input_as_handled()
+
+
 func _process(delta: float) -> void:
 	var horizontal_speed := Vector2(player.velocity.x, player.velocity.z).length()
 	var floor_state := "Grounded" if player.is_on_floor() else "Airborne"
