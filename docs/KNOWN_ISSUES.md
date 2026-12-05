@@ -53,3 +53,6 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 
 
 - Sprint 33 adds a verified-crossing placement-manifest generator. It has not been run against real verified crossings because Sprint 22/30 extraction and Sprint 32 review are still pending. Its local equirectangular X/Z anchors are preparation coordinates only and require calibration against the final road/terrain origin and scale. It creates no bridge meshes, collision, road snapping or live-world changes; missing dimensions remain null.
+
+
+- Sprint 34 adds an isolated procedural straight-bridge blockout script using built-in Godot box meshes and optional collision. It is not attached to any scene, has not been tested in Godot, and has not generated a real Durban bridge. Dimensions default to zero and must be supplied explicitly; support count/depth are blockout parameters, not engineering guidance. Bearing, elevation, span, bank geometry and road approaches still require verified data and calibration.
