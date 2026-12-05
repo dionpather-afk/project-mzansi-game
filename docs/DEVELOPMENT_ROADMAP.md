@@ -624,3 +624,19 @@ See [Sprint 38 – Greater Durban Explicit Road and Bridge Connection Registry](
 - [ ] Add one-way streets, turn restrictions, road classes, traffic and travel-time costs in later navigation work.
 
 See [Sprint 39 – Greater Durban Road Network Route Planning](SPRINT_39_GREATER_DURBAN_ROAD_ROUTE_PLANNING.md).
+
+
+## Sprint 40 – Police vehicle road-route following
+
+**Status:** Pursuit vehicle route-following improvements committed; Godot testing and geographic road validation remain outstanding.
+
+- [x] Use detailed route success/failure results and a bounded 65-unit road-node snap.
+- [x] Recalculate the moving player's route periodically.
+- [x] Add acceleration, braking and reduced speed for tight turns and waypoint approaches.
+- [x] Prevent waypoint overshoot and smooth heading changes.
+- [x] Stop when no valid route is available and clear speed on wanted-state reset.
+- [ ] Validate pursuit driving, obstacle steering and performance in Godot.
+- [ ] Replace provisional geography with the reviewed Greater Durban road graph.
+- [ ] Connect taxi/bus and general traffic vehicles to the road network in later work.
+
+See [Sprint 40 – Police Vehicle Road-Route Following](SPRINT_40_POLICE_VEHICLE_ROUTE_FOLLOWING.md).
