@@ -671,3 +671,22 @@ See [Sprint 41 – Greater Durban Minibus Taxi Route Service](SPRINT_41_GREATER_
 - [ ] Add lane discipline, traffic lights, junction priority, vehicle spacing and collision avoidance in later work.
 
 See [Sprint 42 – Greater Durban Ambient Road Traffic](SPRINT_42_GREATER_DURBAN_AMBIENT_ROAD_TRAFFIC.md).
+
+
+## Sprint 43 – Greater Durban traffic behaviour and road safety
+
+**Status:** Lightweight vehicle-spacing and turn-speed behaviour committed. Godot and target-hardware validation remain outstanding.
+
+- [x] Register active ambient traffic vehicles and clean up registrations when they leave the scene.
+- [x] Add same-direction proximity checks so a vehicle slows when another vehicle is directly ahead on the same corridor.
+- [x] Smooth acceleration and braking rather than changing speed instantly.
+- [x] Reduce speed for sharper upcoming route turns.
+- [x] Increase ambient traffic to two low-cost vehicles per CBD–Cato Manor, CBD–KwaMashu and CBD–Umlazi corridor.
+- [ ] Validate following gaps, turning, endpoint reversals and route failures in Godot.
+- [ ] Check that vehicles do not overlap or become stuck during repeated route cycles.
+- [ ] Profile traffic performance on the target Dell.
+- [ ] Add collision-aware obstacle response, lane offsets, junction priority and signals only after road geometry and traffic rules are available.
+
+**Limitations:** This is a small visual traffic prototype. It does not implement collision physics, pedestrian detection, traffic lights, stop signs, lane discipline, overtaking, traffic congestion, road rules or real vehicle handling. Vehicle spacing only considers other ambient vehicles travelling broadly in the same direction and close to the same route line. Routes remain dependent on the provisional or unverified road graph.
+
+See [Sprint 43 – Greater Durban Traffic Behaviour and Road Safety](SPRINT_43_GREATER_DURBAN_TRAFFIC_BEHAVIOUR_AND_ROAD_SAFETY.md).
