@@ -42,3 +42,5 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 ## Test ownership and exit
 
 The first complete local test is deferred to Sprint 12 by Product Owner direction. Record the exact Godot version, PC configuration, test date, failures, fixes and retest results in the integration test record. Do not call the prototype playable until the acceptance checks pass.
+
+- Sprint 29 adds an ESRI ASCII Grid terrain tiler and a Godot heightfield mesh/collision loader. No SRTM raster has yet been downloaded or processed; no terrain has been loaded in Godot. The current flat/provisional world remains unchanged. Converter and loader are untested in the target engine/runtime.
