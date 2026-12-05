@@ -190,8 +190,8 @@ func _build_buildings() -> void:
 
 func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
 	# Original fictional retail frontage; no real company branding is used.
-	var outward := sign(centre.x)
-	var face_x := centre.x + outward * (dimensions.x * 0.5 + 0.10)
+	var road_facing := -sign(centre.x)
+	var face_x := centre.x + road_facing * (dimensions.x * 0.5 + 0.10)
 	var glass_colour := Color(0.12, 0.27, 0.31, 0.88)
 	var frame_colour := Color(0.12, 0.14, 0.15)
 	var fascia_colour := [Color(0.12, 0.25, 0.34), Color(0.36, 0.18, 0.12), Color(0.18, 0.30, 0.22), Color(0.32, 0.25, 0.13)][building_index % 4]
@@ -204,12 +204,12 @@ func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -
 		_box(self, "ShopfrontFrameBottom_%02d_%02d" % [building_index, bay_index], Vector3(0.16, 0.12, dimensions.z * 0.24), Vector3(face_x, 0.32, bay_z), frame_colour, false)
 
 	var door_z := centre.z
-	_box(self, "ShopEntranceDoor_%02d" % building_index, Vector3(0.12, 2.25, dimensions.z * 0.19), Vector3(face_x + outward * 0.025, 1.48, door_z), Color(0.08, 0.18, 0.22), false)
-	_box(self, "ShopDoorHandle_%02d" % building_index, Vector3(0.06, 0.42, 0.06), Vector3(face_x + outward * 0.11, 1.45, door_z + dimensions.z * 0.07), Color(0.78, 0.72, 0.54), false)
+	_box(self, "ShopEntranceDoor_%02d" % building_index, Vector3(0.12, 2.25, dimensions.z * 0.19), Vector3(face_x + road_facing * 0.025, 1.48, door_z), Color(0.08, 0.18, 0.22), false)
+	_box(self, "ShopDoorHandle_%02d" % building_index, Vector3(0.06, 0.42, 0.06), Vector3(face_x + road_facing * 0.11, 1.45, door_z + dimensions.z * 0.07), Color(0.78, 0.72, 0.54), false)
 
 	# Fascia and a shallow awning help distinguish each independent shop.
-	_box(self, "ShopFascia_%02d" % building_index, Vector3(0.22, 0.72, dimensions.z * 0.82), Vector3(face_x + outward * 0.08, 3.12, centre.z), fascia_colour, false)
-	_box(self, "ShopAwning_%02d" % building_index, Vector3(1.15, 0.14, dimensions.z * 0.86), Vector3(face_x + outward * 0.48, 2.72, centre.z), fascia_colour, false)
+	_box(self, "ShopFascia_%02d" % building_index, Vector3(0.22, 0.72, dimensions.z * 0.82), Vector3(face_x + road_facing * 0.08, 3.12, centre.z), fascia_colour, false)
+	_box(self, "ShopAwning_%02d" % building_index, Vector3(1.15, 0.14, dimensions.z * 0.86), Vector3(face_x + road_facing * 0.48, 2.72, centre.z), fascia_colour, false)
 
 	var shop_names := ["CORNER MART", "CITY CAFE", "REPAIRS", "TAKEAWAY", "FASHION", "PHONE SHOP", "GROCER", "SERVICES"]
 	var sign_text := Label3D.new()
@@ -218,8 +218,8 @@ func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -
 	sign_text.font_size = 42
 	sign_text.pixel_size = 0.01
 	sign_text.outline_size = 5
-	sign_text.position = Vector3(face_x + outward * 0.205, 3.12, centre.z)
-	sign_text.rotation.y = -outward * PI * 0.5
+	sign_text.position = Vector3(face_x + road_facing * 0.205, 3.12, centre.z)
+	sign_text.rotation.y = -road_facing * PI * 0.5
 	add_child(sign_text)
 
 
