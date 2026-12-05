@@ -7,6 +7,10 @@ extends Node3D
 
 const OFFICER_SPEED := 3.2
 const VEHICLE_SPEED := 7.5
+const VEHICLE_ACCELERATION := 5.0
+const VEHICLE_BRAKING := 9.0
+const VEHICLE_WAYPOINT_RADIUS := 2.8
+const VEHICLE_ROUTE_SNAP_LIMIT := 65.0
 const SEARCH_REACQUIRE_RADIUS := 18.0
 const OFFICER_WARNING_RANGE := 6.5
 const CAPTURE_DISTANCE := 1.8
@@ -29,6 +33,7 @@ var road_route := PackedVector3Array()
 var road_route_index := 0
 var road_recalculation_timer := 0.0
 var road_route_status := "Awaiting route"
+var patrol_vehicle_speed := 0.0
 
 var uniform_material: StandardMaterial3D
 var trouser_material: StandardMaterial3D
@@ -67,6 +72,7 @@ func _on_wanted_state_changed(stars: int, phase_name: String) -> void:
 		road_route_index = 0
 		road_recalculation_timer = 0.0
 		road_route_status = "Inactive"
+		patrol_vehicle_speed = 0.0
 		warning_active = false
 		capture_hold = 0.0
 		comply_window = 0.0
@@ -167,31 +173,65 @@ func _move_vehicle_towards_player(delta: float) -> void:
 
 	road_recalculation_timer -= delta
 	if road_recalculation_timer <= 0.0 or road_route.is_empty():
-		road_route = DurbanRoadNetwork.get_route(patrol_vehicle.global_position, player.global_position)
+		var route_result: Dictionary = DurbanRoadNetwork.get_route_details(
+			patrol_vehicle.global_position,
+			player.global_position,
+			VEHICLE_ROUTE_SNAP_LIMIT
+		)
+		road_route = route_result.get("path", PackedVector3Array())
 		road_route_index = 0
-		road_recalculation_timer = 1.0
-		road_route_status = "Route found" if not road_route.is_empty() else "No connected route"
+		road_recalculation_timer = 1.25
+		road_route_status = "Route found" if route_result.get("success", false) else str(route_result.get("reason", "No connected route"))
+		if road_route.is_empty():
+			patrol_vehicle_speed = move_toward(patrol_vehicle_speed, 0.0, VEHICLE_BRAKING * delta)
+			return
 
+	# Skip waypoints already reached. Use ground-plane distance so small height
+	# differences do not prevent the vehicle from advancing.
 	while road_route_index < road_route.size():
 		var waypoint := road_route[road_route_index]
-		waypoint.y = patrol_vehicle.global_position.y
-		if patrol_vehicle.global_position.distance_to(waypoint) <= 2.5:
+		var flat_offset := Vector2(waypoint.x - patrol_vehicle.global_position.x, waypoint.z - patrol_vehicle.global_position.z)
+		if flat_offset.length() <= VEHICLE_WAYPOINT_RADIUS:
 			road_route_index += 1
 		else:
 			break
 
 	if road_route_index >= road_route.size():
+		patrol_vehicle_speed = move_toward(patrol_vehicle_speed, 0.0, VEHICLE_BRAKING * delta)
 		return
 
 	var next_waypoint := road_route[road_route_index]
-	next_waypoint.y = patrol_vehicle.global_position.y
-	var direction := next_waypoint - patrol_vehicle.global_position
-	direction.y = 0.0
-	if direction.length_squared() > 0.01:
-		var safe_direction := _steer_around_obstacles(patrol_vehicle.global_position + Vector3.UP * 0.8, direction.normalized(), OBSTACLE_CHECK_DISTANCE, patrol_vehicle)
-		patrol_vehicle.global_position += safe_direction * VEHICLE_SPEED * delta
-		patrol_vehicle.look_at(patrol_vehicle.global_position + safe_direction, Vector3.UP)
+	var offset := next_waypoint - patrol_vehicle.global_position
+	offset.y = 0.0
+	var distance := offset.length()
+	if distance <= 0.05:
+		return
 
+	var direction := offset / distance
+	var current_forward := -patrol_vehicle.global_basis.z
+	current_forward.y = 0.0
+	current_forward = current_forward.normalized()
+	var turn_angle := absf(current_forward.signed_angle_to(direction, Vector3.UP)) if current_forward.length_squared() > 0.01 else 0.0
+
+	# Slow down for tight corners and when approaching a waypoint.
+	var corner_factor := clampf(1.0 - turn_angle / PI, 0.35, 1.0)
+	var approach_factor := clampf(distance / 9.0, 0.25, 1.0)
+	var target_speed := VEHICLE_SPEED * minf(corner_factor, approach_factor)
+	var acceleration := VEHICLE_BRAKING if target_speed < patrol_vehicle_speed else VEHICLE_ACCELERATION
+	patrol_vehicle_speed = move_toward(patrol_vehicle_speed, target_speed, acceleration * delta)
+
+	var safe_direction := _steer_around_obstacles(
+		patrol_vehicle.global_position + Vector3.UP * 0.8,
+		direction,
+		OBSTACLE_CHECK_DISTANCE,
+		patrol_vehicle
+	)
+	var movement_distance := minf(patrol_vehicle_speed * delta, distance)
+	patrol_vehicle.global_position += safe_direction * movement_distance
+
+	if safe_direction.length_squared() > 0.01:
+		var desired_yaw := atan2(-safe_direction.x, -safe_direction.z)
+		patrol_vehicle.rotation.y = lerp_angle(patrol_vehicle.rotation.y, desired_yaw, clampf(5.0 * delta, 0.0, 1.0))
 
 
 func _steer_around_obstacles(origin: Vector3, direction: Vector3, distance: float, moving_body: Node3D) -> Vector3:
