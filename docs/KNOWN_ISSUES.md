@@ -44,3 +44,5 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 The first complete local test is deferred to Sprint 12 by Product Owner direction. Record the exact Godot version, PC configuration, test date, failures, fixes and retest results in the integration test record. Do not call the prototype playable until the acceptance checks pass.
 
 - Sprint 29 adds an ESRI ASCII Grid terrain tiler and a Godot heightfield mesh/collision loader. No SRTM raster has yet been downloaded or processed; no terrain has been loaded in Godot. The current flat/provisional world remains unchanged. Converter and loader are untested in the target engine/runtime.
+
+- Sprint 30 adds an eThekwini hydrology downloader, river-line coordinate converter and Godot ribbon renderer. The municipal source layers have been identified but the full data has not been downloaded, mapped or aligned. The live world has no new water surfaces, shoreline, bridges or water physics. Code remains untested in Godot.
