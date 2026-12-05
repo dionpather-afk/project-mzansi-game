@@ -240,3 +240,10 @@ No real terrain raster, verified UTM origin or final study boundary has yet been
 ## 17. Rivers, coast and water references
 
 Sprint 30 records the eThekwini Environmental Services Publisher layers for Rivers (layer 7), Coastal Zone (layer 3), Coastal Erosion Line (layer 6) and Contours 2m (layer 2). The river layer is polyline geometry. Coastal erosion lines are not a surveyed shoreline, and coastal-zone polygons are not ocean-water polygons. The first game pipeline converts river centre-lines only; final water boundaries, banks, bridge crossings and coastline geometry require GIS review and alignment with the shared road/terrain coordinate origin. See [Sprint 30 – Greater Durban Water and Coast](SPRINT_30_GREATER_DURBAN_WATER_AND_COAST.md).
+
+
+## 18. River crossings and bridge verification foundation
+
+Sprint 31 adds a standard-library GIS screening workflow that compares road line segments from the Sprint 22 GeoJSON with river line segments from the Sprint 30 GeoJSON. It writes a review queue containing source identifiers, names and candidate coordinates, plus a separate blank bridge registry for verified structures. The screening uses a local city-scale projection and is not a survey-grade coordinate transform.
+
+A geometric line crossing is not proof of a bridge. It may represent a bridge, culvert, ford, tunnel, grade-separated crossing, or source-data alignment error. No bridge locations, types, dimensions, deck elevations or clearances are assumed. The full road/river datasets must be downloaded, audited and screened using a reviewed origin; each candidate must then be checked against reliable imagery, elevation and other authoritative references before it is approved for the game. See [Sprint 31 – Greater Durban River Crossings and Bridge Foundation](SPRINT_31_GREATER_DURBAN_RIVER_CROSSINGS_AND_BRIDGES.md).
