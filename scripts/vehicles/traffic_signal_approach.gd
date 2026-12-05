@@ -35,11 +35,11 @@ static func calculate_safe_speed(
 		if lateral_offset.length() > lateral_tolerance:
 			continue
 
-		var signal_state: String = controller.call("get_signal_state_for_direction", direction)
+		var signal_state := str(controller.call("get_signal_state_for_direction", direction))
 		if signal_state == "green":
 			continue
 		# On amber, stop only when the vehicle has enough room to brake safely.
-		if signal_state == "amber" and ahead_distance <= braking_distance:
+		if signal_state == "amber" and current_speed > 0.1 and ahead_distance <= braking_distance:
 			continue
 
 		var clearance := clampf(
