@@ -30,7 +30,8 @@ func save_game() -> bool:
 		"money": money,
 		"inventory": inventory,
 		"mission": mission_manager.get_save_data() if mission_manager and mission_manager.has_method("get_save_data") else {},
-		"story_choice": story_manager.choice_id if story_manager else saved_story_choice
+		"story_choice": story_manager.choice_id if story_manager else saved_story_choice,
+		"characters": CharacterRoster.get_save_data()
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -57,6 +58,9 @@ func load_game() -> bool:
 	var loaded_inventory: Variant = parsed.get("inventory", {})
 	inventory = loaded_inventory if typeof(loaded_inventory) == TYPE_DICTIONARY else {}
 	saved_story_choice = str(parsed.get("story_choice", ""))
+	var character_data: Variant = parsed.get("characters", {})
+	if character_data is Dictionary:
+		CharacterRoster.load_save_data(character_data)
 
 	var mission_manager := get_tree().get_first_node_in_group("mission_manager")
 	if mission_manager and mission_manager.has_method("load_save_data"):
