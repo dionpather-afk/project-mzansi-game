@@ -63,6 +63,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 11 – Demo preparation](docs/SPRINT_11_DEMO_PREPARATION.md)
 - [Sprint 12 – Integration test plan](docs/INTEGRATION_TEST_PLAN.md)
 - [Sprint 13 – Greater Durban world framework](docs/SPRINT_13_GREATER_DURBAN_WORLD_FRAMEWORK.md)
+- [Sprint 14 – Durban GIS road data pipeline](docs/SPRINT_14_GIS_ROAD_DATA_PIPELINE.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
 - [Known issues and unverified work](docs/KNOWN_ISSUES.md)
@@ -71,7 +72,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Sprint 1–11 prototype scaffolds committed; Sprint 13 connected Greater Durban framework committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Phase:** Sprint 1–11 prototype scaffolds committed; Sprint 13 connected Greater Durban framework and Sprint 14 GIS pipeline documentation committed. Sprint 12 remains reserved for full integration, testing and fixes.  
 **Repository:** Private.  
 **Release:** Not exported or published. Product Owner approval is required before distribution.
 
