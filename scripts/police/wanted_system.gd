@@ -95,6 +95,22 @@ func renew_pursuit() -> void:
 	wanted_state_changed.emit(wanted_stars, get_phase_name())
 
 
+
+func resolve_arrest(fine_amount: int = 200) -> void:
+	if wanted_stars <= 0:
+		return
+	var fine := maxi(0, fine_amount)
+	GameState.money = maxi(0, GameState.money - fine)
+	wanted_stars = 0
+	phase = Phase.CLEAR
+	incident_reason = ""
+	search_time_remaining = 0.0
+	pursuit_unit_count = 0
+	_sync_character_lock()
+	wanted_message.emit("Arrested and released in this prototype. R%d fine applied." % fine)
+	wanted_state_changed.emit(wanted_stars, get_phase_name())
+
+
 func resolve_incident() -> void:
 	wanted_stars = 0
 	phase = Phase.CLEAR
