@@ -21,16 +21,19 @@ func _ready() -> void:
 	add_to_group("player")
 	if protagonist_profile != null:
 		set_meta("character_id", protagonist_profile.character_id)
+	if not CharacterRoster.switch_denied.is_connected(_on_character_switch_denied):
+		CharacterRoster.switch_denied.connect(_on_character_switch_denied)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("switch_character"):
 		var switched := CharacterRoster.request_next_character()
-		var hud := get_tree().get_first_node_in_group("game_hud")
-		if hud and hud.has_method("show_message"):
-			var active_data := CharacterRoster.get_active_character_data()
-			hud.show_message("Now playing: %s" % active_data.get("display_title", "Protagonist") if switched else "Character switch unavailable.")
+		if switched:
+			var hud := get_tree().get_first_node_in_group("game_hud")
+			if hud and hud.has_method("show_message"):
+				var active_data := CharacterRoster.get_active_character_data()
+				hud.show_message("Now playing: %s" % active_data.get("display_title", "Protagonist"))
 		get_viewport().set_input_as_handled()
 		return
 
@@ -96,3 +99,10 @@ func _physics_process(delta: float) -> void:
 		rotation.y = lerp_angle(rotation.y, target_angle, rotation_speed * delta)
 
 	move_and_slide()
+
+
+
+func _on_character_switch_denied(reason: String) -> void:
+	var hud := get_tree().get_first_node_in_group("game_hud")
+	if hud and hud.has_method("show_message"):
+		hud.show_message(reason)
