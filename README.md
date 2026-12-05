@@ -88,6 +88,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 36 – Greater Durban Bridge Terrain Alignment QA](docs/SPRINT_36_GREATER_DURBAN_BRIDGE_TERRAIN_ALIGNMENT.md)
 - [Sprint 37 – Greater Durban Road and Bridge Integration](docs/SPRINT_37_GREATER_DURBAN_ROAD_BRIDGE_INTEGRATION.md)
 - [Sprint 38 – Greater Durban Explicit Road and Bridge Connection Registry](docs/SPRINT_38_GREATER_DURBAN_CONNECTION_REGISTRY.md)
+- [Sprint 39 – Greater Durban Road Network Route Planning](docs/SPRINT_39_GREATER_DURBAN_ROAD_ROUTE_PLANNING.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
 - [Known issues and unverified work](docs/KNOWN_ISSUES.md)
@@ -96,7 +97,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation Sprint 22 GIS extraction-pipeline and Sprint 23 road-graph conversion and Sprint 24 GIS QA and Sprint 25 GIS runtime-loader and Sprint 26 road-connectivity QA and Sprint 27 extraction-audit and Sprint 28 landmark-control-point and Sprint 29 terrain-pipeline and Sprint 30 water/coast prototypes and Sprint 31 river-crossing/bridge-screening foundation and Sprint 32 crossing-verification and Sprint 33 crossing game-geometry preparation and Sprint 34 procedural bridge blockout and Sprint 35 bridge road-approach and Sprint 36 bridge-terrain alignment QA, Sprint 37 road/bridge integration QA and Sprint 38 explicit connection registry prototypes committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation Sprint 22 GIS extraction-pipeline and Sprint 23 road-graph conversion and Sprint 24 GIS QA and Sprint 25 GIS runtime-loader and Sprint 26 road-connectivity QA and Sprint 27 extraction-audit and Sprint 28 landmark-control-point and Sprint 29 terrain-pipeline and Sprint 30 water/coast prototypes and Sprint 31 river-crossing/bridge-screening foundation and Sprint 32 crossing-verification and Sprint 33 crossing game-geometry preparation and Sprint 34 procedural bridge blockout and Sprint 35 bridge road-approach and Sprint 36 bridge-terrain alignment QA, Sprint 37 road/bridge integration QA, Sprint 38 explicit connection registry and Sprint 39 route-planning prototype committed. Sprint 12 remains reserved for full integration, testing and fixes.  
 **Repository:** Private.  
 **Release:** Not exported or published. Product Owner approval is required before distribution.
 
