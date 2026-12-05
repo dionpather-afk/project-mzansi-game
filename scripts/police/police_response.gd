@@ -146,7 +146,7 @@ func _move_officers_towards_player(delta: float) -> void:
 		var target := player.global_position + Vector3(float(index - 1) * 1.8, 0.0, 0.0)
 		var direction := target - officer.global_position
 		direction.y = 0.0
-		if direction.length() > 2.2:
+		if direction.length() > 1.3:
 			var safe_direction := _steer_around_obstacles(officer.global_position + Vector3.UP * 0.8, direction.normalized(), OBSTACLE_CHECK_DISTANCE, officer)
 			officer.velocity = safe_direction * OFFICER_SPEED
 			officer.move_and_slide()
