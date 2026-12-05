@@ -132,6 +132,8 @@ const TAXI_STOPS := [
 ]
 const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/characters/pedestrian.tscn")
 const AMBIENT_TRAFFIC_SCRIPT: Script = preload("res://scripts/vehicles/ambient_traffic_vehicle.gd")
+const TRAFFIC_SIGNAL_APPROACH: Script = preload("res://scripts/vehicles/traffic_signal_approach.gd")
+var _taxi_current_speed := 0.0
 
 
 func _process(delta: float) -> void:
@@ -139,6 +141,7 @@ func _process(delta: float) -> void:
 		return
 
 	if _taxi_dwell_remaining > 0.0:
+		_taxi_current_speed = 0.0
 		_taxi_dwell_remaining = maxf(0.0, _taxi_dwell_remaining - delta)
 		if _taxi_dwell_remaining <= 0.0:
 			_depart_taxi_stop()
@@ -173,7 +176,9 @@ func _process(delta: float) -> void:
 		return
 
 	var direction := offset / distance
-	var movement := minf(TAXI_SPEED * delta, distance)
+	var desired_speed := TRAFFIC_SIGNAL_APPROACH.calculate_safe_speed(get_tree(), _taxi_node.global_position, direction, TAXI_SPEED, _taxi_current_speed, 3.5)
+	_taxi_current_speed = move_toward(_taxi_current_speed, desired_speed, 3.5 * delta)
+	var movement := minf(_taxi_current_speed * delta, distance)
 	_taxi_node.global_position += direction * movement
 	if direction.length_squared() > 0.01:
 		var desired_yaw := atan2(-direction.x, -direction.z)
@@ -190,6 +195,7 @@ func _start_taxi_leg() -> void:
 		TAXI_ROUTE_SNAP_LIMIT
 	)
 	if not result.get("success", false):
+		_taxi_current_speed = 0.0
 		_taxi_route_status = "Route unavailable"
 		_update_taxi_status()
 		_taxi_retry_remaining = 5.0
@@ -204,6 +210,7 @@ func _start_taxi_leg() -> void:
 
 
 func _arrive_at_taxi_stop() -> void:
+	_taxi_current_speed = 0.0
 	_taxi_route = PackedVector3Array()
 	_taxi_route_index = 0
 	_taxi_current_stop = _taxi_destination_stop
