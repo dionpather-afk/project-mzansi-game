@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype work and demo documentation committed; Sprint 12 reserved for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds committed; Sprint 13 connected Greater Durban framework committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -168,6 +168,32 @@ See [Sprint 11 – Demo Preparation](SPRINT_11_DEMO_PREPARATION.md).
 
 See [Sprint 12 – Integration Test Plan](INTEGRATION_TEST_PLAN.md).
 
+## Sprint 13 – Greater Durban connected world framework
+
+**Status:** Procedural connected-region layout committed; local and geographic validation pending.
+
+- [x] Add a reusable Greater Durban world scene and procedural builder.
+- [x] Add provisional west, north and south corridor road surfaces from the CBD.
+- [x] Add initial low-poly district blocks for Cato Manor, KwaMashu and Umlazi.
+- [x] Integrate the regional framework into the main scene.
+- [ ] Replace provisional positions and dimensions with GIS-reviewed geography.
+- [ ] Validate scene loading, collision, scale and performance during Sprint 12.
+
+See [Sprint 13 – Greater Durban World Framework](SPRINT_13_GREATER_DURBAN_WORLD_FRAMEWORK.md).
+
+## Next planned build stages
+
+These stages extend the connected-world foundation. They are planned work, not yet implemented:
+
+- **Sprint 14 – Geographic road network:** GIS data workflow, coordinate reference, scale calibration, named roads, intersections and connected routes.
+- **Sprint 15 – Regional identity and landmarks:** distinct neighbourhood patterns, civic/community facilities, verified public landmarks and original low-poly landmark assets.
+- **Sprint 16 – Living Greater Durban:** lightweight traffic, taxis/minibus taxis, buses/rail representation, pedestrian activity and local daily routines.
+- **Sprint 17 – Protagonist and character systems:** Durban protagonist foundation, character data, switching framework and inactive-character routines.
+- **Sprint 18 – Police and wanted systems:** identification, pursuit, search, escape, heat and consequences, including the no-switch rule during active pursuit/unresolved wanted state.
+- Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
+
+Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
+
 ## Long-term systems after the first vertical slice
 
 These are documented requirements for later development, not included in the current small prototype:
@@ -183,7 +209,7 @@ See [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTE
 
 ## Greater Durban expansion
 
-The first prototype block is only a technology test. The full agreed Greater Durban world still includes all four regions and must be built and connected in this order:
+The first prototype block is only a technology test. Sprint 13 now adds a provisional connected layout for all four regions. The full agreed Greater Durban world must still be geographically validated and expanded in this order:
 
 1. Durban CBD and beachfront foundation.
 2. Cato Manor / Umkhumbane and western connections.
@@ -191,7 +217,7 @@ The first prototype block is only a technology test. The full agreed Greater Dur
 4. Umlazi and southern connections.
 5. Integrate and validate all four as one connected Greater Durban world.
 
-The current CBD block is fictionalised and uses placeholder dimensions. Do not treat it as an accurate map of Durban until GIS review is complete.
+The current CBD block and Sprint 13 district/corridor layout are fictionalised prototypes with placeholder dimensions and positions. Do not treat them as accurate maps of Durban until GIS review is complete.
 
 ## Release control
 
