@@ -7,8 +7,9 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 - The project has not yet been opened and run in Godot on the target Dell.
 - All scripts, scenes, input actions and resource references remain unverified in the actual engine.
 - No Windows export has been created.
-- Sprint 19–20 police response has not been tested in Godot; officer and vehicle movement, obstacle avoidance, line of sight, compliance, arrest, search reacquisition and cleanup are unverified.
-- Sprint 20 uses simple obstacle-aware steering, not full road-network navigation. The Greater Durban road graph and navigation mesh are not yet validated.
+- Sprint 19–21 police response has not been tested in Godot; officer and vehicle movement, obstacle avoidance, line of sight, compliance, arrest, search reacquisition, route following and cleanup are unverified.
+- Sprint 21's Greater Durban road graph is a hand-authored provisional game-space network. It is not based on exported municipal road geometry and must not be treated as an accurate Durban map.
+- Sprint 20 uses simple obstacle-aware steering. Sprint 21 adds a provisional waypoint graph for the patrol vehicle only; officers still use direct steering. Full road-network navigation, geographic accuracy and a navigation mesh are not yet validated.
 
 ## Geography and environment
 
