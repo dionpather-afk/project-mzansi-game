@@ -65,10 +65,10 @@ func _add_region_sign(parent: Node3D, title_text: String) -> void:
 
 
 func _build_local_streets(parent: Node3D) -> void:
-	_add_box("District_Main_Road", Vector3(10, 0.12, 150), Vector3.ZERO, ASPHALT, false, parent)
+	_add_box("District_Main_Road", Vector3(10, 0.12, 150), Vector3.ZERO, ASPHALT, true, parent)
 	_add_box("District_Cross_Road", Vector3(150, 0.12, 10), Vector3(0, 0.02, 0), ASPHALT, false, parent)
 	for side in [-1.0, 1.0]:
-		_add_box("District_Pavement_%s" % side, Vector3(3, 0.22, 150), Vector3(side * 6.5, 0.11, 0), PAVEMENT, false, parent)
+		_add_box("District_Pavement_%s" % side, Vector3(3, 0.22, 150), Vector3(side * 6.5, 0.11, 0), PAVEMENT, true, parent)
 		_add_box("District_Cross_Pavement_%s" % side, Vector3(150, 0.22, 3), Vector3(0, 0.11, side * 6.5), PAVEMENT, false, parent)
 	for offset in [-52.0, 52.0]:
 		_add_box("Local_Street_%s" % offset, Vector3(110, 0.12, 7), Vector3(offset, 0.02, 0), ASPHALT, false, parent)
