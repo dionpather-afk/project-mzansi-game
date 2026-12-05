@@ -78,25 +78,37 @@ scale = Vector3(1, 0.48, 1)
 mesh = SubResource("Mesh_head")
 surface_material_override/0 = SubResource("Material_hair")
 
-[node name="LeftArm" type="MeshInstance3D" parent="."]
-position = Vector3(-0.34, 1.02, 0)
+[node name="LeftArmPivot" type="Node3D" parent="."]
+position = Vector3(-0.34, 1.34, 0)
 rotation_degrees = Vector3(0, 0, 12)
+
+[node name="LeftArm" type="MeshInstance3D" parent="LeftArmPivot"]
+position = Vector3(0, -0.36, 0)
 mesh = SubResource("Mesh_arm")
 surface_material_override/0 = SubResource("Material_skin")
 
-[node name="RightArm" type="MeshInstance3D" parent="."]
-position = Vector3(0.34, 1.02, 0)
+[node name="RightArmPivot" type="Node3D" parent="."]
+position = Vector3(0.34, 1.34, 0)
 rotation_degrees = Vector3(0, 0, -12)
+
+[node name="RightArm" type="MeshInstance3D" parent="RightArmPivot"]
+position = Vector3(0, -0.36, 0)
 mesh = SubResource("Mesh_arm")
 surface_material_override/0 = SubResource("Material_skin")
 
-[node name="LeftLeg" type="MeshInstance3D" parent="."]
-position = Vector3(-0.15, 0.39, 0)
+[node name="LeftLegPivot" type="Node3D" parent="."]
+position = Vector3(-0.15, 0.76, 0)
+
+[node name="LeftLeg" type="MeshInstance3D" parent="LeftLegPivot"]
+position = Vector3(0, -0.38, 0)
 mesh = SubResource("Mesh_leg")
 surface_material_override/0 = SubResource("Material_trousers")
 
-[node name="RightLeg" type="MeshInstance3D" parent="."]
-position = Vector3(0.15, 0.39, 0)
+[node name="RightLegPivot" type="Node3D" parent="."]
+position = Vector3(0.15, 0.76, 0)
+
+[node name="RightLeg" type="MeshInstance3D" parent="RightLegPivot"]
+position = Vector3(0, -0.38, 0)
 mesh = SubResource("Mesh_leg")
 surface_material_override/0 = SubResource("Material_trousers")
 
@@ -109,5 +121,3 @@ collision_mask = 1
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
 current = true
-position_smoothing_enabled = true
-position_smoothing_speed = 8.0
