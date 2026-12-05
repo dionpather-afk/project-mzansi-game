@@ -68,3 +68,6 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 
 
 - Sprint 38 adds an empty explicit road/bridge connection registry and a read-only validator. No real crossing records are present. The registry requires common calibration, verified crossing IDs, existing road graph node IDs, measured bridge/approach dimensions, source evidence, explicit human approval and a passing terrain alignment review. It has not been populated or validated against real Greater Durban data. No road edges or scene geometry are generated.
+
+
+- Sprint 39 replaces the route search's repeated full-node scan with a binary min-heap Dijkstra implementation and adds detailed route results plus bounded position snapping. The code has not been tested in Godot. The fallback graph remains illustrative, and no full calibrated Greater Durban GIS graph exists yet. Routing currently treats roads as bidirectional and does not account for turn restrictions, one-way streets, traffic, closures, speed limits or travel time. Route cost is graph cost units only.
