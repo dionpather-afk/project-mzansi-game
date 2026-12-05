@@ -259,3 +259,8 @@ Only valid records explicitly marked verified are exported to a GeoJSON point re
 ## 20. Crossing placement preparation for the game world
 
 Sprint 33 adds a data-only conversion step from the Sprint 32 verified crossing point register into local game-space X/Z anchor coordinates. The tool requires an explicitly reviewed WGS84 origin and an explicit game-units-per-metre scale; both must match the final road and terrain calibration. It carries evidence and source identity forward and preserves missing bridge measurements as null. The result is a placement manifest, not a surveyed footprint or a ready-to-build bridge. No meshes, collision, road snapping or live-world changes are produced. Actual processing and calibration remain outstanding. See [Sprint 33 – Greater Durban Crossing Game-Geometry Preparation](SPRINT_33_GREATER_DURBAN_CROSSING_GAME_GEOMETRY_PREPARATION.md).
+
+
+## 21. Procedural bridge blockout framework
+
+Sprint 34 adds a reusable Godot component for a simple straight bridge deck, configurable supports and optional side railings, with optional box collision. It is intentionally isolated from the live world. Dimensions default to zero, so no structure is generated until explicit values are provided. The component does not infer orientation, elevation, foundations, river width or engineering dimensions. It is a low-poly blockout tool, not a surveyed or engineering-accurate bridge model. Godot testing and real crossing data remain outstanding. See [Sprint 34 – Greater Durban Bridge Structure Generation](SPRINT_34_GREATER_DURBAN_BRIDGE_STRUCTURE_GENERATION.md).
