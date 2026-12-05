@@ -22,6 +22,15 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("switch_character"):
+		var switched := CharacterRoster.request_next_character()
+		var hud := get_tree().get_first_node_in_group("game_hud")
+		if hud and hud.has_method("show_message"):
+			var active_data := CharacterRoster.get_active_character_data()
+			hud.show_message("Now playing: %s" % active_data.get("display_title", "Protagonist") if switched else "Character switch unavailable.")
+		get_viewport().set_input_as_handled()
+		return
+
 	if event.is_action_pressed("interact"):
 		var nearby_vehicle := get_tree().get_first_node_in_group("nearby_vehicle")
 		if nearby_vehicle and nearby_vehicle.has_method("toggle_driver"):
