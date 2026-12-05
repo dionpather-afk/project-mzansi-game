@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/missions/mission_target.tscn" id="7_target"]
 [ext_resource type="Script" path="res://scripts/story/story_manager.gd" id="8_story"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" path="res://scenes/cities/durban/greater_durban_world.tscn" id="10_world"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -26,6 +27,8 @@ shadow_enabled = true
 light_energy = 1.0
 
 [node name="DurbanCBDPrototypeBlock" parent="." instance=ExtResource("3_cbd")]
+
+[node name="GreaterDurbanWorld" parent="." instance=ExtResource("10_world")]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector3(0, 0.08, 0)
