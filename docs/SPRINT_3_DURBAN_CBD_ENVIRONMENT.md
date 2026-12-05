@@ -1,6 +1,6 @@
 # Project Mzansi – Sprint 3: First Durban CBD Environment
 
-**Status:** Procedural CBD block with four zebra crossings and approach stop lines committed; local Godot validation and geographic review pending.
+**Status:** Procedural CBD block with zebra crossings, stop lines and four cycling traffic-signal heads committed; local Godot validation and geographic review pending.
 
 ## Goal
 
@@ -19,12 +19,13 @@ Create the first small, lightweight, fictionalised city block to replace the emp
 - Eight simple building masses.
 - Basic windows, road markings and street lamps.
 - Four generic zebra crossings at the junction and stop lines on each approach.
+- Four low-poly traffic-signal heads with a simple north-south / east-west red, amber and green cycle.
 - Static collision for the pavements and building masses.
 - No copied map tiles, photographs, logos or third-party models.
 
 ## Accuracy warning
 
-All dimensions, placements, crossing positions and building shapes are temporary game-design placeholders. They are not claimed to match the measured position, height or footprint of any real Durban building or street. The Greater Durban geographical master plan and municipal GIS layers remain the reference for the next geography pass. Commercial reuse conditions for any external GIS data must be checked before derived data is incorporated.
+All dimensions, placements, crossing positions, signal positions and building shapes are temporary game-design placeholders. Signal timing is illustrative, not an operational traffic plan. They are not claimed to match the measured position, height or footprint of any real Durban building or street. The Greater Durban geographical master plan and municipal GIS layers remain the reference for the next geography pass. Commercial reuse conditions for any external GIS data must be checked before derived data is incorporated.
 
 ## Performance approach
 
@@ -36,6 +37,7 @@ The block uses simple box meshes and materials with no high-resolution textures.
 - [ ] Confirm player can walk along the road and pavements.
 - [ ] Confirm building and pavement collisions.
 - [ ] Check zebra crossing markings are visible and aligned with the junction.
+- [ ] Confirm traffic signals cycle through red, amber and green for the two crossing directions.
 - [ ] Check camera behaviour near buildings.
 - [ ] Check frame rate on the target PC.
 - [ ] Compare the block's scale and orientation with the approved Durban map plan before replacing placeholders with geographically grounded geometry.
