@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 2.3  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation, Sprint 22 GIS extraction, Sprint 23 graph-conversion, and Sprint 31 river-crossing/bridge-screening prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; prototype work is committed through Sprint 44, including the first vehicle, connected Greater Durban framework, road navigation, taxis, ambient traffic and pedestrian-aware traffic. Sprint 12 remains deferred for integration, testing and fixes; all untested features remain unverified.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
