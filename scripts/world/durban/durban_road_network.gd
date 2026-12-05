@@ -151,62 +151,139 @@ func nearest_node_id(world_position: Vector3) -> Variant:
 	return nearest_id
 
 
-func get_route(start_position: Vector3, destination_position: Vector3) -> PackedVector3Array:
-	var result := PackedVector3Array()
-	var start_id: Variant = nearest_node_id(start_position)
-	var destination_id: Variant = nearest_node_id(destination_position)
-	if start_id == null or destination_id == null:
-		return result
-	if start_id == destination_id:
-		result.append(road_nodes[destination_id])
-		return result
-
-	var distances: Dictionary = {}
-	var previous: Dictionary = {}
-	var unvisited: Array = []
+func nearest_node_id_with_limit(world_position: Vector3, maximum_distance: float) -> Dictionary:
+	var nearest_id: Variant = null
+	var nearest_distance := INF
 	for node_id in road_nodes.keys():
-		distances[node_id] = INF
-		previous[node_id] = null
-		unvisited.append(node_id)
-	distances[start_id] = 0.0
+		var node_position: Vector3 = road_nodes[node_id]
+		var distance := Vector2(world_position.x, world_position.z).distance_to(Vector2(node_position.x, node_position.z))
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest_id = node_id
+	if nearest_id == null or nearest_distance > maximum_distance:
+		return {"node_id": null, "distance": nearest_distance}
+	return {"node_id": nearest_id, "distance": nearest_distance}
 
-	while not unvisited.is_empty():
-		var current_id: Variant = null
-		var current_distance := INF
-		for candidate in unvisited:
-			if float(distances[candidate]) < current_distance:
-				current_distance = float(distances[candidate])
-				current_id = candidate
-		if current_id == null or current_distance == INF:
-			break
+
+func get_route(start_position: Vector3, destination_position: Vector3) -> PackedVector3Array:
+	var details := get_route_details(start_position, destination_position, INF)
+	return details.get("path", PackedVector3Array())
+
+
+func get_route_details(start_position: Vector3, destination_position: Vector3, maximum_snap_distance: float = 100.0) -> Dictionary:
+	if maximum_snap_distance <= 0.0:
+		return _route_failure("Maximum snap distance must be positive.")
+	var start_match := nearest_node_id_with_limit(start_position, maximum_snap_distance)
+	var end_match := nearest_node_id_with_limit(destination_position, maximum_snap_distance)
+	if start_match["node_id"] == null:
+		return _route_failure("Start position is too far from the road network.")
+	if end_match["node_id"] == null:
+		return _route_failure("Destination is too far from the road network.")
+	var result := get_route_between_node_ids(start_match["node_id"], end_match["node_id"])
+	result["start_snap_distance"] = start_match["distance"]
+	result["destination_snap_distance"] = end_match["distance"]
+	return result
+
+
+func get_route_between_node_ids(start_id: Variant, destination_id: Variant) -> Dictionary:
+	if not road_nodes.has(start_id) or not road_nodes.has(destination_id):
+		return _route_failure("Start or destination road node does not exist.")
+	if start_id == destination_id:
+		return {
+			"success": true, "reason": "", "path_ids": [start_id],
+			"path": PackedVector3Array([road_nodes[start_id]]), "total_cost": 0.0
+		}
+
+	# Dijkstra with a binary min-heap: avoids repeatedly scanning every unvisited node.
+	var distances: Dictionary = {start_id: 0.0}
+	var previous: Dictionary = {}
+	var heap: Array = []
+	_heap_push(heap, [0.0, start_id])
+
+	while not heap.is_empty():
+		var entry: Array = _heap_pop(heap)
+		var current_distance := float(entry[0])
+		var current_id: Variant = entry[1]
+		if current_distance > float(distances.get(current_id, INF)):
+			continue
 		if current_id == destination_id:
 			break
-		unvisited.erase(current_id)
-		for edge: Dictionary in adjacency[current_id]:
+		for edge: Dictionary in adjacency.get(current_id, []):
 			var neighbour: Variant = edge["to"]
-			if not unvisited.has(neighbour):
+			var edge_cost := float(edge["cost"])
+			if edge_cost <= 0.0 or not is_finite(edge_cost):
 				continue
-			var candidate_distance := current_distance + float(edge["cost"])
-			if candidate_distance < float(distances[neighbour]):
-				distances[neighbour] = candidate_distance
+			var new_distance := current_distance + edge_cost
+			if new_distance < float(distances.get(neighbour, INF)):
+				distances[neighbour] = new_distance
 				previous[neighbour] = current_id
+				_heap_push(heap, [new_distance, neighbour])
 
-	if float(distances[destination_id]) == INF:
-		return result
+	if not distances.has(destination_id):
+		return _route_failure("No connected road route exists between these nodes.")
 
-	var reverse_path: Array = []
+	var reverse_ids: Array = []
 	var cursor: Variant = destination_id
 	while cursor != null:
-		reverse_path.append(cursor)
+		reverse_ids.append(cursor)
 		if cursor == start_id:
 			break
-		cursor = previous[cursor]
-	if reverse_path.back() != start_id:
-		return result
-	reverse_path.reverse()
-	for node_id in reverse_path:
-		result.append(road_nodes[node_id])
-	return result
+		cursor = previous.get(cursor)
+	if reverse_ids.is_empty() or reverse_ids.back() != start_id:
+		return _route_failure("Route reconstruction failed.")
+	reverse_ids.reverse()
+
+	var path := PackedVector3Array()
+	for node_id in reverse_ids:
+		path.append(road_nodes[node_id])
+	return {
+		"success": true, "reason": "", "path_ids": reverse_ids,
+		"path": path, "total_cost": float(distances[destination_id])
+	}
+
+
+func _route_failure(reason: String) -> Dictionary:
+	return {
+		"success": false, "reason": reason, "path_ids": [],
+		"path": PackedVector3Array(), "total_cost": INF
+	}
+
+
+func _heap_push(heap: Array, entry: Array) -> void:
+	heap.append(entry)
+	var index := heap.size() - 1
+	while index > 0:
+		var parent_index := int((index - 1) / 2)
+		if float(heap[parent_index][0]) <= float(heap[index][0]):
+			break
+		var temporary: Variant = heap[parent_index]
+		heap[parent_index] = heap[index]
+		heap[index] = temporary
+		index = parent_index
+
+
+func _heap_pop(heap: Array) -> Array:
+	var root: Array = heap[0]
+	var last: Variant = heap.pop_back()
+	if heap.is_empty():
+		return root
+	heap[0] = last
+	var index := 0
+	while true:
+		var left := index * 2 + 1
+		var right := left + 1
+		var smallest := index
+		if left < heap.size() and float(heap[left][0]) < float(heap[smallest][0]):
+			smallest = left
+		if right < heap.size() and float(heap[right][0]) < float(heap[smallest][0]):
+			smallest = right
+		if smallest == index:
+			break
+		var temporary: Variant = heap[index]
+		heap[index] = heap[smallest]
+		heap[smallest] = temporary
+		index = smallest
+	return root
 
 
 func get_graph_status() -> String:
