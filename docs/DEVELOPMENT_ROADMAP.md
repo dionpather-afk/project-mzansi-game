@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 2.3  
-**Status:** Build-ahead approved; prototype work is committed through Sprint 44, including the first vehicle, connected Greater Durban framework, road navigation, taxis, ambient traffic and pedestrian-aware traffic. Sprint 12 remains deferred for integration, testing and fixes; all untested features remain unverified.  
+**Status:** Build-ahead approved; prototype work is committed through Sprint 45, including the first vehicle, connected Greater Durban framework, road navigation, taxis, ambient traffic, pedestrian-aware traffic and traffic-light-aware vehicles. Sprint 12 remains deferred for integration, testing and fixes; all untested features remain unverified.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -708,3 +708,24 @@ See [Sprint 43 – Greater Durban Traffic Behaviour and Road Safety](SPRINT_43_G
 **Limitations:** This is proximity-based visual behaviour. It does not provide physical collision avoidance, pedestrian crossing rules, traffic signals, emergency braking guarantees or a complete road-safety simulation.
 
 See [Sprint 44 – Greater Durban Pedestrian-Aware Traffic](SPRINT_44_GREATER_DURBAN_PEDESTRIAN_AWARE_TRAFFIC.md).
+
+
+## Sprint 45 – Greater Durban traffic-light-aware vehicles
+
+**Status:** Shared signal-approach logic connected to ambient traffic and the minibus taxi. Godot parsing, signal behaviour and target-hardware validation remain outstanding.
+
+- [x] Expose the CBD prototype junction's current signal state by travel direction.
+- [x] Add a reusable traffic-signal approach helper.
+- [x] Slow and stop ambient traffic before a red light.
+- [x] Treat amber as a stop only when the vehicle has sufficient braking distance.
+- [x] Resume smoothly when the relevant direction receives green.
+- [x] Apply the same behaviour to the Greater Durban minibus taxi.
+- [ ] Validate all four signal phases and both travel axes in Godot.
+- [ ] Confirm stop-line positioning, safe amber decisions and smooth departures.
+- [ ] Confirm vehicles ignore signals behind them and outside their approach corridor.
+- [ ] Check interaction with pedestrian slowdown, vehicle spacing and route reversals.
+- [ ] Profile performance on the target Dell.
+
+**Limitations:** The first implementation is connected to the single CBD prototype junction only. It does not yet add signals to Cato Manor, KwaMashu or Umlazi, and it is not a complete lane, intersection-priority or vehicle-physics simulation.
+
+See [Sprint 45 – Greater Durban Traffic-Light-Aware Vehicles](SPRINT_45_GREATER_DURBAN_TRAFFIC_LIGHT_AWARE_VEHICLES.md).
