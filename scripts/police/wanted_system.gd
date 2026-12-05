@@ -168,7 +168,7 @@ func get_save_data() -> Dictionary:
 
 func load_save_data(data: Dictionary) -> void:
 	wanted_stars = clampi(int(data.get("wanted_stars", 0)), 0, MAX_STARS)
-	phase = clampi(int(data.get("phase", Phase.CLEAR)), Phase.CLEAR, Phase.COOLDOWN) as Phase
+	phase = clampi(int(data.get("phase", Phase.CLEAR)), Phase.CLEAR, Phase.COOLDOWN)
 	current_character_id = str(data.get("current_character_id", CharacterRoster.active_character_id))
 	incident_reason = str(data.get("incident_reason", ""))
 	search_time_remaining = maxf(0.0, float(data.get("search_time_remaining", 0.0)))
