@@ -254,7 +254,7 @@ func _heap_push(heap: Array, entry: Array) -> void:
 	heap.append(entry)
 	var index := heap.size() - 1
 	while index > 0:
-		var parent_index := int((index - 1) / 2)
+		var parent_index: int = floori(float(index - 1) / 2.0)
 		if float(heap[parent_index][0]) <= float(heap[index][0]):
 			break
 		var temporary: Variant = heap[parent_index]

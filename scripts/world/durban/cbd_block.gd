@@ -110,7 +110,7 @@ func _build_traffic_signals() -> void:
 func _update_traffic_signals() -> void:
 	for head: Dictionary in _signal_heads:
 		var bulbs: Array = head["bulbs"]
-		var is_green_axis := (_signal_phase == 0 or _signal_phase == 1) == (head["axis"] == "north_south")
+		var is_green_axis: bool = (_signal_phase == 0 or _signal_phase == 1) == (head["axis"] == "north_south")
 		var active_index := 2 if is_green_axis and _signal_phase % 2 == 0 else 1 if is_green_axis else 0
 		if _signal_phase % 2 == 1 and is_green_axis:
 			active_index = 1
@@ -144,7 +144,7 @@ func _build_pedestrian_crossings() -> void:
 	var stripe_count := 9
 	var stripe_spacing := 1.35
 	for side in [-1.0, 1.0]:
-		var crossing_z := side * 10.5
+		var crossing_z: float = side * 10.5
 		for index in range(stripe_count):
 			var stripe_x := (float(index) - float(stripe_count - 1) * 0.5) * stripe_spacing
 			_box(
@@ -156,7 +156,7 @@ func _build_pedestrian_crossings() -> void:
 				false
 			)
 
-		var crossing_x := side * 10.5
+		var crossing_x: float = side * 10.5
 		for index in range(stripe_count):
 			var stripe_z := (float(index) - float(stripe_count - 1) * 0.5) * stripe_spacing
 			_box(
@@ -213,8 +213,8 @@ func _build_buildings() -> void:
 
 func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
 	# Original fictional retail frontage; no real company branding is used.
-	var road_facing := -sign(centre.x)
-	var face_x := centre.x + road_facing * (dimensions.x * 0.5 + 0.10)
+	var road_facing: float = -signf(centre.x)
+	var face_x: float = centre.x + road_facing * (dimensions.x * 0.5 + 0.10)
 	var glass_colour := Color(0.12, 0.27, 0.31, 0.88)
 	var frame_colour := Color(0.12, 0.14, 0.15)
 	var fascia_colour := [Color(0.12, 0.25, 0.34), Color(0.36, 0.18, 0.12), Color(0.18, 0.30, 0.22), Color(0.32, 0.25, 0.13)][building_index % 4]
@@ -249,7 +249,7 @@ func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -
 func _add_front_windows(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
 	var floors := maxi(2, int(dimensions.y / 3.2))
 	var road_facing := -sign(centre.x)
-	var face_x := centre.x + road_facing * (dimensions.x * 0.5 + 0.045)
+	var face_x: float = centre.x + road_facing * (dimensions.x * 0.5 + 0.045)
 	for floor_index in range(floors):
 		var y := 2.0 + float(floor_index) * 3.0
 		if y > dimensions.y - 1.0:
@@ -262,7 +262,7 @@ func _add_front_windows(building_index: int, centre: Vector3, dimensions: Vector
 func _add_upper_facade(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
 	# Alternating facade treatments keep the skyline from looking like repeated boxes.
 	var road_facing := -sign(centre.x)
-	var face_x := centre.x + road_facing * (dimensions.x * 0.5 + 0.12)
+	var face_x: float = centre.x + road_facing * (dimensions.x * 0.5 + 0.12)
 	var trim_colour := Color(0.28, 0.30, 0.30) if building_index % 2 == 0 else Color(0.78, 0.72, 0.61)
 
 	# Strong vertical facade edges and a roof parapet.
