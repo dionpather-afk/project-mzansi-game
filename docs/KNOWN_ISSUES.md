@@ -59,3 +59,6 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 
 
 - Sprint 35 adds an isolated bridge-road approach generator with explicit dimensions and elevations. It has not been run in Godot or connected to the bridge blockout, road graph or live world. The configured grade threshold is a prototype rejection guard, not an engineering or accessibility standard. Real road snapping, terrain conformity, curved approaches and verified elevations remain outstanding.
+
+
+- Sprint 36 adds a read-only bridge/road approach terrain-contact QA component. It requires manually supplied probe positions, expected heights and a terrain collision mask. It has not been tested in Godot or run against real terrain. It does not snap, deform or repair geometry; probe accuracy depends on the supplied calibration and collision-layer setup.
