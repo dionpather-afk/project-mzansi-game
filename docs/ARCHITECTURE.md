@@ -1,6 +1,6 @@
 # Project Mzansi – Technical Architecture
 
-**Document version:** 1.0  
+**Document version:** 1.1  
 **Status:** Proposed baseline – validate during implementation
 
 ## 1. Architecture goals
@@ -12,6 +12,7 @@
 - Reliable save/load and clear ownership of game data.
 - No unnecessary paid infrastructure.
 - Original or properly licensed content.
+- One connected Greater Durban world assembled from manageable region modules.
 
 ## 2. Proposed technology
 
@@ -37,13 +38,20 @@ These are proposed choices, not a claim that software has already been installed
 7. **Game services:** saving, loading, settings, audio and scene transitions.
 8. **Presentation:** menus, HUD, prompts, sound and visual effects.
 
-## 4. Modular location design
+## 4. Greater Durban world modules
 
-Each city or major location should be a separately managed module. The first module is Durban.
+The initial world is Greater Durban and includes all four agreed regions:
 
-The game should load only the areas needed for the current experience. Moving between areas should not require the entire future country map to remain in memory.
+- `durban/cbd`
+- `durban/beachfront`
+- `durban/cato_manor`
+- `durban/kwamashu`
+- `durban/umlazi`
+- Shared connecting roads, transport corridors and transition areas
 
-Shared systems should not be duplicated for each city. The player, inventory, money, mission history and story decisions should remain available when moving between supported locations.
+These are logical development modules, not separate disconnected game maps. The world manager should support continuous or staged travel between them while retaining player and mission state.
+
+Build and test one manageable area at a time. Use shared road, building, vegetation, street-prop and environment systems where appropriate. Do not duplicate common game systems for each region.
 
 ## 5. Proposed project structure
 
@@ -62,9 +70,10 @@ project-mzansi/
 │       └── durban/
 │           ├── cbd/
 │           ├── beachfront/
-│           ├── suburbs/
+│           ├── cato_manor/
+│           ├── kwamashu/
 │           ├── umlazi/
-│           └── kw_mashu/
+│           └── connectors/
 ├── scripts/
 │   ├── core/
 │   ├── player/
@@ -95,7 +104,16 @@ project-mzansi/
 
 This is a target structure. Create folders as the relevant work begins; do not add empty complexity just to fill the tree.
 
-## 6. Shared player data
+## 6. Geographic data and map construction
+
+- Use the Greater Durban geographical master plan as the source-of-truth planning document.
+- Validate roads, suburb boundaries, contours and transport layers against municipal GIS before detailed construction.
+- Record the source and licence for every external dataset.
+- Never copy proprietary map tiles or satellite imagery into the game.
+- Convert reference geography into original game-ready geometry, textures, signs and buildings.
+- Keep an explicit list of unverified streets, boundaries and landmarks; do not silently guess.
+
+## 7. Shared player data
 
 The save system is expected to retain:
 - Player identity and selected appearance options
@@ -109,7 +127,7 @@ The save system is expected to retain:
 
 The exact save format and migration approach must be decided and tested before the save system is considered complete.
 
-## 7. Mission design
+## 8. Mission design
 
 Each mission should have:
 - A unique, stable identifier
@@ -124,15 +142,16 @@ Each mission should have:
 
 Mission data should be separated from general player movement and vehicle code wherever practical.
 
-## 8. Performance approach
+## 9. Performance approach
 
 - Begin with a small playable area.
 - Reuse modular buildings, props and materials.
 - Prefer stylised 3D over expensive photorealism.
 - Use level-of-detail and visibility techniques when justified by testing.
 - Profile performance on the actual development PC.
+- Stream or load region modules as required rather than loading all of Greater Durban at once.
 - Do not set final graphics targets until the hardware has been checked.
 
-## 9. Quality and testing
+## 10. Quality and testing
 
-Test each system in isolation before connecting it to the full game. Test the complete player journey after integration. Keep known issues visible in GitHub Issues and do not describe an untested feature as complete.
+Test each system in isolation before connecting it to the full game. Test the complete player journey after integration. Test regional travel and save-state continuity as connectors are added. Keep known issues visible in GitHub Issues and do not describe an untested feature as complete.
