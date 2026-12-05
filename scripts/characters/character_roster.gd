@@ -46,11 +46,13 @@ var story_control_locked: bool = false
 
 
 func get_active_character_data() -> Dictionary:
-	return (characters.get(active_character_id, {}) as Dictionary).duplicate(true)
+	var data: Variant = characters.get(active_character_id, {})
+	return data.duplicate(true) if data is Dictionary else {}
 
 
 func get_character_data(character_id: String) -> Dictionary:
-	return (characters.get(character_id, {}) as Dictionary).duplicate(true)
+	var data: Variant = characters.get(character_id, {})
+	return data.duplicate(true) if data is Dictionary else {}
 
 
 func request_switch(character_id: String) -> bool:
