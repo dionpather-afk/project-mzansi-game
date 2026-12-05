@@ -1,6 +1,6 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 2.2  
+**Document version:** 2.3  
 **Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation, Sprint 22 GIS extraction and Sprint 23 graph-conversion prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
@@ -381,12 +381,29 @@ See [Sprint 25 – GIS Graph Calibration and Godot Integration](SPRINT_25_GIS_GR
 
 See [Sprint 26 – Greater Durban Road Connectivity QA](SPRINT_26_GREATER_DURBAN_ROAD_CONNECTIVITY_QA.md).
 
+## Sprint 27 – Greater Durban extraction audit and road-data readiness
+
+**Status:** Extraction-integrity audit committed. Full source extraction and audit execution remain pending.
+
+- [x] Audit all four area files and the merged GeoJSON.
+- [x] Report duplicate and overlapping OBJECTIDs between area filters.
+- [x] Detect source records without OBJECTIDs that may be omitted by the current merge.
+- [x] Compare the union of area OBJECTIDs with the merged file.
+- [x] Report road names, suburb/district coverage, geometry types and WGS84 bounds.
+- [ ] Run the full municipal download and extraction audit.
+- [ ] Resolve any missing records, overlaps or invalid geometries.
+- [ ] Review four-region map coverage and inter-region arterial links.
+- [ ] Generate and validate the calibrated graph only after map review.
+
+See [Sprint 27 – Greater Durban Extraction Audit](SPRINT_27_GREATER_DURBAN_EXTRACTION_AUDIT.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
 - **Sprint 25 – GIS graph calibration and Godot integration:** runtime loader with provisional fallback committed; real graph generation, calibration and engine testing remain pending.
 - **Sprint 26 – Greater Durban road connectivity QA:** graph topology checker committed; actual municipal graph generation, map review and Godot routing tests remain pending.
+- **Sprint 27 – Greater Durban extraction audit:** per-area/merged-file integrity checker committed; full download and audit execution remain pending.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
