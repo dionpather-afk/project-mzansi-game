@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 ## Sprint 2 prototype controller for keyboard and mouse testing.
 
+@export var protagonist_profile: ProtagonistProfile
 @export var walk_speed: float = 4.0
 @export var sprint_speed: float = 6.5
 @export var jump_velocity: float = 4.5
@@ -18,6 +19,8 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
 	add_to_group("player")
+	if protagonist_profile != null:
+		set_meta("character_id", protagonist_profile.character_id)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
