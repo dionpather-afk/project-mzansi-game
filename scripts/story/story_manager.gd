@@ -38,6 +38,15 @@ func _set_choice(selected_choice: String) -> void:
 		_show("You chose to prioritise the delivery. The time limit is tighter, but the reward is higher.")
 
 
+func load_choice(saved_choice: String) -> void:
+	if saved_choice == "help_neighbour" or saved_choice == "prioritise_delivery":
+		choice_id = saved_choice
+		choice_locked = true
+		var mission_manager := get_tree().get_first_node_in_group("mission_manager")
+		if mission_manager and mission_manager.has_method("apply_story_choice"):
+			mission_manager.apply_story_choice(choice_id)
+
+
 func _show(message: String) -> void:
 	var hud := get_tree().get_first_node_in_group("game_hud")
 	if hud and hud.has_method("show_message"):
