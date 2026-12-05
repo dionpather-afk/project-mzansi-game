@@ -411,17 +411,32 @@ See [Sprint 27 – Greater Durban Extraction Audit](SPRINT_27_GREATER_DURBAN_EXT
 
 See [Sprint 28 – Greater Durban Landmark Control Points](SPRINT_28_GREATER_DURBAN_LANDMARK_CONTROL_POINTS.md).
 
+## Sprint 29 – Greater Durban terrain and elevation foundation
+
+**Status:** ESRI ASCII Grid-to-tile converter and Godot heightfield tile loader committed. Real elevation download, reprojection, conversion, map review and Godot validation remain pending.
+
+- [x] Select a free global elevation-data baseline and record its resolution/datum constraints.
+- [x] Add a standard-library converter that tiles a reviewed projected elevation grid.
+- [x] Require explicit EPSG:32736 input CRS and reviewed UTM origin; do not guess coordinates.
+- [x] Add NODATA handling, elevation range and slope diagnostics, and a tile manifest.
+- [x] Add a Godot heightfield mesh loader with optional collision, not yet connected to the live world.
+- [ ] Obtain and process real SRTM coverage for the full Greater Durban study area.
+- [ ] Review coastline, hills, valleys, rivers and all four regional transitions.
+- [ ] Align terrain against verified road and landmark control points.
+- [ ] Test terrain mesh, collision, seams and performance in Godot on the target Dell.
+
+See [Sprint 29 – Greater Durban Terrain and Elevation](SPRINT_29_GREATER_DURBAN_TERRAIN_AND_ELEVATION.md).
+
 ## Next planned build stages
 
-These stages extend the connected-world foundation. They are planned work, not yet implemented:
+The next geographical stages depend on real source-data processing rather than adding more placeholder map systems:
 
-- **Sprint 25 – GIS graph calibration and Godot integration:** runtime loader with provisional fallback committed; real graph generation, calibration and engine testing remain pending.
-- **Sprint 26 – Greater Durban road connectivity QA:** graph topology checker committed; actual municipal graph generation, map review and Godot routing tests remain pending.
-- **Sprint 27 – Greater Durban extraction audit:** per-area/merged-file integrity checker committed; full download and audit execution remain pending.
-- **Sprint 28 – Greater Durban landmark control points:** seven-anchor register and validator committed; coordinate verification and map alignment remain pending.
-- Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
+- Complete road extraction and connectivity QA using actual Greater Durban road data.
+- Verify the seven P1 landmark control points and align them with terrain and roads.
+- Build the first terrain-backed regional blockout, keeping CBD/Point, Cato Manor, KwaMashu and Umlazi connected.
+- Only after those checks, replace provisional road routing and terrain placeholders in the live world.
 
-Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
+Sprint 12 remains the deferred integration and acceptance gate. Build-ahead does not mean untested systems are considered working.
 
 ## Long-term systems after the first vertical slice
 
