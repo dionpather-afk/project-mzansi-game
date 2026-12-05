@@ -228,3 +228,10 @@ Use public information broadly, but record source, date, confidence and reuse co
 The first address-based landmark anchors and priority road-corridor worklist are recorded in [Greater Durban Landmark Map and Priority Road Corridors](DURBAN_LANDMARK_MAP_AND_PRIORITY_CORRIDORS.md). This document covers CBD/Point, Cato Manor, KwaMashu/Bridge City and Umlazi, and distinguishes verified place/address references from road geometry that still needs extraction.
 
 The municipal road layer schema and query capabilities have been checked, but the selected line geometries were not successfully retrieved in this pass. No road geometry is being invented or marked verified. The next technical step is a usable municipal GeoJSON export and a connected map built from those features.
+
+
+## 16. Terrain and elevation reference
+
+Sprint 29 establishes a terrain pipeline for the four-region Greater Durban world. The initial free global baseline candidate is USGS/NASA SRTM 1 Arc-Second Global (approximately 30 m). The source uses WGS84 horizontal datum and EGM96 vertical datum, with elevations in metres. It is a broad terrain reference, not a survey-grade bare-earth model. The planned processing path is QGIS reprojection to EPSG:32736 (WGS 84 / UTM zone 36S), clipping to a reviewed study boundary and export to ESRI ASCII Grid. The repository converter then creates heightfield tiles for Godot.
+
+No real terrain raster, verified UTM origin or final study boundary has yet been committed. Do not treat the current flat/provisional world blockout as geographically accurate. See [Sprint 29 – Greater Durban Terrain and Elevation](SPRINT_29_GREATER_DURBAN_TERRAIN_AND_ELEVATION.md).
