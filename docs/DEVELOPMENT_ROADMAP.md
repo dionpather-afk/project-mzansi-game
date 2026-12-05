@@ -1,6 +1,6 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 2.1  
+**Document version:** 2.2  
 **Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation, Sprint 22 GIS extraction and Sprint 23 graph-conversion prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
@@ -365,11 +365,28 @@ See [Sprint 24 – Generate and Inspect Greater Durban Road Data](SPRINT_24_GENE
 
 See [Sprint 25 – GIS Graph Calibration and Godot Integration](SPRINT_25_GIS_GRAPH_CALIBRATION_AND_GODOT_INTEGRATION.md).
 
+## Sprint 26 – Greater Durban road connectivity QA
+
+**Status:** Standard-library topology checker and review procedure committed. Actual graph QA is pending full GIS extraction and calibration.
+
+- [x] Add graph structure checks for malformed nodes and invalid edges.
+- [x] Report duplicate edges, connected components and component bounds.
+- [x] Report isolated nodes, degree-one endpoints and degree distribution.
+- [x] Report edge-length statistics and configurable long-edge warnings.
+- [x] Keep source graph read-only; do not auto-join or delete roads.
+- [ ] Run the full extraction and validate the source GeoJSON.
+- [ ] Generate a calibrated graph and run connectivity QA.
+- [ ] Inspect component locations, missing corridors, false joins and long segments against the road map.
+- [ ] Test reviewed graph routing in Godot before changing the provisional runtime network.
+
+See [Sprint 26 – Greater Durban Road Connectivity QA](SPRINT_26_GREATER_DURBAN_ROAD_CONNECTIVITY_QA.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
 - **Sprint 25 – GIS graph calibration and Godot integration:** runtime loader with provisional fallback committed; real graph generation, calibration and engine testing remain pending.
+- **Sprint 26 – Greater Durban road connectivity QA:** graph topology checker committed; actual municipal graph generation, map review and Godot routing tests remain pending.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
