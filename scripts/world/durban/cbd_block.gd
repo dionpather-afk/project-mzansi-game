@@ -29,6 +29,8 @@ func _ready() -> void:
 	_build_pedestrian_crossings()
 	_build_buildings()
 	_build_street_furniture()
+	_build_street_signs()
+	_build_bus_stop()
 	_build_traffic_signals()
 	_update_traffic_signals()
 
@@ -202,6 +204,58 @@ func _build_street_furniture() -> void:
 			var x := side * 11.5
 			_box(self, "LampPost_%s_%02d" % [side, lamp_index], Vector3(0.18, 5.0, 0.18), Vector3(x, 2.5, z), Color(0.16, 0.17, 0.18), false)
 			_box(self, "LampHead_%s_%02d" % [side, lamp_index], Vector3(0.8, 0.18, 0.35), Vector3(x, 4.95, z), Color(0.86, 0.78, 0.54), false)
+
+
+func _build_street_signs() -> void:
+	# Temporary generic street-name blades. Replace labels only after GIS naming
+	# and exact junction placement have been checked.
+	for side in [-1.0, 1.0]:
+		var post := Node3D.new()
+		post.name = "StreetNameSign_%s" % side
+		post.position = Vector3(side * 12.2, 0.0, side * 14.0)
+		post.rotation.y = PI if side > 0.0 else 0.0
+		add_child(post)
+		_box(post, "SignPost", Vector3(0.12, 3.6, 0.12), Vector3(0, 1.8, 0), Color(0.16, 0.17, 0.18), false)
+		_add_street_name_blade(post, "CBD STREET", Vector3(0, 3.05, -0.09))
+		_add_street_name_blade(post, "CROSS STREET", Vector3(0, 3.72, -0.09))
+
+
+func _add_street_name_blade(parent: Node3D, wording: String, local_position: Vector3) -> void:
+	_box(parent, "StreetNameBlade", Vector3(2.8, 0.48, 0.12), local_position, Color(0.035, 0.22, 0.34), false)
+	var lettering := Label3D.new()
+	lettering.name = "StreetNameText"
+	lettering.text = wording
+	lettering.font_size = 48
+	lettering.pixel_size = 0.01
+	lettering.outline_size = 5
+	lettering.modulate = Color(1, 1, 1)
+	lettering.position = local_position + Vector3(0, 0, -0.075)
+	parent.add_child(lettering)
+
+
+func _build_bus_stop() -> void:
+	# One original, simplified roadside shelter to make the pavement feel lived-in.
+	var shelter := Node3D.new()
+	shelter.name = "PrototypeBusStop"
+	shelter.position = Vector3(10.0, 0.0, 35.0)
+	add_child(shelter)
+	var frame_colour := Color(0.16, 0.19, 0.2)
+	_box(shelter, "ShelterRoof", Vector3(3.8, 0.16, 1.8), Vector3(0, 2.65, 0), Color(0.22, 0.27, 0.29), false)
+	_box(shelter, "ShelterBack", Vector3(3.8, 2.25, 0.1), Vector3(0, 1.48, 0.82), Color(0.48, 0.57, 0.58), false)
+	_box(shelter, "ShelterSideLeft", Vector3(0.1, 2.25, 1.65), Vector3(-1.85, 1.48, 0), frame_colour, false)
+	_box(shelter, "ShelterSideRight", Vector3(0.1, 2.25, 1.65), Vector3(1.85, 1.48, 0), frame_colour, false)
+	_box(shelter, "BenchSeat", Vector3(2.7, 0.16, 0.48), Vector3(0, 0.62, 0.35), Color(0.32, 0.25, 0.18), false)
+	_box(shelter, "BenchSupport", Vector3(2.45, 0.55, 0.12), Vector3(0, 0.32, 0.35), frame_colour, false)
+	_box(shelter, "BusStopPost", Vector3(0.12, 2.8, 0.12), Vector3(2.25, 1.4, -0.7), frame_colour, false)
+	_box(shelter, "BusStopPanel", Vector3(0.8, 0.75, 0.12), Vector3(2.25, 2.35, -0.7), Color(0.035, 0.22, 0.34), false)
+	var stop_text := Label3D.new()
+	stop_text.name = "BusStopText"
+	stop_text.text = "BUS STOP"
+	stop_text.font_size = 42
+	stop_text.pixel_size = 0.01
+	stop_text.outline_size = 4
+	stop_text.position = Vector3(2.25, 2.35, -0.78)
+	shelter.add_child(stop_text)
 
 
 func _box(parent: Node3D, node_name: String, dimensions: Vector3, centre: Vector3, colour: Color, solid: bool) -> void:
