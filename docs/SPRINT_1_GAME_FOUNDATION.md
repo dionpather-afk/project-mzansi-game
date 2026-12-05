@@ -1,7 +1,7 @@
 # Project Mzansi – Sprint 1: Game Foundation
 
 **Status:** Project scaffold committed; local Godot validation pending.  
-**Target engine:** Godot 4.x  
+**Target engine:** Godot 4.7.2 stable (standard Windows x86_64 build; GDScript, not the .NET/C# build)  
 **Target device:** Dell Latitude 5420, Windows 11 Pro, Intel Core i5-1145G7, 8 GB RAM, Intel Iris Xe integrated graphics.
 
 ## Sprint goal
@@ -31,9 +31,15 @@ Create the smallest valid Godot project foundation that can be opened and launch
 
 These actions are configured but are not connected to gameplay yet.
 
+## Engine download choice
+
+Use the official Godot 4.7.2 stable standard Windows x86_64 download. Do not choose the .NET build because this project uses GDScript and does not need C#/.NET. The official Windows package is self-contained: extract it and run it; a conventional installer is not required. Do not use a preview/beta build for this sprint.
+
+Official download page: https://godotengine.org/download/windows/
+
 ## Hardware-conscious settings
 
-The project uses Godot's Compatibility renderer as a conservative starting point for the Intel Iris Xe integrated graphics. The initial scene is deliberately simple. This is a starting configuration, not a performance guarantee; actual frame rate and stability must be measured on the target PC.
+The project uses Godot's Compatibility renderer as a conservative starting point for the Intel Iris Xe integrated graphics. The initial scene is deliberately simple. This is a starting configuration, not a performance guarantee; actual frame rate and stability must be measured on the target PC. Godot's current documentation lists 4 GB RAM as the minimum and 8 GB as recommended for a simple native editor project. The laptop is therefore at the recommended memory level, but the integrated GPU and other running applications still make real-device testing essential.
 
 ## Local verification checklist
 
