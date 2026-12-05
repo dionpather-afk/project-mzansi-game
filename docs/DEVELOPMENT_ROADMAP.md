@@ -516,3 +516,20 @@ See [Sprint 31 – Greater Durban River Crossings and Bridge Foundation](SPRINT_
 - [ ] Approve verified crossing records for later game geometry preparation.
 
 See [Sprint 32 – Greater Durban Crossing Verification](SPRINT_32_GREATER_DURBAN_CROSSING_VERIFICATION.md).
+
+
+## Sprint 33 – Greater Durban crossing game-geometry preparation
+
+**Status:** Verified-crossing placement manifest generator committed. No actual verified dataset has been processed and no geometry has been created in Godot.
+
+- [x] Read only the Sprint 32 verified-crossings GeoJSON.
+- [x] Require a reviewed WGS84 origin and explicit shared game-units-per-metre scale.
+- [x] Convert verified point locations to local game X/Z anchors.
+- [x] Carry through road/river IDs, evidence references, crossing type and connection IDs.
+- [x] Preserve missing span, deck width, deck elevation and water clearance as null; infer no measurements.
+- [x] Exclude unverified, malformed, duplicate-ID and unsupported records.
+- [ ] Run after the full road/river extraction and human verification are complete.
+- [ ] Calibrate anchors against the final road graph and terrain.
+- [ ] Build and test actual crossing structures in Godot only after dimensions and connections are validated.
+
+See [Sprint 33 – Greater Durban Crossing Game-Geometry Preparation](SPRINT_33_GREATER_DURBAN_CROSSING_GAME_GEOMETRY_PREPARATION.md).
