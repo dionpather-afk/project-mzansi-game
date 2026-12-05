@@ -167,7 +167,8 @@ func nearest_node_id_with_limit(world_position: Vector3, maximum_distance: float
 
 func get_route(start_position: Vector3, destination_position: Vector3) -> PackedVector3Array:
 	var details := get_route_details(start_position, destination_position, INF)
-	return details.get("path", PackedVector3Array())
+	var route: PackedVector3Array = details.get("path", PackedVector3Array())
+	return route
 
 
 func get_route_details(start_position: Vector3, destination_position: Vector3, maximum_snap_distance: float = 100.0) -> Dictionary:
