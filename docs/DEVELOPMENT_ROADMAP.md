@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist framework committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist and Sprint 18 wanted-system frameworks committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -240,11 +240,28 @@ See [Sprint 16 – Living Greater Durban](SPRINT_16_LIVING_GREATER_DURBAN.md).
 
 See [Sprint 17 – Durban Protagonist and Character Framework](SPRINT_17_DURBAN_PROTAGONIST_AND_CHARACTER_FRAMEWORK.md).
 
+## Sprint 18 – Police and wanted framework
+
+**Status:** Six-level wanted-state logic, pursuit/search transitions, evidence records, lingering heat, character-switch lock integration, HUD display and save/load support committed; local Godot validation pending.
+
+- [x] Add six-level wanted-state framework and state phases.
+- [x] Add incident reporting, pursuit start, loss-of-contact search and renewed-pursuit methods.
+- [x] Add level-based placeholder response counts and search durations for game balancing.
+- [x] Keep evidence and lingering heat after immediate wanted stars clear.
+- [x] Add evidence-based recognition hook for future witness/CCTV/world integrations.
+- [x] Block character switching during reported, pursuit and search states.
+- [x] Display wanted stars, phase, search countdown and lingering heat on the HUD.
+- [x] Include wanted state, evidence and heat in local save/load.
+- [ ] Validate the complete state flow, switch restriction and save/load in Godot.
+- [ ] Add visible police characters/vehicles, navigation and pursuit AI in later stages.
+
+See [Sprint 18 – Police and Wanted Framework](SPRINT_18_POLICE_AND_WANTED_FRAMEWORK.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 18 – Police and wanted systems:** identification, pursuit, search, escape, heat and consequences, including the no-switch rule during active pursuit/unresolved wanted state.
+- **Sprint 19 – Visible police response prototype:** introduce original police character/vehicle placeholders and connect them to the wanted-state framework.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
