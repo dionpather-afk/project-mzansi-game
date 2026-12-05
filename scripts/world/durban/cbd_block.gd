@@ -17,6 +17,7 @@ const BUILDING_COLOURS := [
 
 func _ready() -> void:
 	_build_roads()
+	_build_pedestrian_crossings()
 	_build_buildings()
 	_build_street_furniture()
 
@@ -34,6 +35,58 @@ func _build_roads() -> void:
 	for dash_index in range(18):
 		var dash_z := -60.0 + float(dash_index) * 7.0
 		_box(self, "RoadDash_%02d" % dash_index, Vector3(0.18, 0.025, 3.2), Vector3(0, 0.095, dash_z), CONCRETE, false)
+
+
+
+func _build_pedestrian_crossings() -> void:
+	# Four zebra crossings make the first block readable to pedestrians.
+	# These are generic prototype markings, not a claim about a surveyed junction.
+	var stripe_colour := Color(0.88, 0.89, 0.85)
+	var stripe_count := 9
+	var stripe_spacing := 1.35
+	for side in [-1.0, 1.0]:
+		var crossing_z := side * 10.5
+		for index in range(stripe_count):
+			var stripe_x := (float(index) - float(stripe_count - 1) * 0.5) * stripe_spacing
+			_box(
+				self,
+				"Zebra_Main_%s_%02d" % [side, index],
+				Vector3(0.82, 0.025, 1.05),
+				Vector3(stripe_x, 0.105, crossing_z),
+				stripe_colour,
+				false
+			)
+
+		var crossing_x := side * 10.5
+		for index in range(stripe_count):
+			var stripe_z := (float(index) - float(stripe_count - 1) * 0.5) * stripe_spacing
+			_box(
+				self,
+				"Zebra_Cross_%s_%02d" % [side, index],
+				Vector3(1.05, 0.025, 0.82),
+				Vector3(crossing_x, 0.11, stripe_z),
+				stripe_colour,
+				false
+			)
+
+	# Stop lines sit just before each crossing, facing approaching traffic.
+	for side in [-1.0, 1.0]:
+		_box(
+			self,
+			"StopLine_Main_%s" % side,
+			Vector3(12.0, 0.025, 0.22),
+			Vector3(0, 0.105, side * 8.7),
+			stripe_colour,
+			false
+		)
+		_box(
+			self,
+			"StopLine_Cross_%s" % side,
+			Vector3(0.22, 0.025, 12.0),
+			Vector3(side * 8.7, 0.11, 0),
+			stripe_colour,
+			false
+		)
 
 
 func _build_buildings() -> void:
