@@ -49,7 +49,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Greater Durban road reference atlas](docs/DURBAN_ROAD_REFERENCE_ATLAS.md)
 - [Greater Durban landmarks and business atlas](docs/DURBAN_LANDMARKS_AND_BUSINESS_ATLAS.md)
 - [Technical architecture](docs/ARCHITECTURE.md)
-- [Development roadmap – all 12 sprints](docs/DEVELOPMENT_ROADMAP.md)
+- [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Sprint 1 – Game foundation](docs/SPRINT_1_GAME_FOUNDATION.md)
 - [Sprint 2 – Player movement](docs/SPRINT_2_PLAYER_MOVEMENT.md)
 - [Sprint 3 – Durban CBD environment](docs/SPRINT_3_DURBAN_CBD_ENVIRONMENT.md)
@@ -64,6 +64,8 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 12 – Integration test plan](docs/INTEGRATION_TEST_PLAN.md)
 - [Sprint 13 – Greater Durban world framework](docs/SPRINT_13_GREATER_DURBAN_WORLD_FRAMEWORK.md)
 - [Sprint 14 – Durban GIS road data pipeline](docs/SPRINT_14_GIS_ROAD_DATA_PIPELINE.md)
+- [Sprint 15 – Greater Durban landmarks](docs/SPRINT_15_DURBAN_REGIONAL_IDENTITY_AND_LANDMARKS.md)
+- [Sprint 16 – Living Greater Durban](docs/SPRINT_16_LIVING_GREATER_DURBAN.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
 - [Known issues and unverified work](docs/KNOWN_ISSUES.md)
@@ -72,7 +74,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Sprint 1–11 prototype scaffolds committed; Sprint 13 connected Greater Durban framework and Sprint 14 GIS pipeline documentation committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes and Sprint 16 living-world prototype committed. Sprint 12 remains reserved for full integration, testing and fixes.  
 **Repository:** Private.  
 **Release:** Not exported or published. Product Owner approval is required before distribution.
 
