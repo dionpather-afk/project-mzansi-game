@@ -656,3 +656,18 @@ See [Sprint 40 – Police Vehicle Road-Route Following](SPRINT_40_POLICE_VEHICLE
 - [ ] Add multiple vehicles, passenger AI, fares, timetables, traffic rules and realistic vehicle physics in later work.
 
 See [Sprint 41 – Greater Durban Minibus Taxi Route Service](SPRINT_41_GREATER_DURBAN_MINIBUS_TAXI_ROUTE_SERVICE.md).
+
+
+## Sprint 42 – Greater Durban ambient road traffic
+
+**Status:** Three lightweight road-graph traffic car prototypes committed. Godot, collision and performance validation remain outstanding.
+
+- [x] Add a reusable low-poly ambient car route follower.
+- [x] Add one route-following car for each CBD–Cato Manor, CBD–KwaMashu and CBD–Umlazi corridor.
+- [x] Use the shared road graph, bounded route snapping and no off-road fallback.
+- [x] Spawn vehicles partway along separate corridors and reverse them at route endpoints.
+- [ ] Validate movement, route completion and failure behaviour in Godot.
+- [ ] Test vehicle interactions and performance on the target Dell.
+- [ ] Add lane discipline, traffic lights, junction priority, vehicle spacing and collision avoidance in later work.
+
+See [Sprint 42 – Greater Durban Ambient Road Traffic](SPRINT_42_GREATER_DURBAN_AMBIENT_ROAD_TRAFFIC.md).
