@@ -690,3 +690,21 @@ See [Sprint 42 – Greater Durban Ambient Road Traffic](SPRINT_42_GREATER_DURBAN
 **Limitations:** This is a small visual traffic prototype. It does not implement collision physics, pedestrian detection, traffic lights, stop signs, lane discipline, overtaking, traffic congestion, road rules or real vehicle handling. Vehicle spacing only considers other ambient vehicles travelling broadly in the same direction and close to the same route line. Routes remain dependent on the provisional or unverified road graph.
 
 See [Sprint 43 – Greater Durban Traffic Behaviour and Road Safety](SPRINT_43_GREATER_DURBAN_TRAFFIC_BEHAVIOUR_AND_ROAD_SAFETY.md).
+
+
+## Sprint 44 – Greater Durban pedestrian-aware traffic
+
+**Status:** Lightweight pedestrian proximity slowdown committed. Godot behaviour, stopping distance and target-hardware validation remain outstanding.
+
+- [x] Detect pedestrians registered in the shared `pedestrians` group.
+- [x] Reduce ambient vehicle speed when a pedestrian is ahead and close to the vehicle's route line.
+- [x] Blend braking through the existing acceleration-rate limit rather than stopping instantly.
+- [x] Keep the check lightweight and avoid changing pedestrian AI or road geometry.
+- [ ] Validate that vehicles slow before reaching pedestrians and do not visibly overlap them.
+- [ ] Check that pedestrians outside the vehicle's forward path do not cause unnecessary braking.
+- [ ] Confirm traffic resumes smoothly after the pedestrian clears the path.
+- [ ] Profile the added checks on the target Dell.
+
+**Limitations:** This is proximity-based visual behaviour. It does not provide physical collision avoidance, pedestrian crossing rules, traffic signals, emergency braking guarantees or a complete road-safety simulation.
+
+See [Sprint 44 – Greater Durban Pedestrian-Aware Traffic](SPRINT_44_GREATER_DURBAN_PEDESTRIAN_AWARE_TRAFFIC.md).
