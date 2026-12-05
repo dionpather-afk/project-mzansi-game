@@ -7,7 +7,8 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 - The project has not yet been opened and run in Godot on the target Dell.
 - All scripts, scenes, input actions and resource references remain unverified in the actual engine.
 - No Windows export has been created.
-- Sprint 19 visible police response has not been tested in Godot; officer and vehicle movement, collision, search reacquisition and cleanup are unverified.
+- Sprint 19–20 police response has not been tested in Godot; officer and vehicle movement, obstacle avoidance, line of sight, compliance, arrest, search reacquisition and cleanup are unverified.
+- Sprint 20 uses simple obstacle-aware steering, not full road-network navigation. The Greater Durban road graph and navigation mesh are not yet validated.
 
 ## Geography and environment
 
@@ -28,7 +29,7 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 
 ## Long-term game scope
 
-- The three-protagonist framework and six-level wanted/evidence logic now have early code prototypes. Full playable character switching, independent character routines, automatic witness/CCTV detection, visible police characters and vehicles, pursuit AI, arrest gameplay, heat decay, full economy, businesses, property, broader activities and detailed Greater Durban regions remain unfinished.
+- The three-protagonist framework and six-level wanted/evidence logic now have early code prototypes. Full playable character switching, independent character routines, automatic witness/CCTV detection, visible police characters and vehicles, road-aware pursuit AI, tested arrest gameplay, heat decay, full economy, businesses, property, broader activities and detailed Greater Durban regions remain unfinished.
 
 ## Test ownership and exit
 
