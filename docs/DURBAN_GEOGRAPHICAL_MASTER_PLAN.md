@@ -264,3 +264,8 @@ Sprint 33 adds a data-only conversion step from the Sprint 32 verified crossing 
 ## 21. Procedural bridge blockout framework
 
 Sprint 34 adds a reusable Godot component for a simple straight bridge deck, configurable supports and optional side railings, with optional box collision. It is intentionally isolated from the live world. Dimensions default to zero, so no structure is generated until explicit values are provided. The component does not infer orientation, elevation, foundations, river width or engineering dimensions. It is a low-poly blockout tool, not a surveyed or engineering-accurate bridge model. Godot testing and real crossing data remain outstanding. See [Sprint 34 – Greater Durban Bridge Structure Generation](SPRINT_34_GREATER_DURBAN_BRIDGE_STRUCTURE_GENERATION.md).
+
+
+## 22. Bridge approaches and road transitions
+
+Sprint 35 adds an isolated Godot component that generates two straight wedge-shaped road approaches from explicit outer road elevations to a configured bridge deck top. Approach length and width are explicit inputs; optional collision is generated from the mesh. A configurable grade ratio rejects steep blockouts but is not an engineering standard. The component does not snap to the road graph or conform to terrain and is not connected to the live world. Actual road bearings and elevations require verified GIS data and engine testing. See [Sprint 35 – Greater Durban Bridge Approaches and Road Integration](SPRINT_35_GREATER_DURBAN_BRIDGE_APPROACHES_AND_ROAD_INTEGRATION.md).
