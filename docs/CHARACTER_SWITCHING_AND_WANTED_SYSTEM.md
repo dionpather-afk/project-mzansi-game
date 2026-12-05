@@ -1,128 +1,198 @@
 # Project Mzansi – Playable Characters, Character Switching and Wanted System
 
-**Document version:** 1.0  
-**Status:** Approved design direction – implementation deferred  
-**Priority:** Core game design requirement  
-**Implementation:** Not part of Sprint 0 or the first technical build unless separately prioritised by the Product Owner
+**Document version:** 1.1  
+**Status:** Approved long-term design requirement; implementation deferred  
+**Priority:** Core game design  
+**Benchmark research checked:** 5 December 2026  
+**Implementation:** Not part of Sprint 0 or the first vertical slice
 
 ## 1. Purpose
 
-Define the long-term three-protagonist structure and the character-switching and police-response systems. The design takes broad lessons from modern open-world games. Project Mzansi must create its own original characters, stories, interface, rules, animations and implementation.
+This document records the three-protagonist vision, character-switching rules and wanted/police-response system. Project Mzansi must create its own characters, story, interface, rules, police logic, animations and presentation.
 
-## 2. Three-protagonist identity and regional roots
+These requirements must inform architecture and story planning now. They are not to be built in the current sprint or first Durban CBD vertical slice.
 
-The intended main playable cast is:
+## 2. The three protagonists
 
-| Character | Regional identity | Cultural identity |
+| Region / future setting | Required protagonist identity | Development order |
 |---|---|---|
-| Durban protagonist | Durban and KwaZulu-Natal | Black South African Zulu man |
-| Cape Town protagonist | Cape Town and Western Cape | Coloured South African man |
-| Gauteng protagonist | Gauteng | White South African man |
+| Durban, KwaZulu-Natal | A black South African Zulu man | First |
+| Cape Town, Western Cape | A Coloured South African man | Later |
+| Gauteng | A white South African man | Later |
 
-These are deliberate character identities and regional roots, not permission to reduce people to stereotypes. Each protagonist must be written as an individual with a name, family, history, personality, strengths, flaws, relationships, ambitions and personal story. Their language, accent, clothing, social circles and everyday experiences must be researched and portrayed with care and variety.
+The Durban protagonist is developed first because Greater Durban is the first game world. Cape Town and Gauteng are future expansion scope and must not delay a convincing, connected Greater Durban.
 
-The Durban protagonist is the first character to be developed because Greater Durban is the first game world. The Cape Town and Gauteng protagonists and their regions belong to the longer-term game vision; they must not delay the establishment of a convincing, connected Greater Durban.
+These are the identities of the three lead characters, not a claim that everyone in those regions belongs to one group. Each lead must be an individual with an original name, family, history, personality, voice, ambitions, strengths, flaws, relationships and personal story.
 
-The three protagonists should eventually have intersecting stories and reasons to work together. Their connections must be established through original writing rather than copied character relationships from another game.
+**Representation rules**
+- Do not use race, culture, language or place of origin as a shortcut for personality, intelligence, morality or criminality.
+- Research local language, accent, clothing, music, family life, work, neighbourhoods and everyday experiences with care.
+- Give all three protagonists equal narrative respect and meaningful personal arcs.
+- Show the full diversity of South African communities; do not reduce any region or community to a stereotype.
+- Use original dialogue and obtain appropriate rights for voice performances.
 
-## 3. Character switching
+## 4. Project Mzansi switching rules
 
-The player should be able to switch between the three protagonists in suitable free-roam situations once each character has been introduced and unlocked.
+### 4.1 Unlocking
+- The opening story introduces the Durban protagonist first.
+- Switching is unlocked through story progress, not from the first minute.
+- The Cape Town and Gauteng leads become selectable only after they have been introduced and their story arcs have been unlocked.
+- The future regional expansions must not be started just to demonstrate a switching menu.
 
-The system should support three types of switching:
+### 4.2 When switching is allowed
+Switching is allowed during suitable free roam when:
+- The selected protagonist has been unlocked and is available.
+- No active mission or story scene requires the current protagonist.
+- The current protagonist has no active pursuit or unresolved wanted state.
+- The target protagonist is not unavailable because of a story-critical event.
 
-1. **Free switching:** The player chooses an available protagonist during normal free roam.
-2. **Story-locked switching:** A mission or story scene temporarily requires one specific protagonist so the player experiences the intended point of view.
-3. **Story-directed switching:** A mission automatically changes the controlled protagonist at a planned moment, or asks the player to switch to another protagonist to continue.
+### 4.3 When switching is blocked
+Switching is blocked when:
+- Police are actively pursuing the current protagonist.
+- The current protagonist has an unresolved wanted state, including the active search/evasion phase.
+- A mission locks control to one protagonist.
+- A story sequence is controlling the character.
+- The selected protagonist is unavailable for a clear story reason.
 
-Switching should be meaningful, not just a menu trick:
-- Each protagonist has a current location and an independent routine when not controlled.
-- The inactive protagonists should continue believable activities where practical.
-- Switching should show what the selected character is doing, rather than making every character wait motionless.
-- Missions may make another protagonist available, place them in danger, or require a coordinated change of control.
-- The game should communicate clearly when switching is unavailable and why.
+The game must explain why switching is unavailable. Do not make the player think the control is broken.
 
-### Police pursuit restriction
+**Core rule:** The player cannot escape police consequences simply by switching to another protagonist. A character switch must never erase wanted status, evidence or an investigation.
 
-**Project Mzansi rule:** The player cannot switch away from a protagonist who is actively being pursued by police. For the initial design, switching is also locked while that protagonist has an unresolved active wanted state, including the search/evade phase. The player must deal with the incident and clear the pursuit first.
+### 4.4 Inactive protagonist behaviour
+When another protagonist is selected:
+- The inactive character retains their location, health, money, clothing, possessions, vehicles, progression and current activity.
+- They should continue suitable independent routines where practical.
+- They must not magically teleport out of danger or clear a police investigation.
+- A short transition should communicate where the selected character is and what they are doing.
+- The system must be designed around the performance limits of the target PC.
 
-This is a deliberate game rule.
+### 4.5 Missions and teamwork
+The eventual game may include:
+- Missions requiring one specific protagonist.
+- Missions where the player chooses which protagonist leads.
+- Missions where two or three protagonists work together when the story supports it.
+- Different dialogue, approaches or outcomes based on who is present.
+- Contextual partner commands such as follow, wait, drive or separate, if practical.
 
-A future design review may consider tightly authored exceptions for story missions, but these must never become an easy way to erase a police pursuit.
+Do not assume all three characters will always be physically together. Their meetings must make sense in the story and world.
 
-## 4. Wanted, heat and police response
+## 5. Wanted stars and police attention
 
-Project Mzansi should have a visible wanted-star indicator and a layered police-response system. The final number of levels and exact thresholds must be balanced through playtesting. A six-level structure is a useful benchmark to investigate, not a locked implementation decision.
+Project Mzansi should use a visible wanted indicator with up to six levels, represented by stars. The stars communicate the seriousness of the incident and the intensity of the response.
 
-The system should distinguish between:
-- **No active attention:** No one has reported or identified the incident.
-- **Heat / being noticed:** A witness, alarm, camera or other evidence source may have reported something, but a full pursuit has not necessarily started.
-- **Wanted / active response:** Police have enough information to respond and search for the suspect.
-- **Active pursuit:** Police have identified or located the protagonist and are chasing or confronting them.
-- **Search / evasion:** Police have temporarily lost sight but are still looking for the suspect.
-- **Cleared:** The search has ended and the wanted state is removed.
+The six levels are a design framework. They do not fix exact crime thresholds, agencies, equipment or response patterns.
 
-### Evidence and identification
-
-Police response should be based on what the world can reasonably know, not magical knowledge of the player's exact location.
-
-Potential sources of information include:
-- Witnesses reporting what they actually saw.
-- Shop, building and traffic/security cameras where appropriate.
-- Alarms and emergency calls.
-- Descriptions of clothing, masks, physical appearance and companions.
-- Vehicle make, colour, registration or other identifying features where the game supports them.
-- Whether the suspect is seen again during the search.
-
-The player should have fair, understandable ways to reduce identification, such as leaving the area, changing clothing, changing vehicles, separating from companions or avoiding further witnesses. These are fictional game mechanics, not real-world evasion instructions.
-
-## 5. Wanted-level consequences
-
-As the wanted level rises, police response should become more organised and difficult to escape. Possible stages for balancing:
-
-| Level | Intended gameplay pressure |
+| Level | Project Mzansi response concept |
 |---|---|
-| 1 | Local report or minor police attention; a chance to stop, explain or escape |
-| 2 | Active local pursuit; more officers respond and search |
-| 3 | Coordinated pursuit; roadblocks or additional patrol support may appear |
-| 4 | Wider area response; specialist police support and stronger search pressure |
-| 5 | Major incident response; multiple units, wider road controls and sustained search |
-| 6 | Highest escalation; exceptional law-enforcement response and very difficult escape |
+| 0 stars | No active wanted status |
+| 1 star | A minor incident is reported; nearby officers may investigate, warn or attempt a stop |
+| 2 stars | Local pursuit; additional patrol vehicles respond |
+| 3 stars | Wider coordinated response; additional patrols, search activity and possible road controls |
+| 4 stars | Serious incident response; specialist police resources may be deployed |
+| 5 stars | Major coordinated response across a wider area; high-risk pursuit |
+| 6 stars | Exceptional, severe incident; very difficult escape and serious consequences |
 
-This table is a starting design proposal only. Police units, equipment, tactics, response times and legal consequences must be researched and fictionalised appropriately for the South African setting. Do not copy American police agencies or assume US procedures apply in South Africa.
+The exact South African agencies, terminology, vehicles, procedures and legal consequences must be researched before implementation. Do not transplant US SWAT or military behaviour into Durban. Build a believable, fictionalised South African response model and do not present invented procedures as real SAPS policy.
 
-Possible consequences of being caught include arrest, mission failure or interruption, loss of carried cash, vehicle impoundment, fines or other story/gameplay consequences. The exact rules must be fair, communicated to the player and tested. Do not punish the player arbitrarily.
+## 6. Separate wanted level from lingering heat
 
-## 6. South African setting and authenticity
+The game must distinguish between an immediate pursuit and the information police retain afterwards.
 
-The police and wanted system must feel grounded in the South African world being portrayed. Research the relevant local context before designing police vehicles, uniforms, terminology, emergency services, dispatch behaviour or legal consequences. Use fictional agencies or clearly fictionalised representations where needed.
+**Wanted level**
+- Measures how actively law enforcement is pursuing the protagonist now.
+- Drives immediate response and pursuit intensity.
+- Falls only when the incident has genuinely been escaped or resolved.
 
-The system must work across the planned regions without assuming that Durban, Cape Town and Gauteng are identical. Local geography, roads, population density, transport, camera coverage and community context should affect how a pursuit plays.
+**Heat / identification**
+- Measures what police or investigators know about the people involved.
+- Can remain after the immediate chase ends.
+- May include a description of face, clothing, vehicle, weapon, accomplice or recorded evidence.
+- Can lead to a later stop, search or renewed pursuit if the protagonist is recognised.
 
-## 7. Design principles
+A character switch must not clear evidence or heat from a shared incident. If more than one protagonist was involved, evidence may remain linked to each person.
 
-- Player freedom balanced with clear story restrictions.
-- No switching to erase an active police consequence.
-- Inactive protagonists continue to feel like people with their own lives.
-- Police should react to evidence and information, not omniscience.
-- Escalation should be understandable and proportionate.
-- Players should have more than one fair way to resolve a pursuit.
-- Character identities must be respectful, specific and fully developed.
-- All characters, missions, dialogue, UI, art and systems must be original.
+## 7. Six-level escalation and consequences
 
-## 8. Implementation status
+The response should become more organised and difficult as the wanted level rises:
 
-**Not built. Not scheduled for the first vertical slice.**
+- **Lower levels:** investigation, warnings, stops and local patrol response.
+- **Middle levels:** active foot and vehicle pursuits, coordinated units and wider searches.
+- **Higher levels:** specialist response, road controls and more persistent pursuit pressure.
+- **Maximum level:** an exceptional event with serious risk, difficult escape conditions and meaningful consequences.
 
-This document records the approved long-term direction so it is not lost while Sprint 0 and the first Durban prototype focus on foundations. Before implementation, create detailed character biographies, unlock progression, switching UI/flow, wanted-state logic, police AI states, save data, mission exceptions and test cases.
+The player should understand why the level rises. Consider the seriousness of the incident, witnesses, evidence, repeated offences, danger to the public and resistance to intervention. Do not make every minor mistake trigger an extreme response. Where appropriate, an officer may investigate, warn, issue a penalty or attempt an arrest before a full pursuit begins.
 
-## 9. Benchmark research
+Possible consequences of being caught include arrest, mission interruption or failure, loss of selected carried cash/items, vehicle impoundment, fines or story consequences. The exact rules must be fair, clearly communicated and tested.
 
-- Switching between protagonists is not unrestricted in every story situation; some sections lock the player to a character, some missions allow switching, and some direct a switch.
-- The inactive protagonist has their own routine rather than simply waiting.
-- The wanted system considers witnesses and reports, and the police can use descriptions such as clothing and vehicles when searching.
-- Players have options to reduce recognition and escape; the wanted system is more evidence- and context-aware than a simple automatic response to every crime.
+## 8. Escape, arrest and recovery
 
+The future system should support:
+- Breaking direct line of sight.
+- Leaving the immediate search area.
+- Police search activity after losing sight of the protagonist.
+- Lingering heat and identification evidence.
+- Clothing and vehicle recognition states.
+- Arrest and escape outcomes.
+- Loss, confiscation or recovery of selected money, items and vehicles.
+- Impound or recovery costs where appropriate.
+- Mission and relationship consequences when a protagonist is arrested or injured.
 
-References:
+These are fictional game mechanics only. Mission design must not become real-world instructions for evading law enforcement.
 
+## 9. Save data and technical requirements
+
+The save system must eventually retain, separately for each protagonist:
+- Unlock status and story progress.
+- Current and last safe location.
+- Health, skills and progression.
+- Clothing and appearance.
+- Money, inventory and owned items.
+- Vehicles and ownership.
+- Current activity and availability.
+- Wanted level and heat/identification state.
+- Relationships and important story consequences.
+
+The shared world must also retain mission state, incidents involving multiple protagonists, evidence, police search state and important NPC/faction reactions.
+
+The technical design should use:
+- A protagonist registry.
+- Separate per-character state records.
+- A switching-eligibility service.
+- A wanted/evidence service.
+- Mission rules that can lock, permit or direct switching.
+
+The UI must not be the only place where switching restrictions are enforced.
+
+## 10. Future acceptance tests
+
+The system is not complete until tests demonstrate that:
+1. The player can unlock and switch between all three protagonists after the relevant story introductions.
+2. Each protagonist retains a separate location, profile and progression.
+3. Story missions can lock or direct switching correctly.
+4. Switching is blocked during an active wanted pursuit or unresolved wanted state.
+5. The game explains why switching is unavailable.
+6. Switching never clears wanted status or evidence from an incident.
+7. Police attention can remain after the immediate pursuit ends.
+8. Wanted levels produce visibly different and tested response intensities.
+9. Arrest, escape and recovery outcomes save correctly.
+10. The system runs acceptably on the target development PC.
+
+## 11. Delivery priority
+
+This design is approved as a long-term requirement, but it is **not** part of Sprint 0 or the first vertical slice.
+
+Implementation order:
+1. Build and prove the Durban protagonist and core player systems.
+2. Complete the first Durban CBD vertical slice.
+3. Establish the wider Greater Durban world and story.
+4. Design and implement the wanted/evidence foundation when the core world supports it.
+5. Introduce the Cape Town and Gauteng protagonists with their future regional story arcs.
+6. Implement and test the complete multi-protagonist switching system.
+
+Plan for three protagonists in the architecture early. Keep the first playable experience focused on Durban.
+
+## 12. Originality rule
+
+Project Mzansi may learn from broad open-world design patterns, but must create its own character designs, biographies, dialogue, story progression, switching interface, wanted-star artwork, police logic, missions, audio, animation and visual effects.
+
+Do not copy other games' assets, code, maps, character likenesses, dialogue, mission sequences, interface artwork or other protected expression.
