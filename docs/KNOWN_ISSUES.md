@@ -50,3 +50,6 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 - Sprint 30 adds an eThekwini hydrology downloader, river-line coordinate converter and Godot ribbon renderer. The municipal source layers have been identified but the full data has not been downloaded, mapped or aligned. The live world has no new water surfaces, shoreline, bridges or water physics. Code remains untested in Godot.
 
 - Sprint 32 adds a human-review CSV and verified-only crossing GeoJSON exporter. It has not been run against actual candidate data. Evidence URLs and reviewer declarations are recorded but not independently authenticated; verified output is a point register, not surveyed bridge geometry. No bridge dimensions or Godot structures are generated.
+
+
+- Sprint 33 adds a verified-crossing placement-manifest generator. It has not been run against real verified crossings because Sprint 22/30 extraction and Sprint 32 review are still pending. Its local equirectangular X/Z anchors are preparation coordinates only and require calibration against the final road/terrain origin and scale. It creates no bridge meshes, collision, road snapping or live-world changes; missing dimensions remain null.
