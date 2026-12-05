@@ -1,6 +1,6 @@
 # Project Mzansi – Project Overview
 
-**Document version:** 1.1  
+**Document version:** 1.2  
 **Status:** Working baseline  
 **Project phase:** Sprint 0 – Foundation
 
@@ -22,7 +22,24 @@ The first world is a connected, fictionalised Greater Durban. It will be built i
 - The story may include fictional vehicle theft and an investigation into a fictional criminal network. Missions must remain fictional entertainment, not real-world criminal instruction.
 - Player choices should have understandable consequences and support story continuity.
 
-## 3. Geographic accuracy
+## 3. Long-term protagonists and character switching
+
+The planned main playable cast consists of three protagonists with these regional and cultural identities:
+- Durban: a black South African Zulu man.
+- Cape Town: a Coloured South African man.
+- Gauteng: a white South African man.
+
+The Durban protagonist is developed first because Greater Durban is the first game world. Cape Town and Gauteng characters and settings are longer-term scope and must not delay the completion of the Greater Durban world.
+
+The player should eventually be able to switch between unlocked protagonists during suitable free-roam situations. Story missions may lock the player to a particular protagonist or direct a switch at a planned moment. Inactive protagonists should have their own routines and current activities where practical.
+
+**Police restriction:** The intended Project Mzansi rule is that a player cannot switch away from a protagonist who is being actively pursued or has an unresolved wanted state. The player must resolve the pursuit first. This prevents character switching from becoming a shortcut to erase consequences.
+
+Character identity must be developed respectfully and individually. Do not use ethnicity as a personality, behaviour or criminality stereotype.
+
+The full design, including the wanted-star and police-response system, is in [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md). These features are approved long-term requirements but are not part of Sprint 0 or the first vertical slice.
+
+## 4. Geographic accuracy
 
 Real Greater Durban geography is a core design requirement, not optional background decoration.
 
@@ -38,7 +55,7 @@ The goal is a convincing, geographically grounded game interpretation. Do not cl
 
 The working geographical scope, reference sources and outstanding checks are maintained in [the Greater Durban geographical master plan](DURBAN_GEOGRAPHICAL_MASTER_PLAN.md).
 
-## 4. Original intellectual property
+## 5. Original intellectual property
 
 All key creative elements must be original or properly licensed:
 - Characters and character biographies
@@ -52,7 +69,7 @@ The project may take broad genre inspiration from open-world games. It must not 
 
 The working title “Project Mzansi” is provisional and requires a name and trademark check before commercial release.
 
-## 5. Initial platform and release scope
+## 6. Initial platform and release scope
 
 - Platform: Windows PC.
 - Mode: single-player.
@@ -61,7 +78,7 @@ The working title “Project Mzansi” is provisional and requires a name and tr
 - Controller support: considered during development, but not allowed to delay the first playable build.
 - Console releases: possible future investigation only; not part of the initial commitment.
 
-## 6. First playable vertical slice
+## 7. First playable vertical slice
 
 The first vertical slice should prove that the core game works end to end:
 1. Start the game.
@@ -76,7 +93,7 @@ The first vertical slice should prove that the core game works end to end:
 
 The CBD slice is the first technical proof, not the full geographical scope of the game.
 
-## 7. Success measures
+## 8. Success measures
 
 The vertical slice is successful when:
 - It runs reliably on the agreed development hardware.
@@ -87,16 +104,17 @@ The vertical slice is successful when:
 - Third-party assets have recorded licence information.
 - The Product Owner has reviewed and approved the milestone.
 
-## 8. Out of scope for the first vertical slice
+## 9. Out of scope for the first vertical slice
 
 - The full Greater Durban map in the first technical demo
 - Johannesburg or Cape Town
 - Multiplayer or online services
 - A large catalogue of vehicles
 - Advanced police, combat or simulation systems
+- Three-character switching and the full wanted/police-response system
 - Console certification and release
 - Paid tools or services unless separately approved
 
-## 9. Product ownership
+## 10. Product ownership
 
 The Product Owner sets priorities and approves scope, major design decisions and public releases. Technical implementation should be explained in plain language, with risks and trade-offs raised before they become expensive problems.
