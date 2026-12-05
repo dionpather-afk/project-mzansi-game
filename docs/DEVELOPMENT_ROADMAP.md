@@ -1,147 +1,198 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.7  
-**Status:** Build-ahead approach approved; prototype implementation through Sprint 11 committed; full integration and local testing deferred to Sprint 12  
+**Document version:** 1.8  
+**Status:** Build-ahead approved; Sprint 1–11 prototype work and demo documentation committed; Sprint 12 reserved for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
 
-Work in small, reviewable steps. Product Owner has approved a build-ahead sequence: continue implementing the planned sprints before the first full local play-test. Keep every sprint labelled as implemented-but-unverified until it is run in Godot. After the planned build is assembled, perform a dedicated integration, bug-fix and performance test pass. A milestone is not technically validated merely because files have been created.
+The Product Owner has approved building the planned prototype systems before the first full local play-test. Every feature remains **implemented but unverified** until it is run in Godot. Sprint 12 is the dedicated integration, bug-fix, performance and acceptance phase.
 
-The [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) is the product checklist for feature scope, priorities and acceptance checks. Keep it updated as decisions are made. A planned feature is not a completed feature.
+The [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) remains the product checklist. A planned feature is not a completed feature, and an untested code scaffold is not a verified working feature.
 
 ## Sprint 0 – Foundation
 
-- Confirm repository privacy and access.
-- Establish project documentation and working rules.
-- Confirm the development PC specifications and available storage.
-- Verify that the proposed free tools can be installed and used.
-- Create a prioritised backlog and asset licence register.
-- Establish backup and change-control rules.
-- Confirm Greater Durban as the first complete world scope: CBD/beachfront, Cato Manor, KwaMashu and Umlazi.
-- Establish the geographical master plan and authoritative GIS/planning sources.
-- Identify the road, suburb, contour and transport layers needed for detailed mapping.
-- Record unverified geography and data-licensing questions.
-- Record the long-term three-protagonist, character-switching and wanted-system requirements without beginning implementation.
-- Establish the master game features register.
+- [x] Establish private GitHub repository and working rules.
+- [x] Record target PC specifications and free-tool direction.
+- [x] Establish the project overview, architecture and feature register.
+- [x] Confirm Greater Durban as the first world: CBD/beachfront, Cato Manor, KwaMashu and Umlazi.
+- [x] Establish geographical master plan, road atlas and landmark/business atlas.
+- [x] Record the long-term three-protagonist, character-switching and wanted-system requirements.
+- [ ] Complete municipal GIS extraction, geographic validation and commercial-use review.
 
-**Exit check:** The project is organised, the toolchain is verified, the four-region Greater Durban scope and long-term character requirements are documented, the feature register is established, and the first technical test can begin. Detailed GIS extraction remains a tracked task until completed.
+**Exit note:** The planning foundation is documented. Actual Godot installation and municipal GIS extraction are still to be verified.
 
 ## Sprint 1 – Game foundation
 
-**Status:** Project scaffold committed to GitHub; local Godot validation is still required.
+**Status:** Project scaffold committed; local Godot validation pending.
 
-- [x] Create the Godot project configuration.
-- [x] Establish the initial scene and script structure.
-- [x] Add basic project settings and keyboard input actions.
-- [x] Add a lightweight 3D boot scene and startup confirmation.
-- [ ] Install/confirm Godot 4.x on the target PC.
-- [ ] Open the project, run the main scene and confirm there are no parse/resource errors.
-- [ ] Record the Godot version and test result.
+- [x] Godot project configuration and Compatibility renderer.
+- [x] Main scene and startup script.
+- [x] Keyboard input actions and ignore rules.
+- [ ] Open and run on the target Dell; record the exact Godot version and any errors.
 
-**Exit check:** The project opens and runs on the target PC, displays the Sprint 1 status screen and prints the startup confirmation. See [Sprint 1 – Game Foundation](SPRINT_1_GAME_FOUNDATION.md).
+See [Sprint 1 – Game Foundation](SPRINT_1_GAME_FOUNDATION.md).
 
-## Sprint 2 – Player
+## Sprint 2 – First playable character
 
-**Status:** Prototype files committed; local testing pending. Sprint 1 local validation remains outstanding.
+**Status:** Player controller, temporary capsule, camera and movement code committed; local validation pending.
 
-- [x] Create a temporary capsule player character.
-- [x] Implement walking, running, jumping and gravity.
-- [x] Add a third-person spring-arm camera.
-- [x] Add a simple test arena with floor collision.
-- [x] Add mouse-look with pitch limits and mouse capture toggle.
-- [ ] Open and run the prototype in Godot on the target PC.
-- [ ] Test movement, jumping, mouse-look, camera follow and collision; fix any errors.
+- [x] Walking, running, jumping and gravity.
+- [x] Third-person spring-arm camera and mouse-look.
+- [x] Temporary player collision and visual.
+- [ ] Validate movement, camera and collision in Godot.
 
 See [Sprint 2 – Player Movement](SPRINT_2_PLAYER_MOVEMENT.md).
 
 ## Sprint 3 – First Durban environment
 
-- Build a compact fictionalised CBD test area.
-- Add a small road, pavements, buildings and street props.
-- Add basic lighting and navigation space.
-- Check performance.
+**Status:** Lightweight CBD-inspired block committed; local and geographic validation pending.
+
+- [x] Crossing roads and pavements with collision.
+- [x] Eight placeholder building masses and simple windows.
+- [x] Road markings and street lamps.
+- [x] Integrated into the main scene.
+- [ ] Validate performance and player movement through the block.
+- [ ] Replace placeholder dimensions/positions with a GIS-reviewed layout before claiming geographic accuracy.
+
+See [Sprint 3 – Durban CBD Environment](SPRINT_3_DURBAN_CBD_ENVIRONMENT.md).
 
 ## Sprint 4 – First vehicle
 
-- Add one original or properly licensed test vehicle.
-- Implement entry and exit.
-- Implement steering, acceleration and braking.
-- Add a basic driving camera.
+**Status:** Basic low-poly vehicle, entry/exit, driving controls and camera committed; physics tests pending.
+
+- [x] Vehicle placeholder and collision.
+- [x] Proximity-based entry and exit.
+- [x] Acceleration, reverse, steering and braking.
+- [x] Third-person driving camera.
+- [ ] Validate handling, collision and player/camera restoration.
+
+See [Sprint 4 – First Vehicle](SPRINT_4_FIRST_VEHICLE.md).
 
 ## Sprint 5 – Living world
 
-- Add a small number of pedestrians.
-- Add simple pedestrian movement and reactions.
-- Test basic traffic or local transport presence if performance allows.
-- Keep activity believable and respectful.
+**Status:** Three placeholder pedestrians with waypoint movement committed; validation pending.
 
-## Sprint 6 – Interaction
+- [x] Small pedestrian population.
+- [x] Lightweight waypoint walking.
+- [ ] Validate routes, collisions and performance.
+- [ ] Add traffic/public transport only if hardware performance allows.
 
-- Add interaction prompts.
-- Allow the player to speak to a character.
-- Add a simple dialogue flow.
-- Add interaction with at least one world object.
+See [Sprint 5 – Living World](SPRINT_5_LIVING_WORLD.md).
+
+## Sprint 6 – Interaction and dialogue
+
+**Status:** Proximity interaction and timed dialogue HUD committed; validation pending.
+
+- [x] Pedestrian interaction areas.
+- [x] Press E to speak to a nearby pedestrian.
+- [x] Temporary on-screen dialogue.
+- [x] Vehicle entry takes priority when close to the car.
+- [ ] Validate interaction ranges and input priority.
+
+See [Sprint 6 – Interaction and Dialogue](SPRINT_6_INTERACTION_DIALOGUE.md).
 
 ## Sprint 7 – Mission system
 
-- Add mission start, objective tracking and completion.
-- Add failure/retry behaviour.
-- Add a basic reward.
-- Test mission state changes.
+**Status:** First delivery mission, objectives, timer, failure and retry committed; validation pending.
 
-## Sprint 8 – Opening story chapter
+- [x] Pickup and delivery objectives.
+- [x] Mission progress and completion.
+- [x] Time limit, failure and retry.
+- [x] Prototype reward result.
+- [ ] Validate all mission paths in Godot.
 
-- Introduce the main character and opening situation.
-- Add the first story characters and clues.
-- Add a meaningful player choice.
-- Record any consequence needed by later missions.
+See [Sprint 7 – Mission System](SPRINT_7_MISSION_SYSTEM.md).
 
-## Sprint 9 – Economy and saving
+## Sprint 8 – Opening story
 
-- Add basic money and inventory.
-- Connect mission rewards to the economy.
-- Implement save and load.
-- Test progress persistence after closing and reopening the game.
+**Status:** Opening setup and meaningful two-way choice committed; branch testing pending.
+
+- [x] Original Durban opening situation.
+- [x] Choice to help a neighbour first or prioritise delivery.
+- [x] Choice changes the mission time limit and reward.
+- [ ] Validate both story branches and consequences.
+
+See [Sprint 8 – Opening Story](SPRINT_8_OPENING_STORY.md).
+
+## Sprint 9 – Economy and save/load
+
+**Status:** Offline money, inventory and JSON save/load scaffolds committed; persistence tests pending.
+
+- [x] Money and inventory data.
+- [x] Delivery reward connected to the player balance.
+- [x] Parcel inventory changes on pickup/delivery.
+- [x] Local save/load for money, inventory, mission and story choice.
+- [ ] Validate save/load after closing and reopening the game.
+
+See [Sprint 9 – Economy and Save/Load](SPRINT_9_ECONOMY_SAVE_LOAD.md).
 
 ## Sprint 10 – Polish and reliability
 
-- Improve controls, UI, audio and feedback.
-- Fix priority bugs.
-- Test performance and stability.
-- Prepare controller support where practical.
+**Status:** Basic pause/resume overlay committed; further polish and checks pending.
+
+- [x] Pause/resume with Escape.
+- [x] Mouse released while paused and recaptured on resume.
+- [ ] Improve visuals, animation, audio and accessibility.
+- [ ] Profile and fix performance issues during Sprint 12.
+- [ ] Add controller support if feasible.
+
+See [Sprint 10 – Polish and Reliability](SPRINT_10_POLISH_RELIABILITY.md).
 
 ## Sprint 11 – Demo preparation
 
-- Run a full test of the vertical slice.
-- Fix release-blocking issues.
-- Prepare a build and simple player instructions.
-- Review third-party licences and credits.
-- Obtain Product Owner approval before any public upload or announcement.
+**Status:** Player instructions, release checklist and integration plan committed; no export or publication performed.
 
-## Sprint 12 – Full integration and acceptance\n\n**Status:** Planned; this is the deferred test and fix sprint approved by the Product Owner.\n\n- [ ] Open the complete project in Godot on the target Dell.\n- [ ] Test every scene, script, resource reference and input action.\n- [ ] Test player, camera, collision, vehicle, pedestrians, interactions, story, mission, economy, save/load and pause.\n- [ ] Fix errors and repeat failed tests.\n- [ ] Check performance and memory use on the actual hardware.\n- [ ] Review asset rights, credits and release safety.\n- [ ] Present the demo candidate for Product Owner acceptance.\n\nSee [Sprint 12 – Integration Test Plan](INTEGRATION_TEST_PLAN.md).\n\n## Long-term systems after the first vertical slice
+- [x] Player quick-start guide.
+- [x] Demo release checklist.
+- [x] Full integration test plan.
+- [ ] Prepare Windows export after testing and matching export templates.
+- [ ] Review asset licences and credits.
+- [ ] Obtain Product Owner approval before any distribution.
 
-The following are recorded requirements, not commitments to implement in the initial prototype:
+See [Sprint 11 – Demo Preparation](SPRINT_11_DEMO_PREPARATION.md).
+
+## Sprint 12 – Full integration, testing and acceptance
+
+**Status:** Planned. This is the deferred test-and-fix sprint approved by the Product Owner.
+
+- [ ] Open the complete project in Godot on the target Dell.
+- [ ] Check project import, scenes, scripts, resource paths and input actions.
+- [ ] Test player, camera, collision, vehicle, pedestrians and interactions.
+- [ ] Test both story choices, mission completion, failure and retry.
+- [ ] Test money, inventory, save/load and pause/resume.
+- [ ] Fix errors and repeat failed tests.
+- [ ] Check performance and memory use on the actual hardware.
+- [ ] Review asset rights, credits and release safety.
+- [ ] Present a demo candidate for Product Owner acceptance.
+
+See [Sprint 12 – Integration Test Plan](INTEGRATION_TEST_PLAN.md).
+
+## Long-term systems after the first vertical slice
+
+These are documented requirements for later development, not included in the current small prototype:
+
 - Complete the three-protagonist cast and regional story arcs.
 - Add free, story-locked and story-directed character switching.
 - Give inactive protagonists independent routines and current activities.
-- Prevent switching away from a protagonist during an unresolved police pursuit/wanted state.
+- Prevent switching away during an unresolved wanted state or active pursuit.
 - Build the evidence-aware wanted, heat, search, escape and escalating police-response systems.
-- Test how wanted status, money, vehicles, missions and character state are saved.
+- Add vehicle ownership/customisation, a richer economy, broader activities and deeper world simulation.
 
-See [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md) for the design baseline and the [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) for feature IDs and acceptance checks.
+See [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md) and the [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md).
 
-## Greater Durban world expansion after the vertical slice
+## Greater Durban expansion
 
-Once the CBD vertical slice proves the technology, build the wider world in this order:
+The first prototype block is only a technology test. The full agreed Greater Durban world still includes all four regions and must be built and connected in this order:
 
-1. Cato Manor / Umkhumbane and its western connections.
-2. KwaMashu and its northern connections.
-3. Umlazi and its southern connections.
-4. Integrate and test all four regions as one Greater Durban world.
+1. Durban CBD and beachfront foundation.
+2. Cato Manor / Umkhumbane and western connections.
+3. KwaMashu and northern connections.
+4. Umlazi and southern connections.
+5. Integrate and validate all four as one connected Greater Durban world.
 
-This regional build sequence does not remove any of the four regions from the agreed first-world scope.
+The current CBD block is fictionalised and uses placeholder dimensions. Do not treat it as an accurate map of Durban until GIS review is complete.
 
-## Deferred integration and test pass\n\nAt the Product Owner's direction, continue building through Sprint 11 before the first full local test session. Sprint 12 is reserved for integration, testing, bug fixes and acceptance. Do not describe any unrun feature as working or complete.\n\n## Important planning limits
+## Release control
 
-This roadmap targets a playable starting point and a staged path to a detailed Greater Durban world, not an immediate full-scale commercial production. Sprint duration and feature scope may change after the first hardware and engine tests. Do not commit to a release date until the work has been measured.
+No public upload, distribution or announcement without explicit Product Owner approval. No paid tools, subscriptions or asset purchases without explicit approval.
