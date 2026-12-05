@@ -269,3 +269,8 @@ Sprint 34 adds a reusable Godot component for a simple straight bridge deck, con
 ## 22. Bridge approaches and road transitions
 
 Sprint 35 adds an isolated Godot component that generates two straight wedge-shaped road approaches from explicit outer road elevations to a configured bridge deck top. Approach length and width are explicit inputs; optional collision is generated from the mesh. A configurable grade ratio rejects steep blockouts but is not an engineering standard. The component does not snap to the road graph or conform to terrain and is not connected to the live world. Actual road bearings and elevations require verified GIS data and engine testing. See [Sprint 35 – Greater Durban Bridge Approaches and Road Integration](SPRINT_35_GREATER_DURBAN_BRIDGE_APPROACHES_AND_ROAD_INTEGRATION.md).
+
+
+## 23. Bridge-to-terrain alignment checks
+
+Sprint 36 adds a read-only Godot QA component that probes terrain collision at manually supplied approach/road points and compares hit elevations with expected surface heights. It reports gaps or height differences but never changes terrain or road geometry. Its collision layer, probe locations and expected heights require careful setup. No real Greater Durban terrain has been processed or tested in Godot. See [Sprint 36 – Greater Durban Bridge Terrain Alignment QA](SPRINT_36_GREATER_DURBAN_BRIDGE_TERRAIN_ALIGNMENT.md).
