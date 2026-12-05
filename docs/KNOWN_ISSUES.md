@@ -12,12 +12,12 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 
 - The first CBD block is a fictionalised low-poly prototype with placeholder dimensions and placements.
 - Municipal road geometry has not yet been exported and validated for the playable block.
-- The four agreed Greater Durban regions are not yet built as a connected game world.
+- The four agreed Greater Durban regions have a provisional connected-world blockout; road geometry, scale, terrain, landmarks and travel connections still need geographic and in-engine validation.
 - Commercial reuse permissions for municipal GIS-derived data require confirmation before incorporation.
 
 ## Gameplay
 
-- The player is a capsule placeholder; no final protagonist model or animation exists.
+- The Durban lead now has an original low-poly placeholder body and identity resource; final character artwork, clothing detail, animation, voice and biography are not complete.
 - Camera collision, slopes, stairs and varied terrain are not implemented.
 - Vehicle handling is a basic prototype; wheels, suspension, sound, damage, ownership and customisation are not implemented.
 - Pedestrians use simple waypoint loops; they do not yet avoid one another or react to the wider world.
@@ -27,7 +27,7 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 
 ## Long-term game scope
 
-- The three-protagonist system, character switching, evidence-aware wanted system, police response, full economy, businesses, property, broader activities and the remaining Greater Durban regions are documented requirements for later work, not part of the current prototype.
+- The three-protagonist framework and six-level wanted/evidence logic now have early code prototypes. Full playable character switching, independent character routines, automatic witness/CCTV detection, visible police characters and vehicles, pursuit AI, arrest gameplay, heat decay, full economy, businesses, property, broader activities and detailed Greater Durban regions remain unfinished.
 
 ## Test ownership and exit
 
