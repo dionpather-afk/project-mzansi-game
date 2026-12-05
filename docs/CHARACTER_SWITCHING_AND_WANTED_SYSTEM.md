@@ -1,7 +1,7 @@
 # Project Mzansi – Playable Characters, Character Switching and Wanted System
 
 **Document version:** 1.1  
-**Status:** Approved long-term design requirement; initial roster and switching-gate prototype committed in Sprint 17  
+**Status:** Approved long-term design requirement; initial roster/switching-gate prototype committed in Sprint 17 and six-level wanted/evidence framework committed in Sprint 18  
 **Priority:** Core game design  
 **Benchmark research checked:** 5 December 2026  
 **Implementation:** Not part of Sprint 0 or the first vertical slice
@@ -93,6 +93,16 @@ The six levels are a design framework. They do not fix exact crime thresholds, a
 | 6 stars | Exceptional, severe incident; very difficult escape and serious consequences |
 
 The exact South African agencies, terminology, vehicles, procedures and legal consequences must be researched before implementation. Do not transplant US SWAT or military behaviour into Durban. Build a believable, fictionalised South African response model and do not present invented procedures as real SAPS policy.
+
+## 5A. Sprint 18 technical prototype status
+
+Sprint 18 has added a six-level wanted-state service with Reported, Pursuit and Search phases, an immediate search timer, per-character evidence records and lingering heat. The player HUD can display the wanted stars, current phase, search countdown and remaining heat.
+
+The current framework exposes methods for future gameplay events to report an incident, begin pursuit, lose direct contact, renew pursuit and check a previously recorded evidence match. These are callable system hooks; automatic witness, CCTV, clothing or vehicle recognition is not connected yet.
+
+The prototype deliberately blocks character switching during any unresolved wanted state, including the search phase. When the immediate search ends, wanted stars clear but recorded evidence and heat remain.
+
+No police officer models, patrol vehicles, driving AI, arrest interactions or real-world police procedures are implemented by this sprint. The six response counts and search durations are temporary game-balancing values only.
 
 ## 6. Separate wanted level from lingering heat
 
