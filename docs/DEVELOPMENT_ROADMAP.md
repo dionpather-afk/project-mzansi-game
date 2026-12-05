@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline and Sprint 15 landmark silhouettes committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes and Sprint 16 living-world prototype committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -210,13 +210,24 @@ See [Sprint 14 – Durban GIS Road Data Pipeline](SPRINT_14_GIS_ROAD_DATA_PIPELI
 
 See [Sprint 15 – Greater Durban Regional Identity and Landmarks](SPRINT_15_DURBAN_REGIONAL_IDENTITY_AND_LANDMARKS.md).
 
+## Sprint 16 – Living Greater Durban
+
+**Status:** Six regional pedestrians, three transport-stop markers and one moving minibus-taxi placeholder committed; local Godot validation pending.
+
+- [x] Add two lightweight pedestrians to each of Cato Manor, KwaMashu and Umlazi.
+- [x] Give regional pedestrians short local waypoint routes and simple greetings.
+- [x] Add a basic taxi/bus stop marker in each outlying region.
+- [x] Add one moving minibus-taxi placeholder on a short CBD test route.
+- [ ] Validate pedestrian movement, collision, taxi movement and interaction in Godot.
+- [ ] Measure frame rate and memory use on the target Dell.
+- [ ] Develop time-based routines and proper public-transport behaviour after the world clock and geographic road network are ready.
+
+See [Sprint 16 – Living Greater Durban](SPRINT_16_LIVING_GREATER_DURBAN.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 14 – Geographic road network:** GIS data workflow, coordinate reference, scale calibration, named roads, intersections and connected routes.
-- **Sprint 15 – Regional identity and landmarks:** distinct neighbourhood patterns, civic/community facilities, verified public landmarks and original low-poly landmark assets.
-- **Sprint 16 – Living Greater Durban:** lightweight traffic, taxis/minibus taxis, buses/rail representation, pedestrian activity and local daily routines.
 - **Sprint 17 – Protagonist and character systems:** Durban protagonist foundation, character data, switching framework and inactive-character routines.
 - **Sprint 18 – Police and wanted systems:** identification, pursuit, search, escape, heat and consequences, including the no-switch rule during active pursuit/unresolved wanted state.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
