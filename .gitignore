@@ -1,0 +1,17 @@
+# Godot generated/imported data
+.godot/
+
+# Exported game builds
+/export/
+/exports/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files and logs
+*.tmp
+*.log
