@@ -133,3 +133,10 @@ The Greater Durban road atlas should ultimately contain:
 ## 7. Acceptance rule
 
 A road is not marked geographically verified merely because its name appears in a table. It must have a valid mapped geometry, correct locality, checked connections and a recorded source. All approximations must remain visibly labelled as approximations until checked.
+
+
+## 8. Priority corridor follow-up
+
+The address anchors and region-by-region road-corridor worklist are now in [Greater Durban Landmark Map and Priority Road Corridors](DURBAN_LANDMARK_MAP_AND_PRIORITY_CORRIDORS.md). Key additions include the Cato Manor Heritage Centre's official approach directions via the Mayville turnoff, Cato Manor Road and Francois Road, and the KwaMnyandu Shopping Centre's confirmation that the M30 / Griffiths Mxenge Highway runs through Umlazi and links to higher-mobility routes including the N2 and M4.
+
+The actual road-line geometries remain pending export. These road names and route clues must not be treated as a completed connected road graph until the municipal geometry has been extracted and checked.
