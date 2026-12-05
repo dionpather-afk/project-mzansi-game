@@ -1,6 +1,6 @@
 # Project Mzansi – Sprint 2: First Playable Character
 
-**Status:** Player controller, temporary model, third-person camera, procedural placeholder walk/run cycle and camera follow smoothing committed; local Godot validation pending.  
+**Status:** Player controller, temporary model, third-person camera, procedural placeholder walk/run cycle, pivot-based limb motion and scripted camera follow smoothing committed; local Godot validation pending.  
 **Target:** Godot 4.7 feature line, GDScript, Compatibility renderer.
 
 ## Sprint goal
@@ -9,8 +9,8 @@ Create the first controllable character prototype in a small test arena. This is
 
 ## Prototype files
 
-- `scenes/player/player.tscn`: CharacterBody3D with capsule collision, temporary low-poly body parts, spring arm collision and third-person camera with position smoothing.
-- `scripts/player/player_controller.gd`: walking, running, jumping, gravity, acceleration, facing rotation, mouse-look and lightweight procedural limb movement.
+- `scenes/player/player.tscn`: CharacterBody3D with capsule collision, temporary low-poly body parts, shoulder/hip pivots, spring-arm collision and third-person camera.
+- `scripts/player/player_controller.gd`: walking, running, jumping, gravity, acceleration, facing rotation, mouse-look, pivot-based procedural limb movement and exponential camera-rig follow smoothing.
 - `scenes/core/main.tscn`: player scene integrated into the current Greater Durban prototype.
 
 ## Controls
@@ -24,7 +24,7 @@ Create the first controllable character prototype in a small test arena. This is
 | E | Interact / enter vehicle |
 | Left mouse click | Recapture the mouse if released |
 
-The mouse controls the character's horizontal facing direction and the camera's vertical angle. Movement follows the character's facing direction. The camera pitch is limited to avoid flipping over. The spring arm checks collision layer 1 to help keep the camera from passing through world geometry; the camera uses gentle positional smoothing to reduce abrupt follow movement. The temporary walk/run cycle swings the arms and legs in opposition; it is a placeholder until proper character animation assets are produced.
+The mouse controls the character's horizontal facing direction and the camera's vertical angle. Movement follows the character's facing direction. The spring arm checks collision layer 1 to help keep the camera from passing through world geometry. Camera follow smoothing is applied to the spring-arm pivot in script, rather than relying on a Camera3D smoothing property. Arms and legs now rotate around shoulder/hip pivot nodes, giving the placeholder gait a more natural hinge point. This remains a temporary procedural animation.
 
 ## Not included yet
 
@@ -37,9 +37,9 @@ Final character art, authored animation clips, camera tuning inside complex buil
 - [ ] Confirm the temporary character appears in the test world.
 - [ ] Test forward, backward, left and right movement.
 - [ ] Test walking, running and jumping.
-- [ ] Confirm arms and legs move while walking/running and return to rest when stopped.
+- [ ] Confirm arms and legs swing from the shoulder/hip pivots and return to rest when stopped.
 - [ ] Move the mouse and confirm horizontal view rotation and vertical camera pitch.
-- [ ] Confirm the camera follows smoothly.
+- [ ] Confirm camera follow is smooth without noticeable lag.
 - [ ] Walk close to a wall and confirm the spring arm moves the camera forward rather than clipping through it.
 - [ ] Confirm the character stays on the floor and does not fall through.
 - [ ] Record any errors or unexpected movement.
@@ -50,4 +50,4 @@ Sprint 2 is complete only after the prototype is run and the movement, jump, col
 
 ## Next work after validation
 
-Tune camera collision and locomotion transitions, then proceed with the first compact Durban environment. Sprint 1 local validation remains a prerequisite for accepting the project foundation.
+Tune locomotion transitions and add proper animation assets, then proceed with the first compact Durban environment. Sprint 1 local validation remains a prerequisite for accepting the project foundation.
