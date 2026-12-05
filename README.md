@@ -48,11 +48,13 @@ The project is designed to use free tools wherever practical. Check current lice
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Sprint 1 – Game foundation](docs/SPRINT_1_GAME_FOUNDATION.md)
 - [Sprint 2 – Player movement prototype](docs/SPRINT_2_PLAYER_MOVEMENT.md)
+- [Sprint 3 – Durban CBD environment](docs/SPRINT_3_DURBAN_CBD_ENVIRONMENT.md)
+- [Sprint 4 – First drivable vehicle](docs/SPRINT_4_FIRST_VEHICLE.md)
 - [Working rules and safety](docs/WORKING_RULES.md)
 - [Third-party asset register](docs/ASSET_REGISTER.md)
 
 ## Current status
-**Phase:** Sprint 1 local validation pending; Sprint 2 player prototype includes movement, mouse-look and live diagnostic HUD (local Godot test pending)  
+**Phase:** Build-ahead sequence approved; Sprint 1–4 implementation scaffolds committed, with first full local integration/testing deferred until the planned build is assembled  
 **Repository:** Private  
 **First target:** A playable Durban CBD vertical slice, designed as the starting point for the connected Greater Durban world.
 
