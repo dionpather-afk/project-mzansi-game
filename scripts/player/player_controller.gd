@@ -11,18 +11,20 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.0025
 @export var minimum_camera_pitch: float = deg_to_rad(-45.0)
 @export var maximum_camera_pitch: float = deg_to_rad(25.0)
+@export var camera_follow_smoothing: float = 10.0
 @export var walk_cycle_speed: float = 8.0
 @export var run_cycle_speed: float = 11.0
 @export var limb_swing_amount: float = 0.48
 
 @onready var spring_arm: SpringArm3D = $SpringArm3D
-@onready var left_arm: Node3D = $LeftArm
-@onready var right_arm: Node3D = $RightArm
-@onready var left_leg: Node3D = $LeftLeg
-@onready var right_leg: Node3D = $RightLeg
+@onready var left_arm: Node3D = $LeftArmPivot
+@onready var right_arm: Node3D = $RightArmPivot
+@onready var left_leg: Node3D = $LeftLegPivot
+@onready var right_leg: Node3D = $RightLegPivot
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var gait_phase: float = 0.0
+var camera_target_position: Vector3 = Vector3(0.0, 1.55, 0.0)
 
 
 func _ready() -> void:
@@ -110,6 +112,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	# Smooth the camera rig itself; Camera3D does not need unsupported smoothing properties.
+	var follow_weight := 1.0 - exp(-camera_follow_smoothing * delta)
+	spring_arm.position = spring_arm.position.lerp(camera_target_position, follow_weight)
+
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	var movement_ratio := clampf(horizontal_speed / maxf(sprint_speed, 0.01), 0.0, 1.0)
 
