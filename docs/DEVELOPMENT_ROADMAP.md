@@ -397,6 +397,20 @@ See [Sprint 26 – Greater Durban Road Connectivity QA](SPRINT_26_GREATER_DURBAN
 
 See [Sprint 27 – Greater Durban Extraction Audit](SPRINT_27_GREATER_DURBAN_EXTRACTION_AUDIT.md).
 
+## Sprint 28 – Greater Durban landmark control points
+
+**Status:** Seven P1 landmark control-point register and coordinate validator committed. All coordinates remain pending GIS verification.
+
+- [x] Register seven P1 landmarks across the four agreed Greater Durban regions.
+- [x] Record existing address references without treating them as precise pins.
+- [x] Add coordinate, source URL, region, duplicate and coverage validation.
+- [x] Export verified points only to GeoJSON; pending or unverified points are excluded.
+- [ ] Obtain and review authoritative WGS84 pins for all seven landmarks.
+- [ ] Run the validator and confirm all four regions have verified anchors.
+- [ ] Compare landmark pins with extracted roads and the world blockout before placement.
+
+See [Sprint 28 – Greater Durban Landmark Control Points](SPRINT_28_GREATER_DURBAN_LANDMARK_CONTROL_POINTS.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
@@ -404,6 +418,7 @@ These stages extend the connected-world foundation. They are planned work, not y
 - **Sprint 25 – GIS graph calibration and Godot integration:** runtime loader with provisional fallback committed; real graph generation, calibration and engine testing remain pending.
 - **Sprint 26 – Greater Durban road connectivity QA:** graph topology checker committed; actual municipal graph generation, map review and Godot routing tests remain pending.
 - **Sprint 27 – Greater Durban extraction audit:** per-area/merged-file integrity checker committed; full download and audit execution remain pending.
+- **Sprint 28 – Greater Durban landmark control points:** seven-anchor register and validator committed; coordinate verification and map alignment remain pending.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
