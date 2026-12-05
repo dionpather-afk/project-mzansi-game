@@ -219,3 +219,16 @@ func _response_units_for_level(level: int) -> int:
 			return 6
 		_:
 			return 0
+
+
+func check_identification(character_id: String, evidence_id: String, renewed_stars: int = 1) -> bool:
+	if get_heat_for_character(character_id) <= 0:
+		return false
+	var records := get_evidence_for_character(character_id)
+	for record: Variant in records:
+		if record is Dictionary and str(record.get("id", "")) == evidence_id:
+			current_character_id = character_id
+			report_incident(renewed_stars, "Recognised through previously recorded evidence", evidence_id, str(record.get("description", "")))
+			start_pursuit()
+			return true
+	return false
