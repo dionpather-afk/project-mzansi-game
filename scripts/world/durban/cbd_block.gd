@@ -14,12 +14,86 @@ const BUILDING_COLOURS := [
 	Color(0.63, 0.57, 0.50)
 ]
 
+const SIGNAL_RED := Color(0.95, 0.08, 0.05)
+const SIGNAL_AMBER := Color(1.0, 0.52, 0.04)
+const SIGNAL_GREEN := Color(0.08, 0.85, 0.18)
+const SIGNAL_OFF := Color(0.12, 0.13, 0.13)
+
+var _signal_timer := 0.0
+var _signal_phase := 0
+var _signal_heads: Array[Dictionary] = []
+
 
 func _ready() -> void:
 	_build_roads()
 	_build_pedestrian_crossings()
 	_build_buildings()
 	_build_street_furniture()
+	_build_traffic_signals()
+	_update_traffic_signals()
+
+
+
+func _process(delta: float) -> void:
+	_signal_timer += delta
+	var phase_duration := 10.0 if _signal_phase % 2 == 0 else 2.0
+	if _signal_timer >= phase_duration:
+		_signal_timer = 0.0
+		_signal_phase = (_signal_phase + 1) % 4
+		_update_traffic_signals()
+
+
+func _build_traffic_signals() -> void:
+	# Four lightweight signal heads at the prototype junction corners.
+	# Signal timing is illustrative, not a real eThekwini traffic-control plan.
+	for corner_x in [-1.0, 1.0]:
+		for corner_z in [-1.0, 1.0]:
+			var corner := Node3D.new()
+			corner.name = "TrafficSignal_%s_%s" % [corner_x, corner_z]
+			corner.position = Vector3(corner_x * 11.5, 0.0, corner_z * 11.5)
+			add_child(corner)
+
+			_box(corner, "SignalPole", Vector3(0.16, 4.1, 0.16), Vector3(0, 2.05, 0), Color(0.16, 0.17, 0.18), false)
+			_box(corner, "SignalHousing", Vector3(0.62, 1.55, 0.42), Vector3(0, 4.15, 0), Color(0.055, 0.06, 0.065), false)
+
+			var bulbs: Array[MeshInstance3D] = []
+			var bulb_colours := [SIGNAL_RED, SIGNAL_AMBER, SIGNAL_GREEN]
+			for bulb_index in range(3):
+				var bulb := MeshInstance3D.new()
+				bulb.name = ["Red", "Amber", "Green"][bulb_index] + "Lamp"
+				var sphere := SphereMesh.new()
+				sphere.radius = 0.19
+				sphere.height = 0.38
+				bulb.mesh = sphere
+				bulb.position = Vector3(0, 4.62 - float(bulb_index) * 0.47, -0.225)
+				var material := StandardMaterial3D.new()
+				material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				material.albedo_color = SIGNAL_OFF
+				material.emission_enabled = true
+				material.emission = bulb_colours[bulb_index]
+				material.emission_energy_multiplier = 0.0
+				bulb.material_override = material
+				corner.add_child(bulb)
+				bulbs.append(bulb)
+
+			_signal_heads.append({
+				"bulbs": bulbs,
+				"axis": "north_south" if corner_x == corner_z else "east_west"
+			})
+
+
+func _update_traffic_signals() -> void:
+	for head: Dictionary in _signal_heads:
+		var bulbs: Array = head["bulbs"]
+		var is_green_axis := (_signal_phase == 0 or _signal_phase == 1) == (head["axis"] == "north_south")
+		var active_index := 2 if is_green_axis and _signal_phase % 2 == 0 else 1 if is_green_axis else 0
+		if _signal_phase % 2 == 1 and is_green_axis:
+			active_index = 1
+		for bulb_index in range(bulbs.size()):
+			var bulb: MeshInstance3D = bulbs[bulb_index]
+			var material: StandardMaterial3D = bulb.material_override
+			material.emission_energy_multiplier = 1.5 if bulb_index == active_index else 0.0
+			material.albedo_color = [SIGNAL_RED, SIGNAL_AMBER, SIGNAL_GREEN][bulb_index] if bulb_index == active_index else SIGNAL_OFF
 
 
 func _build_roads() -> void:
