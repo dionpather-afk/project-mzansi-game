@@ -1,6 +1,6 @@
 # Project Mzansi – Sprint 3: First Durban CBD Environment
 
-**Status:** Procedural CBD block with zebra crossings, stop lines and four cycling traffic-signal heads, provisional street-name signs and a simple bus shelter committed; local Godot validation and geographic review pending.
+**Status:** Procedural CBD block with zebra crossings, stop lines and four cycling traffic-signal heads, provisional street-name signs a simple bus shelter, public litter bins, pavement bollards, planted greenery and utility cabinets committed; local Godot validation and geographic review pending.
 
 ## Goal
 
@@ -22,12 +22,13 @@ Create the first small, lightweight, fictionalised city block to replace the emp
 - Four low-poly traffic-signal heads with a simple north-south / east-west red, amber and green cycle.
 - Two street-name signposts using clearly provisional labels (“CBD STREET” and “CROSS STREET”); these are placeholders, not verified Durban road names.
 - One original low-poly bus shelter with a bench and a “BUS STOP” panel.
+- Four public litter bins, six pavement bollards, two planted street planters and two utility cabinets.
 - Static collision for the pavements and building masses.
 - No copied map tiles, photographs, logos or third-party models.
 
 ## Accuracy warning
 
-All dimensions, placements, crossing positions, signal positions, street-sign locations, placeholder street names, bus-stop location and building shapes are temporary game-design placeholders. Signal timing is illustrative, not an operational traffic plan. They are not claimed to match the measured position, height or footprint of any real Durban building or street. The Greater Durban geographical master plan and municipal GIS layers remain the reference for the next geography pass. Commercial reuse conditions for any external GIS data must be checked before derived data is incorporated.
+All dimensions, placements, crossing positions, signal positions, street-sign locations, placeholder street names, bus-stop location, litter-bin/bollard/planter/cabinet positions and building shapes are temporary game-design placeholders. Signal timing is illustrative, not an operational traffic plan. They are not claimed to match the measured position, height or footprint of any real Durban building or street. The Greater Durban geographical master plan and municipal GIS layers remain the reference for the next geography pass. Commercial reuse conditions for any external GIS data must be checked before derived data is incorporated.
 
 ## Performance approach
 
