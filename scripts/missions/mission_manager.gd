@@ -14,7 +14,7 @@ var mission_completed: bool = false
 func _ready() -> void:
 	add_to_group("mission_manager")
 	print("Mission available: A Helpful Delivery.")
-	_show("New task: collect the parcel from the marked pickup point.")
+	call_deferred("_show", "New task: collect the parcel from the marked pickup point.")
 
 
 func _unhandled_input(event: InputEvent) -> void:
