@@ -26,7 +26,7 @@ const SEARCH_DURATION_BY_LEVEL := {
 }
 
 var wanted_stars: int = 0
-var phase: Phase = Phase.CLEAR
+var phase: int = Phase.CLEAR
 var current_character_id: String = "durban_lead"
 var incident_reason: String = ""
 var search_time_remaining: float = 0.0
@@ -53,6 +53,7 @@ func report_incident(stars: int, reason: String, evidence_id: String = "", evide
 	wanted_stars = maxi(wanted_stars, new_stars)
 	incident_reason = reason
 	phase = Phase.REPORTED
+	search_time_remaining = 0.0
 	pursuit_unit_count = _response_units_for_level(wanted_stars)
 	if not evidence_id.is_empty():
 		record_evidence(evidence_id, evidence_description)
@@ -222,6 +223,8 @@ func _response_units_for_level(level: int) -> int:
 
 
 func check_identification(character_id: String, evidence_id: String, renewed_stars: int = 1) -> bool:
+	if character_id != CharacterRoster.active_character_id:
+		return false
 	if get_heat_for_character(character_id) <= 0:
 		return false
 	var records := get_evidence_for_character(character_id)
