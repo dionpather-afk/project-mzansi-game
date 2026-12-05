@@ -1,7 +1,7 @@
 # Project Mzansi – Playable Characters, Character Switching and Wanted System
 
 **Document version:** 1.1  
-**Status:** Approved long-term design requirement; implementation deferred  
+**Status:** Approved long-term design requirement; initial roster and switching-gate prototype committed in Sprint 17  
 **Priority:** Core game design  
 **Benchmark research checked:** 5 December 2026  
 **Implementation:** Not part of Sprint 0 or the first vertical slice
@@ -10,7 +10,7 @@
 
 This document records the three-protagonist vision, character-switching rules and wanted/police-response system. Project Mzansi must create its own characters, story, interface, rules, police logic, animations and presentation.
 
-These requirements must inform architecture and story planning now. They are not to be built in the current sprint or first Durban CBD vertical slice.
+These requirements inform architecture and story planning. Sprint 17 has now added a technical roster, Durban identity profile, story-unlock foundation and switching restriction checks. This is an initial framework only: full multi-character control, separate playable scenes, independent world states and the wanted/police systems remain future work.
 
 ## 2. The three protagonists
 
