@@ -482,3 +482,20 @@ The current CBD block and Sprint 13 district/corridor layout are fictionalised p
 ## Release control
 
 No public upload, distribution or announcement without explicit Product Owner approval. No paid tools, subscriptions or asset purchases without explicit approval.
+
+
+## Sprint 31 – Greater Durban river crossings and bridge foundation
+
+**Status:** GIS-first road/river intersection screening tool and unverified candidate/bridge registry templates committed. Full source extraction, screening execution and manual bridge verification remain pending.
+
+- [x] Add LineString/MultiLineString road and river segment intersection screening.
+- [x] Preserve source road/river identifiers, names and regional attributes.
+- [x] Add spatial-grid filtering and same-pair candidate deduplication.
+- [x] Separate unverified geometric candidates from the blank verified bridge registry.
+- [x] Record projection and grade-separation limitations; do not auto-classify crossings as bridges.
+- [ ] Download and audit the full road and river datasets.
+- [ ] Run screening using a reviewed WGS84 origin.
+- [ ] Manually verify crossings and classify bridges, culverts, fords or other structures from reliable evidence.
+- [ ] Build only verified crossing structures into the game world in a later sprint.
+
+See [Sprint 31 – Greater Durban River Crossings and Bridge Foundation](SPRINT_31_GREATER_DURBAN_RIVER_CROSSINGS_AND_BRIDGES.md).
