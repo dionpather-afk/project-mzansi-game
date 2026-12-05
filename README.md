@@ -7,7 +7,8 @@ Project Mzansi aims to create a memorable open-world experience rooted in South 
 
 These four regions are all part of the agreed initial world. They will be developed in stages, then connected and tested as one Greater Durban experience. Johannesburg and Cape Town will only be considered after Greater Durban is properly established.
 
-The game takes inspiration from the broad freedom and systemic gameplay of the open-world genre, but it will use original characters, stories, locations, missions, dialogue, art, audio and designs. It is not a remake or copy of an existing game.
+The game takes inspiration from the broad freedom and systemic gameplay of the open-world genre. The target is **familiar breadth of gameplay, slimline depth and scale**: preserve the important player freedoms and connected systems, but reduce world size, asset counts and simulation complexity to a level we can build and run. All characters, stories, locations, missions, dialogue, art, audio, interfaces and designs must be original or properly licensed.
+
 
 ## Long-term protagonist design
 The planned main cast has three regionally rooted protagonists: a black South African Zulu man from Durban, a Coloured South African man from Cape Town, and a white South African man from Gauteng. Character switching, story restrictions, independent character routines and a layered wanted/police-response system are recorded as long-term requirements. These systems are not part of Sprint 0 or the first vertical slice.
