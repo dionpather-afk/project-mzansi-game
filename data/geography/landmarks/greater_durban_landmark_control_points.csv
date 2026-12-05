@@ -1,0 +1,8 @@
+landmark_id,region,name,category,priority,address,latitude,longitude,source_url,verification_status,notes
+durban_city_hall,CBD,Durban City Hall,Civic landmark,P1,"Dr Pixley ka Isaka Seme Street, Durban Central, Durban, South Africa",,,,pending_gis_pin,"Exact entrance and footprint still require GIS confirmation"
+moses_mabhida_stadium,CBD_Beachfront,Moses Mabhida Stadium,Sports landmark,P1,"44 Isaiah Ntshangase Road, Stamford Hill, Durban, South Africa",,,,pending_gis_pin,"Address reference recorded; pin and footprint require GIS confirmation"
+ushaka_marine_world,Point,uShaka Marine World,Attraction,P1,"1 King Shaka Avenue, Point, Durban, South Africa",,,,pending_gis_pin,"Address reference recorded; entrance pin requires GIS confirmation"
+cato_manor_heritage_centre,Cato_Manor,Cato Manor Heritage Centre / Intuthuko Junction,Heritage centre,P1,"750 Francois Road, Cato Manor, Durban, South Africa",,,,pending_gis_pin,"Museum address reference; exact entrance and footprint require GIS confirmation"
+bridge_city_shopping_centre,KwaMashu,Bridge City Shopping Centre,Shopping and transport node,P1,"Station Road, KwaMashu, Durban, South Africa",,,,pending_gis_pin,"Exact centre entrance and footprint require GIS confirmation"
+umlazi_mega_city,Umlazi,Umlazi Mega City,Shopping centre,P1,"50 Griffiths Mxenge Highway, Umlazi V, Durban, South Africa",,,,pending_gis_pin,"Address reference recorded; entrance pin requires GIS confirmation"
+kwamnyandu_shopping_centre, Umlazi,KwaMnyandu Shopping Centre / KwaMnyandu Station,Shopping and transport node,P1,"341 Griffiths Mxenge Highway, Umlazi D, Durban, South Africa",,,,pending_gis_pin,"Shopping centre and adjacent station; capture separate station geometry in later pass"
