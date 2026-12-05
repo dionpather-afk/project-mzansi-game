@@ -28,7 +28,7 @@ light_energy = 1.0
 [node name="DurbanCBDPrototypeBlock" parent="." instance=ExtResource("3_cbd")]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector3(0, 0, 0)
+position = Vector3(0, 0.08, 0)
 
 [node name="TestVehicle" parent="." instance=ExtResource("4_vehicle")]
 position = Vector3(4, 0, 0)
