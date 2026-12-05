@@ -12,8 +12,15 @@ var mission_completed: bool = false
 
 
 func _ready() -> void:
+	add_to_group("mission_manager")
 	print("Mission available: A Helpful Delivery.")
 	_show("New task: collect the parcel from the marked pickup point.")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("mission_retry") and mission_failed:
+		retry_mission()
+		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
