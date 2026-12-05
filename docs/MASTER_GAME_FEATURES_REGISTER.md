@@ -55,7 +55,7 @@ See [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTE
 |---|---|---|---|---|---|
 | WRL-001 | Greater Durban first world | Initial game world covers CBD/beachfront, Cato Manor, KwaMashu and Umlazi | P1 | All four agreed regions are represented in the connected world plan | Planned |
 | WRL-002 | CBD first slice | First test environment is a compact Durban CBD-inspired area | P0 | Player can explore the bounded test area without blocking gaps | Planned |
-| WRL-003 | Connected road network | Roads and junctions connect districts in a believable layout | P1 | A player can travel between built regions using tested routes | Research |
+| WRL-003 | Connected road network | Roads and junctions connect districts in a believable layout | P1 | A player can travel between built regions using tested routes | Prototype |
 | WRL-004 | Recognisable landmarks | Selected real civic, cultural, sports and commercial landmarks anchor the world | P1 | Priority landmarks are placed and visually identifiable in context | Research |
 | WRL-005 | Neighbourhood variety | Streets and buildings reflect different local environments and communities | P1 | Each district has a recognisable visual character without stereotyping | Planned |
 | WRL-006 | Terrain and coastline | Elevation, rivers, coast and major barriers guide navigation | P1 | Main terrain relationships are consistent with validated references | Research |
