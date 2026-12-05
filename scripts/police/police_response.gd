@@ -25,6 +25,10 @@ var warning_active := false
 var capture_hold := 0.0
 var comply_window := 0.0
 var arrest_prompt_sent := false
+var road_route := PackedVector3Array()
+var road_route_index := 0
+var road_recalculation_timer := 0.0
+var road_route_status := "Awaiting route"
 
 var uniform_material: StandardMaterial3D
 var trouser_material: StandardMaterial3D
@@ -59,6 +63,10 @@ func _on_wanted_state_changed(stars: int, phase_name: String) -> void:
 	active_phase = phase_name
 	if stars <= 0 or phase_name == "Clear":
 		_hide_response()
+		road_route = PackedVector3Array()
+		road_route_index = 0
+		road_recalculation_timer = 0.0
+		road_route_status = "Inactive"
 		warning_active = false
 		capture_hold = 0.0
 		comply_window = 0.0
@@ -156,10 +164,30 @@ func _move_officers_towards_player(delta: float) -> void:
 func _move_vehicle_towards_player(delta: float) -> void:
 	if not is_instance_valid(patrol_vehicle):
 		return
-	var target := player.global_position + Vector3(0.0, 0.0, -5.5)
-	var direction := target - patrol_vehicle.global_position
+
+	road_recalculation_timer -= delta
+	if road_recalculation_timer <= 0.0 or road_route.is_empty():
+		road_route = DurbanRoadNetwork.get_route(patrol_vehicle.global_position, player.global_position)
+		road_route_index = 0
+		road_recalculation_timer = 1.0
+		road_route_status = "Route found" if not road_route.is_empty() else "No connected route"
+
+	while road_route_index < road_route.size():
+		var waypoint := road_route[road_route_index]
+		waypoint.y = patrol_vehicle.global_position.y
+		if patrol_vehicle.global_position.distance_to(waypoint) <= 2.5:
+			road_route_index += 1
+		else:
+			break
+
+	if road_route_index >= road_route.size():
+		return
+
+	var next_waypoint := road_route[road_route_index]
+	next_waypoint.y = patrol_vehicle.global_position.y
+	var direction := next_waypoint - patrol_vehicle.global_position
 	direction.y = 0.0
-	if direction.length() > 5.0:
+	if direction.length_squared() > 0.01:
 		var safe_direction := _steer_around_obstacles(patrol_vehicle.global_position + Vector3.UP * 0.8, direction.normalized(), OBSTACLE_CHECK_DISTANCE, patrol_vehicle)
 		patrol_vehicle.global_position += safe_direction * VEHICLE_SPEED * delta
 		patrol_vehicle.look_at(patrol_vehicle.global_position + safe_direction, Vector3.UP)
