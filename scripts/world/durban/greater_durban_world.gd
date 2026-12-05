@@ -88,6 +88,76 @@ func _build_building_clusters(parent: Node3D, kind: int) -> void:
 			index += 1
 
 
+func _build_landmarks() -> void:
+	# Original, low-poly landmark silhouettes. Positions are provisional game-space
+	# offsets and must not be treated as surveyed real-world coordinates.
+	_add_civic_hall(self, Vector3(78, 0, -55), "Durban City Hall")
+	_add_stadium_arch(self, Vector3(105, 0, 30), "Moses Mabhida Stadium")
+	_add_waterfront_complex(self, Vector3(155, 0, 75), "uShaka Marine World")
+
+	var cato: Node3D = get_node("Cato_Manor")
+	_add_heritage_centre(cato, Vector3(75, 0, -45), "Cato Manor Heritage Centre")
+
+	var kwamashu: Node3D = get_node("Kwamashu")
+	_add_transport_retail_node(kwamashu, Vector3(78, 0, -42), "Bridge City")
+
+	var umlazi: Node3D = get_node("Umlazi")
+	_add_retail_centre(umlazi, Vector3(78, 0, -42), "Umlazi Mega City")
+
+
+func _add_civic_hall(parent: Node3D, origin: Vector3, title_text: String) -> void:
+	_add_box("Landmark_CityHall_Main", Vector3(32, 13, 24), origin + Vector3(0, 6.5, 0), Color(0.72, 0.66, 0.54), true, parent)
+	_add_box("Landmark_CityHall_Tower", Vector3(8, 28, 8), origin + Vector3(0, 20, -2), Color(0.76, 0.70, 0.58), true, parent)
+	_add_box("Landmark_CityHall_Roof", Vector3(11, 2, 11), origin + Vector3(0, 35, -2), Color(0.42, 0.34, 0.26), false, parent)
+	_add_landmark_label(parent, title_text, origin + Vector3(0, 39, 0))
+
+
+func _add_stadium_arch(parent: Node3D, origin: Vector3, title_text: String) -> void:
+	_add_box("Landmark_Stadium_Bowl", Vector3(58, 9, 38), origin + Vector3(0, 4.5, 0), Color(0.64, 0.66, 0.65), true, parent)
+	# Segmented rising/falling arch gives a lightweight recognisable stadium silhouette.
+	for index in range(13):
+		var x := -30.0 + float(index) * 5.0
+		var height := 12.0 + 24.0 * sin(float(index) / 12.0 * PI)
+		_add_box("Landmark_Stadium_Arch_%02d" % index, Vector3(1.4, height, 1.4), origin + Vector3(x, 9.0 + height * 0.5, -2), Color(0.88, 0.88, 0.82), false, parent)
+	_add_landmark_label(parent, title_text, origin + Vector3(0, 43, 0))
+
+
+func _add_waterfront_complex(parent: Node3D, origin: Vector3, title_text: String) -> void:
+	_add_box("Landmark_uShaka_Main", Vector3(44, 8, 28), origin + Vector3(0, 4, 0), Color(0.68, 0.73, 0.70), true, parent)
+	_add_box("Landmark_uShaka_Tower", Vector3(10, 18, 10), origin + Vector3(-12, 13, -5), Color(0.56, 0.68, 0.69), true, parent)
+	_add_box("Landmark_uShaka_Roof", Vector3(50, 2, 32), origin + Vector3(0, 9, 0), Color(0.30, 0.43, 0.48), false, parent)
+	_add_landmark_label(parent, title_text, origin + Vector3(0, 22, 0))
+
+
+func _add_heritage_centre(parent: Node3D, origin: Vector3, title_text: String) -> void:
+	_add_box("Landmark_CatoHeritage_Main", Vector3(28, 6, 20), origin + Vector3(0, 3, 0), Color(0.72, 0.62, 0.47), true, parent)
+	_add_box("Landmark_CatoHeritage_Entry", Vector3(9, 8, 5), origin + Vector3(0, 4, -12), Color(0.55, 0.48, 0.37), true, parent)
+	_add_landmark_label(parent, title_text, origin + Vector3(0, 11, 0))
+
+
+func _add_transport_retail_node(parent: Node3D, origin: Vector3, title_text: String) -> void:
+	_add_box("Landmark_BridgeCity_Retail", Vector3(48, 9, 32), origin + Vector3(0, 4.5, 0), Color(0.65, 0.67, 0.64), true, parent)
+	_add_box("Landmark_BridgeCity_TransitCanopy", Vector3(38, 1.2, 9), origin + Vector3(0, 10, 22), Color(0.34, 0.43, 0.47), false, parent)
+	_add_landmark_label(parent, title_text, origin + Vector3(0, 13, 0))
+
+
+func _add_retail_centre(parent: Node3D, origin: Vector3, title_text: String) -> void:
+	_add_box("Landmark_UmlaziMegaCity_Main", Vector3(52, 8, 34), origin + Vector3(0, 4, 0), Color(0.70, 0.68, 0.60), true, parent)
+	_add_box("Landmark_UmlaziMegaCity_Entry", Vector3(18, 10, 5), origin + Vector3(0, 5, -19), Color(0.54, 0.59, 0.57), true, parent)
+	_add_landmark_label(parent, title_text, origin + Vector3(0, 14, 0))
+
+
+func _add_landmark_label(parent: Node3D, title_text: String, position: Vector3) -> void:
+	var label := Label3D.new()
+	label.name = "LandmarkLabel"
+	label.text = title_text
+	label.font_size = 30
+	label.outline_size = 7
+	label.position = position
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	parent.add_child(label)
+
+
 func _add_box(node_name: String, dimensions: Vector3, centre: Vector3, colour: Color, solid: bool, parent: Node3D = null) -> void:
 	var target_parent: Node3D = self if parent == null else parent
 	var mesh_instance := MeshInstance3D.new()
