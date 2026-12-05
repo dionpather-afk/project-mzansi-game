@@ -284,3 +284,8 @@ Sprint 37 aligns the crossing placement projection with the road graph projectio
 ## 25. Explicit road and bridge connection registry
 
 Sprint 38 adds an empty registry and read-only validator for future approved road-to-bridge-to-road links. Each record must reference an existing verified crossing, existing road graph nodes, common coordinate calibration, measured bridge and approach geometry, evidence and a passing terrain-alignment review. The registry contains no pre-approved Durban crossings and does not create graph edges or scene geometry. Populate only after source GIS data and crossing evidence are reviewed. See [Sprint 38 – Greater Durban Explicit Road and Bridge Connection Registry](SPRINT_38_GREATER_DURBAN_CONNECTION_REGISTRY.md).
+
+
+## 26. Road-network route planning
+
+Sprint 39 improves the runtime road graph route search with binary-heap Dijkstra and adds exact-node and bounded position-to-position route APIs. Results include path node IDs, world-space path, graph cost and failure reasons. This is a navigation framework, not yet a geographically accurate Durban routing service: the provisional graph is illustrative, the GIS graph is not yet generated and reviewed, and one-way streets, turn restrictions, traffic and travel-time modelling remain future work. See [Sprint 39 – Greater Durban Road Network Route Planning](SPRINT_39_GREATER_DURBAN_ROAD_ROUTE_PLANNING.md).
