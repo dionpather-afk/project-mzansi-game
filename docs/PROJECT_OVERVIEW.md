@@ -1,6 +1,6 @@
 # Project Mzansi – Project Overview
 
-**Document version:** 1.2  
+**Document version:** 1.3  
 **Status:** Working baseline  
 **Project phase:** Sprint 0 – Foundation
 
@@ -21,6 +21,18 @@ The first world is a connected, fictionalised Greater Durban. It will be built i
 - Communities must be represented with dignity and variety. No neighbourhood or community should be reduced to crime or stereotypes.
 - The story may include fictional vehicle theft and an investigation into a fictional criminal network. Missions must remain fictional entertainment, not real-world criminal instruction.
 - Player choices should have understandable consequences and support story continuity.
+
+### 2.1 Slimline open-world design principle
+
+Project Mzansi should stay close to the broad functionality and player freedom offered by a modern open-world game. We are not trying to build a different genre or a basic driving game with missions attached.
+
+Our guiding principle is:
+
+**Familiar breadth of gameplay, slimline depth and scale.**
+
+Keep the major gameplay categories—open-world exploration, story and side missions, multiple protagonists, switching, vehicles, NPC routines, traffic, police/wanted response, economy, phone, activities, weather, day/night, music, customisation and persistent consequences—but simplify the size, number of options and simulation depth.
+
+Build connected systems that work together. Do not simulate expensive details the player cannot notice. The first playable version remains small and focused on one Durban protagonist and a compact CBD area.
 
 ## 3. Long-term protagonists and character switching
 
