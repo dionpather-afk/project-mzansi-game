@@ -38,13 +38,13 @@ A feature is not complete just because a scene, script or document exists. It mu
 
 | ID | Feature | Required behaviour | Priority | Acceptance check | Initial status |
 |---|---|---|---|---|---|
-| CHA-001 | Durban lead | First playable protagonist is a black South African Zulu man from Durban, written as an individual | P0 | Character is playable and represented respectfully; identity is not used as a stereotype | Planned |
+| CHA-001 | Durban lead | First playable protagonist is a black South African Zulu man from Durban, written as an individual | P0 | Character is playable and represented respectfully; identity is not used as a stereotype | Prototype |
 | CHA-002 | Three-lead cast | Long-term cast includes Durban, Cape Town and Gauteng protagonists with the agreed identities | P2 | Each lead has a distinct biography, motivation, voice and story arc | Planned |
-| CHA-003 | Unlock progression | Additional leads become available through the story when their arcs are ready | P2 | Locked characters cannot be selected early; unlock is saved | Planned |
+| CHA-003 | Unlock progression | Additional leads become available through the story when their arcs are ready | P2 | Locked characters cannot be selected early; unlock is saved | Prototype |
 | CHA-004 | Free-roam switching | Switch between unlocked leads in eligible situations | P2 | Switching works only when allowed and preserves each character's state | Planned |
-| CHA-005 | Mission switching rules | Missions can lock the player to one lead or direct a planned switch | P2 | Mission rules are obeyed and cannot be bypassed through the switch control | Planned |
+| CHA-005 | Mission switching rules | Missions can lock the player to one lead or direct a planned switch | P2 | Mission rules are obeyed and cannot be bypassed through the switch control | Prototype |
 | CHA-006 | Independent character state | Inactive leads retain sensible locations, activities and status | P2 | Switching back does not reset or teleport a character without a story reason | Planned |
-| CHA-007 | Wanted-state lock | Cannot switch away from a lead with active pursuit or unresolved wanted status | P2 | Attempted switch is blocked until the required wanted state is resolved | Planned |
+| CHA-007 | Wanted-state lock | Cannot switch away from a lead with active pursuit or unresolved wanted status | P2 | Attempted switch is blocked until the required wanted state is resolved | Prototype |
 | CHA-008 | Shared story state | Important choices and consequences remain consistent across leads | P2 | A choice made by one lead is reflected correctly in later shared story content | Planned |
 
 See [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md).
