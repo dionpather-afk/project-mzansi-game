@@ -65,3 +65,6 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 
 
 - Sprint 37 unifies the road-graph and crossing-placement projection formula and adds read-only proximity QA. The validator has not been run because the full road graph and verified crossing placement manifest are not yet generated. Nearby graph nodes are candidates only; no road-to-bridge links are automatically created. Common origin/scale calibration and map review remain essential.
+
+
+- Sprint 38 adds an empty explicit road/bridge connection registry and a read-only validator. No real crossing records are present. The registry requires common calibration, verified crossing IDs, existing road graph node IDs, measured bridge/approach dimensions, source evidence, explicit human approval and a passing terrain alignment review. It has not been populated or validated against real Greater Durban data. No road edges or scene geometry are generated.
