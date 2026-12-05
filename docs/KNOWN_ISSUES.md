@@ -62,3 +62,6 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 
 
 - Sprint 36 adds a read-only bridge/road approach terrain-contact QA component. It requires manually supplied probe positions, expected heights and a terrain collision mask. It has not been tested in Godot or run against real terrain. It does not snap, deform or repair geometry; probe accuracy depends on the supplied calibration and collision-layer setup.
+
+
+- Sprint 37 unifies the road-graph and crossing-placement projection formula and adds read-only proximity QA. The validator has not been run because the full road graph and verified crossing placement manifest are not yet generated. Nearby graph nodes are candidates only; no road-to-bridge links are automatically created. Common origin/scale calibration and map review remain essential.
