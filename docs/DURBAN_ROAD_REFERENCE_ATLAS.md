@@ -140,3 +140,13 @@ A road is not marked geographically verified merely because its name appears in 
 The address anchors and region-by-region road-corridor worklist are now in [Greater Durban Landmark Map and Priority Road Corridors](DURBAN_LANDMARK_MAP_AND_PRIORITY_CORRIDORS.md). Key additions include the Cato Manor Heritage Centre's official approach directions via the Mayville turnoff, Cato Manor Road and Francois Road, and the KwaMnyandu Shopping Centre's confirmation that the M30 / Griffiths Mxenge Highway runs through Umlazi and links to higher-mobility routes including the N2 and M4.
 
 The actual road-line geometries remain pending export. These road names and route clues must not be treated as a completed connected road graph until the municipal geometry has been extracted and checked.
+
+## Official eThekwini GIS road geometry source (Sprint 22 research)
+
+- Roads layer: https://gis.durban.gov.za/server/rest/services/WebViewers/EXT_Cadastral_Services_Publisher/MapServer/3
+- Geometry: polyline; query supports JSON and GeoJSON; service-wide count observed: 31,273 features.
+- Useful fields include ROAD_NAME, ROAD_TYPE, ROAD_LABEL, ALT_NAME, SUBURB, DISTRICT, PLAN_UNIT, PU_CLUSTER, ROAD_STAT and LENGTH_M.
+- Sprint 22 initial extraction counts: CBD/Point 227; Cato Manor/Bonela/Wiggins/Chesterville/Mayville 279; KwaMashu district 782; Umlazi district 2,136; total 3,424 features.
+- A sample query returned named CBD line geometry including Jonsson Lane and Cross Street. The extraction tool requests WGS 84 / EPSG:4326 output.
+- Extraction script: `tools/gis/download_greater_durban_roads.py`.
+- The complete selected-area GeoJSON has not yet been downloaded or validated. Do not treat the provisional Sprint 21 graph as real Durban road geometry.
