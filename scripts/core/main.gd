@@ -5,6 +5,7 @@ extends Node3D
 @onready var player: CharacterBody3D = $Player
 @onready var status_label: Label = $CanvasLayer/StatusLabel
 @onready var dialogue_label: Label = $CanvasLayer/DialogueLabel
+@onready var mission_manager: Node = $MissionManager
 
 var message_time_remaining: float = 0.0
 
@@ -22,7 +23,7 @@ func _process(delta: float) -> void:
 		"PROJECT MZANSI  |  GREATER DURBAN PROTOTYPE\n"
 		+ "WASD Move   Shift Run   Space Jump\n"
 		+ "E Talk / Enter Vehicle   W/S Drive   A/D Steer\n"
-		+ "Speed: %.1f m/s   State: %s" % [horizontal_speed, floor_state]
+		+ "Speed: %.1f m/s   State: %s\\n%s" % [horizontal_speed, floor_state, mission_manager.get_status_text()]
 	)
 	if message_time_remaining > 0.0:
 		message_time_remaining -= delta
