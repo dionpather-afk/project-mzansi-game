@@ -292,7 +292,7 @@ func _build_ambient_traffic() -> void:
 			vehicle.call(
 				"configure",
 				route,
-				float(route_definition["speed"]),
+				float(route_definition["speed"]) * (1.08 if vehicle_index == 0 else 0.82),
 				route_definition["colour"],
 				str(route_definition["name"]) + "_%02d" % (vehicle_index + 1),
 				start_index
