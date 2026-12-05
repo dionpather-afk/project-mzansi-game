@@ -119,7 +119,7 @@ See the Greater Durban geographical master plan, road atlas and landmark documen
 | LAW-003 | Pursuit | Police units can pursue the player using simplified driving AI | P2 | Pursuit starts, follows and ends in a test scenario | Prototype |
 | LAW-004 | Search and escape | Losing direct sight does not automatically erase all consequences | P2 | Search/heat state behaves consistently after line of sight is broken | Prototype |
 | LAW-005 | Evidence and identification | Selected witnesses, clothing, vehicles or other evidence can affect lingering heat | P2 | Evidence is recorded and can be resolved by defined game rules | Prototype |
-| LAW-006 | Arrest outcome | Being caught creates a clear, fair gameplay consequence | P2 | Arrest resolves safely and restores a valid playable state | Deferred |
+| LAW-006 | Arrest outcome | Being caught creates a clear, fair gameplay consequence | P2 | Arrest resolves safely and restores a valid playable state | Prototype |
 | LAW-007 | Character-switch restriction | Switching cannot be used to erase an active wanted state | P2 | Switch is denied while the restriction applies | Prototype |
 | LAW-008 | Localised response design | Fictional response should feel grounded in South African context, not copied from US policing | P2 | Design review confirms setting fit and avoids claiming fictional procedures are real policy | Research |
 
