@@ -533,3 +533,18 @@ See [Sprint 32 – Greater Durban Crossing Verification](SPRINT_32_GREATER_DURBA
 - [ ] Build and test actual crossing structures in Godot only after dimensions and connections are validated.
 
 See [Sprint 33 – Greater Durban Crossing Game-Geometry Preparation](SPRINT_33_GREATER_DURBAN_CROSSING_GAME_GEOMETRY_PREPARATION.md).
+
+
+## Sprint 34 – Greater Durban bridge structure generation framework
+
+**Status:** Reusable procedural straight-bridge blockout component committed. Not attached to the live world and not yet tested in Godot.
+
+- [x] Create a low-poly deck, configurable supports and optional side railings from built-in Godot meshes.
+- [x] Provide optional box collision for generated parts.
+- [x] Require explicit positive deck and support dimensions; unconfigured defaults generate nothing.
+- [x] Keep generation opt-in and support regeneration without duplicate parts.
+- [ ] Test in an isolated Godot scene on the target Dell.
+- [ ] Supply only dimensions, orientation and elevations supported by reviewed crossing evidence and final GIS calibration.
+- [ ] Add bridge approaches, terrain conformity and real-world structure detail only after validation.
+
+See [Sprint 34 – Greater Durban Bridge Structure Generation](SPRINT_34_GREATER_DURBAN_BRIDGE_STRUCTURE_GENERATION.md).
