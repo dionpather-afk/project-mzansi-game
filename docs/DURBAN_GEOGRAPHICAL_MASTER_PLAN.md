@@ -221,3 +221,10 @@ The project will use real public place names and real company/business names as 
 The initial shortlist is recorded in the [Greater Durban Landmarks, Businesses and Visual Reference Atlas](DURBAN_LANDMARKS_AND_BUSINESS_ATLAS.md). It includes priority landmarks and public places in the CBD/beachfront, Cato Manor, KwaMashu and Umlazi, together with real shopping-centre and tenant names and a residential streetscape research checklist.
 
 Use public information broadly, but record source, date, confidence and reuse conditions. A public-facing business name or factual location is not blanket permission to copy a logo, photograph, map tile, building artwork or database. Prefer original game models, textures and signage artwork; check specific rights before copying protected material or implying endorsement.
+
+
+## 15. Landmark map anchors and priority road corridors
+
+The first address-based landmark anchors and priority road-corridor worklist are recorded in [Greater Durban Landmark Map and Priority Road Corridors](DURBAN_LANDMARK_MAP_AND_PRIORITY_CORRIDORS.md). This document covers CBD/Point, Cato Manor, KwaMashu/Bridge City and Umlazi, and distinguishes verified place/address references from road geometry that still needs extraction.
+
+The municipal road layer schema and query capabilities have been checked, but the selected line geometries were not successfully retrieved in this pass. No road geometry is being invented or marked verified. The next technical step is a usable municipal GeoJSON export and a connected map built from those features.
