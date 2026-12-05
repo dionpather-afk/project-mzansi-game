@@ -31,6 +31,7 @@ func _ready() -> void:
 	_build_street_furniture()
 	_build_street_signs()
 	_build_bus_stop()
+	_build_public_realm_details()
 	_build_traffic_signals()
 	_update_traffic_signals()
 
@@ -256,6 +257,84 @@ func _build_bus_stop() -> void:
 	stop_text.outline_size = 4
 	stop_text.position = Vector3(2.25, 2.35, -0.78)
 	shelter.add_child(stop_text)
+
+
+func _build_public_realm_details() -> void:
+	# Small original props add everyday street detail without heavy assets.
+	var bin_colour := Color(0.12, 0.28, 0.22)
+	for index in range(4):
+		var bin := Node3D.new()
+		bin.name = "PublicLitterBin_%02d" % index
+		bin.position = [
+			Vector3(-11.0, 0.0, -30.0),
+			Vector3(11.0, 0.0, -5.0),
+			Vector3(-11.0, 0.0, 25.0),
+			Vector3(11.0, 0.0, 48.0)
+		][index]
+		add_child(bin)
+		_box(bin, "BinBody", Vector3(0.62, 0.95, 0.62), Vector3(0, 0.48, 0), bin_colour, false)
+		_box(bin, "BinLid", Vector3(0.7, 0.12, 0.7), Vector3(0, 1.0, 0), Color(0.08, 0.1, 0.09), false)
+		_box(bin, "BinOpening", Vector3(0.34, 0.08, 0.025), Vector3(0, 0.78, -0.315), Color(0.025, 0.03, 0.025), false)
+
+	# Short bollards protect selected pavement corners from vehicle encroachment.
+	for side in [-1.0, 1.0]:
+		for index in range(3):
+			var bollard_z := -13.0 + float(index) * 3.0
+			_cylinder(self, "PavementBollard_%s_%02d" % [side, index], 0.13, 0.9, Vector3(side * 12.0, 0.45, bollard_z), Color(0.24, 0.25, 0.24))
+
+	# Planters bring greenery into the hard-surfaced block.
+	for planter_index in range(2):
+		var planter_x := -11.5 if planter_index == 0 else 11.5
+		var planter_z := -42.0 if planter_index == 0 else 55.0
+		var planter := Node3D.new()
+		planter.name = "StreetPlanter_%02d" % planter_index
+		planter.position = Vector3(planter_x, 0.0, planter_z)
+		add_child(planter)
+		_box(planter, "PlanterBox", Vector3(2.2, 0.55, 1.3), Vector3(0, 0.28, 0), Color(0.42, 0.38, 0.31), false)
+		for shrub_index in range(5):
+			var shrub_x := -0.75 + float(shrub_index) * 0.37
+			_sphere(planter, "Shrub_%02d" % shrub_index, 0.32, Vector3(shrub_x, 0.78, 0), Color(0.16, 0.32, 0.18))
+
+	# Utility cabinets are common pieces of street infrastructure.
+	for cabinet_index in range(2):
+		var cabinet := Node3D.new()
+		cabinet.name = "StreetUtilityCabinet_%02d" % cabinet_index
+		cabinet.position = Vector3(-11.6 if cabinet_index == 0 else 11.6, 0.0, 12.0 if cabinet_index == 0 else -52.0)
+		add_child(cabinet)
+		_box(cabinet, "CabinetBody", Vector3(0.85, 1.35, 0.62), Vector3(0, 0.68, 0), Color(0.38, 0.43, 0.42), false)
+		_box(cabinet, "CabinetDoor", Vector3(0.68, 1.12, 0.035), Vector3(0, 0.68, -0.33), Color(0.31, 0.36, 0.35), false)
+		_box(cabinet, "CabinetHandle", Vector3(0.05, 0.22, 0.05), Vector3(0.24, 0.68, -0.37), Color(0.12, 0.13, 0.13), false)
+
+
+func _cylinder(parent: Node3D, node_name: String, radius: float, height: float, centre: Vector3, colour: Color) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh_instance.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = colour
+	material.roughness = 0.9
+	mesh_instance.material_override = material
+	mesh_instance.position = centre
+	parent.add_child(mesh_instance)
+
+
+func _sphere(parent: Node3D, node_name: String, radius: float, centre: Vector3, colour: Color) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	var mesh := SphereMesh.new()
+	mesh.radius = radius
+	mesh.height = radius * 2.0
+	mesh_instance.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = colour
+	material.roughness = 1.0
+	mesh_instance.material_override = material
+	mesh_instance.position = centre
+	parent.add_child(mesh_instance)
 
 
 func _box(parent: Node3D, node_name: String, dimensions: Vector3, centre: Vector3, colour: Color, solid: bool) -> void:
