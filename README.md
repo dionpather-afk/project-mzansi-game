@@ -70,6 +70,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 18 – Police and Wanted Framework](docs/SPRINT_18_POLICE_AND_WANTED_FRAMEWORK.md)
 - [Sprint 19 – Visible Police Response](docs/SPRINT_19_VISIBLE_POLICE_RESPONSE.md)
 - [Sprint 20 – Police Navigation and Player Reactions](docs/SPRINT_20_POLICE_NAVIGATION_AND_PLAYER_REACTIONS.md)
+- [Sprint 21 – Police Road-Network Navigation](docs/SPRINT_21_POLICE_ROAD_NETWORK_NAVIGATION.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
 - [Known issues and unverified work](docs/KNOWN_ISSUES.md)
@@ -78,7 +79,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response and Sprint 20 police-reaction prototypes committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation prototypes committed. Sprint 12 remains reserved for full integration, testing and fixes.  
 **Repository:** Private.  
 **Release:** Not exported or published. Product Owner approval is required before distribution.
 
