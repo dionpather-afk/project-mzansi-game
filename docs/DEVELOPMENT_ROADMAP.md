@@ -563,3 +563,17 @@ See [Sprint 34 – Greater Durban Bridge Structure Generation](SPRINT_34_GREATER
 - [ ] Connect to the road graph only after GIS extraction and geometry QA.
 
 See [Sprint 35 – Greater Durban Bridge Approaches and Road Integration](SPRINT_35_GREATER_DURBAN_BRIDGE_APPROACHES_AND_ROAD_INTEGRATION.md).
+
+
+## Sprint 36 – Greater Durban bridge connection and terrain alignment QA
+
+**Status:** Read-only terrain-contact QA component committed. Not connected to the live world and not tested in Godot.
+
+- [x] Add configurable terrain collision probes at manually supplied road/approach sample points.
+- [x] Compare terrain hit heights with explicit expected road-surface heights.
+- [x] Report missing hits, height differences and pass/review status.
+- [x] Keep the tool read-only; it does not deform terrain or move road geometry.
+- [ ] Test collision-layer filtering and probe results in an isolated Godot scene.
+- [ ] Run against calibrated, reviewed terrain and bridge/road geometry.
+
+See [Sprint 36 – Greater Durban Bridge Terrain Alignment QA](SPRINT_36_GREATER_DURBAN_BRIDGE_TERRAIN_ALIGNMENT.md).
