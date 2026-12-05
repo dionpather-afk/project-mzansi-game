@@ -1,6 +1,6 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.5  
+**Document version:** 1.6  
 **Status:** Build-ahead approach approved; Sprint 1–3 implementation scaffolds in progress; full integration and local testing deferred until the planned sprint build is assembled  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
