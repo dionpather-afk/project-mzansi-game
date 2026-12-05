@@ -1,12 +1,14 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.2  
+**Document version:** 1.3  
 **Status:** Initial planning baseline  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
 
 Work in small, demonstrable steps. At the end of each sprint, review what works, what failed, what remains and what should happen next. A milestone is not complete merely because files have been created.
+
+The [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) is the product checklist for feature scope, priorities and acceptance checks. Keep it updated as decisions are made. A planned feature is not a completed feature.
 
 ## Sprint 0 – Foundation
 
@@ -21,8 +23,9 @@ Work in small, demonstrable steps. At the end of each sprint, review what works,
 - Identify the road, suburb, contour and transport layers needed for detailed mapping.
 - Record unverified geography and data-licensing questions.
 - Record the long-term three-protagonist, character-switching and wanted-system requirements without beginning implementation.
+- Establish the master game features register.
 
-**Exit check:** The project is organised, the toolchain is verified, the four-region Greater Durban scope and long-term character requirements are documented, and the first technical test can begin. Detailed GIS extraction remains a tracked task until completed.
+**Exit check:** The project is organised, the toolchain is verified, the four-region Greater Durban scope and long-term character requirements are documented, the feature register is established, and the first technical test can begin. Detailed GIS extraction remains a tracked task until completed.
 
 ## Sprint 1 – Game foundation
 
@@ -112,7 +115,7 @@ The following are recorded requirements, not commitments to implement in the ini
 - Build the evidence-aware wanted, heat, search, escape and escalating police-response systems.
 - Test how wanted status, money, vehicles, missions and character state are saved.
 
-See [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md) for the design baseline.
+See [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md) for the design baseline and the [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) for feature IDs and acceptance checks.
 
 ## Greater Durban world expansion after the vertical slice
 
