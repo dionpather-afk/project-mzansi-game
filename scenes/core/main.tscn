@@ -44,8 +44,8 @@ position = Vector3(0, 0, 0)
 [node name="StatusLabel" type="Label" parent="CanvasLayer"]
 offset_left = 28.0
 offset_top = 24.0
-offset_right = 780.0
-offset_bottom = 180.0
+offset_right = 900.0
+offset_bottom = 220.0
 theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 26
-text = "PROJECT MZANSI\nSprint 2 - Player movement prototype\nWASD: Move   Shift: Run   Space: Jump"
+theme_override_font_sizes/font_size = 22
+text = "PROJECT MZANSI\nSprint 2 - Player movement prototype\nWASD: Move   Shift: Run   Space: Jump\nMouse: Look around   Esc: Release / capture mouse"
