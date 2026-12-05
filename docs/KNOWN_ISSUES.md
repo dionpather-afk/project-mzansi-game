@@ -9,6 +9,7 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 - No Windows export has been created.
 - Sprint 19–21 police response has not been tested in Godot; officer and vehicle movement, obstacle avoidance, line of sight, compliance, arrest, search reacquisition, route following and cleanup are unverified.
 - Sprint 21's Greater Durban road graph is a hand-authored provisional game-space network. It is not based on exported municipal road geometry and must not be treated as an accurate Durban map.
+- Sprint 22 has confirmed the public eThekwini Roads layer and added a paginated GeoJSON extraction script, but the full selected-area dataset has not yet been downloaded or map-validated. The selected filters cover an initial 3,424 road features, not necessarily every required connecting road.
 - Sprint 20 uses simple obstacle-aware steering. Sprint 21 adds a provisional waypoint graph for the patrol vehicle only; officers still use direct steering. Full road-network navigation, geographic accuracy and a navigation mesh are not yet validated.
 
 ## Geography and environment
