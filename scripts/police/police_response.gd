@@ -106,7 +106,7 @@ func _create_patrol_vehicle() -> Node3D:
 	_add_mesh(vehicle, BoxMesh.new(), Vector3(0, 1.22, -0.12), vehicle_material, Vector3(1.72, 0.62, 2.15))
 	_add_mesh(vehicle, BoxMesh.new(), Vector3(0, 1.24, -1.22), glass_material, Vector3(1.55, 0.42, 0.06))
 	_add_mesh(vehicle, BoxMesh.new(), Vector3(0, 1.24, 0.98), glass_material, Vector3(1.55, 0.42, 0.06))
-	_add_mesh(vehicle, BoxMesh.new(), Vector3(0, 1.61, -0.10), ColorMaterialHelper.make(Color(0.12, 0.25, 0.75)), Vector3(0.72, 0.12, 0.28))
+	_add_mesh(vehicle, BoxMesh.new(), Vector3(0, 1.61, -0.10), _material(Color(0.12, 0.25, 0.75)), Vector3(0.72, 0.12, 0.28))
 
 	for side in [-1.0, 1.0]:
 		for front_back in [-1.0, 1.0]:
@@ -182,9 +182,3 @@ func _add_mesh(parent: Node3D, mesh_resource: PrimitiveMesh, mesh_position: Vect
 	mesh_instance.material_override = material
 	parent.add_child(mesh_instance)
 
-
-class ColorMaterialHelper:
-	static func make(colour: Color) -> StandardMaterial3D:
-		var material := StandardMaterial3D.new()
-		material.albedo_color = colour
-		return material
