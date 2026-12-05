@@ -164,7 +164,11 @@ Before creating detailed game roads or neighbourhood boundaries:
 8. Record the source, date accessed, licence/usage conditions and any modifications.
 9. Have the Product Owner review the geographical layout before detailed environment production.
 
-## 9. Map and data deliverables
+## 9. First road data findings
+
+A first query of the municipal road feature layer has returned named road records for the CBD/Point, local roads in Wiggins and Bonela, Queen Nandi and Mangosuthu in KwaMashu, and Griffiths Mxenge in Umlazi. These are initial samples only; see [the Greater Durban Road Reference Atlas](DURBAN_ROAD_REFERENCE_ATLAS.md). A road name appearing in the layer does not by itself confirm the complete route or its current condition.
+
+## 10. Map and data deliverables
 
 Sprint 0 geographical outputs:
 
@@ -179,7 +183,7 @@ Sprint 0 geographical outputs:
 
 A map is not approved as geographically accurate until its important roads, boundaries and connections have been checked against source data.
 
-## 10. Known limitations and decisions still required
+## 11. Known limitations and decisions still required
 
 - Exact game-world outer boundary is not yet approved.
 - Exact neighbourhood boundaries and street-level road geometry have not yet been extracted and validated.
@@ -187,18 +191,19 @@ A map is not approved as geographically accurate until its important roads, boun
 - Final map scale and playable driving distances must be tested against the development PC's performance limits.
 - The game will be a carefully constructed fictionalised interpretation, not a claim of a perfect one-to-one replica.
 
-## 11. Sprint 0 acceptance criteria
+## 12. Sprint 0 acceptance criteria
 
 The geographical foundation is ready for implementation planning when:
 
 - All four agreed regions appear on one Greater Durban overview.
+- A first municipal road-name sample has been recorded for all four regions.
 - The major road and transport corridors connecting them are mapped.
 - Important suburb boundaries and local nodes have been checked against municipal sources.
 - Every source dataset has a recorded licence/usage assessment.
 - Unverified items are clearly labelled rather than guessed.
 - The Product Owner has reviewed and approved the master layout.
 
-## 12. Reference notes
+## 13. Reference notes
 
 - eThekwini Municipality, Spatial Development Framework 2026–2027.
 - eThekwini Municipality, Comprehensive Integrated Transport Plan 2024–2029.
