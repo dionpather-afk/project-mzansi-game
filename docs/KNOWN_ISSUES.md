@@ -7,6 +7,7 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 - The project has not yet been opened and run in Godot on the target Dell.
 - All scripts, scenes, input actions and resource references remain unverified in the actual engine.
 - No Windows export has been created.
+- Sprint 19 visible police response has not been tested in Godot; officer and vehicle movement, collision, search reacquisition and cleanup are unverified.
 
 ## Geography and environment
 
