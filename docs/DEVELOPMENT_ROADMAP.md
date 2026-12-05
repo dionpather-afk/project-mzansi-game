@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.8  
-**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response and Sprint 20 police-reaction prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
+**Status:** Build-ahead approved; Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype and Sprint 17 protagonist, Sprint 18 wanted-system and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation prototypes committed; Sprint 12 remains deferred for integration, testing and fixes.  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -291,11 +291,27 @@ See [Sprint 19 – Visible Police Response](SPRINT_19_VISIBLE_POLICE_RESPONSE.md
 
 See [Sprint 20 – Police Navigation and Player Reactions](SPRINT_20_POLICE_NAVIGATION_AND_PLAYER_REACTIONS.md).
 
+## Sprint 21 – Police road-network navigation
+
+**Status:** Provisional Greater Durban waypoint graph, nearest-node lookup, Dijkstra route solver and patrol-vehicle waypoint following committed; local Godot and geographic validation pending.
+
+- [x] Add a bidirectional waypoint graph for the provisional CBD, Cato Manor, KwaMashu and Umlazi corridor layout.
+- [x] Add nearest-road-node lookup.
+- [x] Add a shortest-route solver using segment distance.
+- [x] Register the road graph as a project autoload.
+- [x] Connect the police patrol vehicle to route-based waypoint following.
+- [x] Recalculate the patrol route periodically as the player moves.
+- [ ] Validate the graph and route-following behaviour in Godot.
+- [ ] Extract and validate actual Greater Durban road geometry, coordinate system and licensing before replacing provisional nodes.
+- [ ] Add full CBD street grid, one-way roads, junction rules, traffic and road hierarchy in later stages.
+
+See [Sprint 21 – Police Road-Network Navigation](SPRINT_21_POLICE_ROAD_NETWORK_NAVIGATION.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 21 – Police road-network navigation:** connect response units to a validated Greater Durban road graph, then test junctions, route choices and traffic-aware pursuit.
+- **Sprint 22 – Greater Durban GIS road import and validation:** extract the actual municipal road geometry, confirm its coordinate reference system and licensing, and replace the provisional waypoint graph only after map checks.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
