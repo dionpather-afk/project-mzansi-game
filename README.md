@@ -71,6 +71,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 - [Sprint 19 – Visible Police Response](docs/SPRINT_19_VISIBLE_POLICE_RESPONSE.md)
 - [Sprint 20 – Police Navigation and Player Reactions](docs/SPRINT_20_POLICE_NAVIGATION_AND_PLAYER_REACTIONS.md)
 - [Sprint 21 – Police Road-Network Navigation](docs/SPRINT_21_POLICE_ROAD_NETWORK_NAVIGATION.md)
+- [Sprint 22 – Greater Durban GIS Road Import and Validation](docs/SPRINT_22_GREATER_DURBAN_GIS_ROAD_IMPORT_AND_VALIDATION.md)
 - [Player quick-start guide](docs/PLAYER_QUICK_START.md)
 - [Demo release checklist](docs/DEMO_RELEASE_CHECKLIST.md)
 - [Known issues and unverified work](docs/KNOWN_ISSUES.md)
@@ -79,7 +80,7 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation prototypes committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation and Sprint 22 GIS extraction-pipeline prototypes committed. Sprint 12 remains reserved for full integration, testing and fixes.  
 **Repository:** Private.  
 **Release:** Not exported or published. Product Owner approval is required before distribution.
 
