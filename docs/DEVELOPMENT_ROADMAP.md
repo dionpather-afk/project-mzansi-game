@@ -1,6 +1,6 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.1  
+**Document version:** 1.2  
 **Status:** Initial planning baseline  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
@@ -20,8 +20,9 @@ Work in small, demonstrable steps. At the end of each sprint, review what works,
 - Establish the geographical master plan and authoritative GIS/planning sources.
 - Identify the road, suburb, contour and transport layers needed for detailed mapping.
 - Record unverified geography and data-licensing questions.
+- Record the long-term three-protagonist, character-switching and wanted-system requirements without beginning implementation.
 
-**Exit check:** The project is organised, the toolchain is verified, the four-region Greater Durban scope is documented, and the first technical test can begin. Detailed GIS extraction remains a tracked task until completed.
+**Exit check:** The project is organised, the toolchain is verified, the four-region Greater Durban scope and long-term character requirements are documented, and the first technical test can begin. Detailed GIS extraction remains a tracked task until completed.
 
 ## Sprint 1 – Game foundation
 
@@ -100,6 +101,18 @@ Work in small, demonstrable steps. At the end of each sprint, review what works,
 - Prepare a build and simple player instructions.
 - Review third-party licences and credits.
 - Obtain Product Owner approval before any public upload or announcement.
+
+## Long-term systems after the first vertical slice
+
+The following are recorded requirements, not commitments to implement in the initial prototype:
+- Complete the three-protagonist cast and regional story arcs.
+- Add free, story-locked and story-directed character switching.
+- Give inactive protagonists independent routines and current activities.
+- Prevent switching away from a protagonist during an unresolved police pursuit/wanted state.
+- Build the evidence-aware wanted, heat, search, escape and escalating police-response systems.
+- Test how wanted status, money, vehicles, missions and character state are saved.
+
+See [Character Switching and Wanted System](CHARACTER_SWITCHING_AND_WANTED_SYSTEM.md) for the design baseline.
 
 ## Greater Durban world expansion after the vertical slice
 
