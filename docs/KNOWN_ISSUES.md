@@ -71,3 +71,5 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 
 
 - Sprint 39 replaces the route search's repeated full-node scan with a binary min-heap Dijkstra implementation and adds detailed route results plus bounded position snapping. The code has not been tested in Godot. The fallback graph remains illustrative, and no full calibrated Greater Durban GIS graph exists yet. Routing currently treats roads as bidirectional and does not account for turn restrictions, one-way streets, traffic, closures, speed limits or travel time. Route cost is graph cost units only.
+
+- Sprint 40 improves the police patrol vehicle's route following with bounded route snapping, periodic destination updates, acceleration/braking, turn/waypoint speed reduction, waypoint overshoot prevention and stopping on route failure. It remains a kinematic placeholder and has not been tested in Godot. The provisional road graph remains geographically unverified. Taxi/bus and general traffic vehicles are not connected to this routing system yet.
