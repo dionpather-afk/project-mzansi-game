@@ -108,7 +108,7 @@ func _build_landmarks() -> void:
 
 
 var _taxi_node: Node3D
-var _taxi_route: Array[Vector3] = [Vector3(0, 0.55, -54), Vector3(0, 0.55, 54)]
+var _taxi_route: Array[Vector3] = [Vector3(0, 0.08, -54), Vector3(0, 0.08, 54)]
 var _taxi_target_index: int = 1
 const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/characters/pedestrian.tscn")
 
@@ -142,7 +142,7 @@ func _spawn_region_pedestrians(region: Node3D, region_title: String) -> void:
 	for side in [-1.0, 1.0]:
 		var pedestrian: CharacterBody3D = PEDESTRIAN_SCENE.instantiate()
 		pedestrian.name = "%s_Pedestrian_%s" % [region.name, "A" if side < 0.0 else "B"]
-		pedestrian.position = Vector3(side * 6.5, 0.31, -12.0 if side < 0.0 else 12.0)
+		pedestrian.position = Vector3(side * 6.5, 0.23, -12.0 if side < 0.0 else 12.0)
 		pedestrian.patrol_points = [Vector3(0, 0, -17), Vector3(0, 0, 17)]
 		pedestrian.walking_speed = 1.15 if side < 0.0 else 1.4
 		pedestrian.display_name = "Resident of %s" % region_title
