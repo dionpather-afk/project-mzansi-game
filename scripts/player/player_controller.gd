@@ -1,14 +1,45 @@
 extends CharacterBody3D
 
-## Sprint 2 prototype controller. Built for keyboard testing in a small flat arena.
+## Sprint 2 prototype controller for keyboard and mouse testing.
 
 @export var walk_speed: float = 4.0
 @export var sprint_speed: float = 6.5
 @export var jump_velocity: float = 4.5
 @export var acceleration: float = 18.0
 @export var rotation_speed: float = 10.0
+@export var mouse_sensitivity: float = 0.0025
+@export var minimum_camera_pitch: float = deg_to_rad(-45.0)
+@export var maximum_camera_pitch: float = deg_to_rad(25.0)
+
+@onready var spring_arm: SpringArm3D = $SpringArm3D
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
+		return
+
+	if event is InputEventMouseButton and event.pressed:
+		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * mouse_sensitivity)
+		spring_arm.rotation.x = clamp(
+			spring_arm.rotation.x - event.relative.y * mouse_sensitivity,
+			minimum_camera_pitch,
+			maximum_camera_pitch
+		)
 
 
 func _physics_process(delta: float) -> void:
@@ -28,7 +59,7 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 1.0:
 		direction = direction.normalized()
 
-	# Movement is relative to the character's facing direction.
+	# Movement follows the character's current facing direction.
 	var world_direction := global_transform.basis * direction
 	world_direction.y = 0.0
 	world_direction = world_direction.normalized()
