@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/pedestrian.tscn" id="5_pedestrian"]
 [ext_resource type="Script" path="res://scripts/missions/mission_manager.gd" id="6_mission"]
 [ext_resource type="PackedScene" path="res://scenes/missions/mission_target.tscn" id="7_target"]
+[ext_resource type="Script" path="res://scripts/story/story_manager.gd" id="8_story"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -42,6 +43,9 @@ position = Vector3(-9.5, 0.31, 18)
 
 [node name="MissionManager" type="Node" parent="."]
 script = ExtResource("6_mission")
+
+[node name="StoryManager" type="Node" parent="."]
+script = ExtResource("8_story")
 
 [node name="PickupTarget" parent="." instance=ExtResource("7_target")]
 position = Vector3(-9.5, 0.3, -55)
