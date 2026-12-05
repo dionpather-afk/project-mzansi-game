@@ -48,3 +48,5 @@ The first complete local test is deferred to Sprint 12 by Product Owner directio
 - Sprint 29 adds an ESRI ASCII Grid terrain tiler and a Godot heightfield mesh/collision loader. No SRTM raster has yet been downloaded or processed; no terrain has been loaded in Godot. The current flat/provisional world remains unchanged. Converter and loader are untested in the target engine/runtime.
 
 - Sprint 30 adds an eThekwini hydrology downloader, river-line coordinate converter and Godot ribbon renderer. The municipal source layers have been identified but the full data has not been downloaded, mapped or aligned. The live world has no new water surfaces, shoreline, bridges or water physics. Code remains untested in Godot.
+
+- Sprint 32 adds a human-review CSV and verified-only crossing GeoJSON exporter. It has not been run against actual candidate data. Evidence URLs and reviewer declarations are recorded but not independently authenticated; verified output is a point register, not surveyed bridge geometry. No bridge dimensions or Godot structures are generated.
