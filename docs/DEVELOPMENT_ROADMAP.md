@@ -608,3 +608,19 @@ See [Sprint 37 – Greater Durban Road and Bridge Integration](SPRINT_37_GREATER
 - [ ] Run registry validation against generated data and review the QA report.
 
 See [Sprint 38 – Greater Durban Explicit Road and Bridge Connection Registry](SPRINT_38_GREATER_DURBAN_CONNECTION_REGISTRY.md).
+
+
+## Sprint 39 – Greater Durban road network route planning
+
+**Status:** Runtime route API and binary-heap Dijkstra search committed. Godot testing and real GIS graph validation remain outstanding.
+
+- [x] Replace repeated full-node scans with binary min-heap shortest-path search.
+- [x] Add exact road-node route requests.
+- [x] Add position-based routes with configurable maximum snap distance.
+- [x] Return route success/failure, reason, ordered node IDs, world path, graph cost and snap distances.
+- [x] Preserve the existing `get_route(start_position, destination_position)` interface.
+- [ ] Test route success and failure cases in Godot.
+- [ ] Generate, calibrate and map-review the actual Greater Durban road graph.
+- [ ] Add one-way streets, turn restrictions, road classes, traffic and travel-time costs in later navigation work.
+
+See [Sprint 39 – Greater Durban Road Network Route Planning](SPRINT_39_GREATER_DURBAN_ROAD_ROUTE_PLANNING.md).
