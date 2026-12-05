@@ -1,22 +1,37 @@
 extends Node3D
 
-## Main-scene startup and lightweight player diagnostics.
+## Main-scene startup, player diagnostics and simple dialogue HUD.
 
 @onready var player: CharacterBody3D = $Player
 @onready var status_label: Label = $CanvasLayer/StatusLabel
+@onready var dialogue_label: Label = $CanvasLayer/DialogueLabel
+
+var message_time_remaining: float = 0.0
 
 
 func _ready() -> void:
-	print("Project Mzansi: Sprint 2 player movement prototype loaded.")
-	print("Controls: WASD move, Shift run, Space jump, mouse look, Esc release/capture mouse.")
+	add_to_group("game_hud")
+	print("Project Mzansi: player, CBD block, vehicle and pedestrian systems loaded.")
+	print("Controls: WASD move, Shift run, Space jump, mouse look, E interact/vehicle.")
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var horizontal_speed := Vector2(player.velocity.x, player.velocity.z).length()
 	var floor_state := "Grounded" if player.is_on_floor() else "Airborne"
 	status_label.text = (
-		"PROJECT MZANSI  |  SPRINT 2\n"
+		"PROJECT MZANSI  |  GREATER DURBAN PROTOTYPE\n"
 		+ "WASD Move   Shift Run   Space Jump\n"
-		+ "Mouse Look   Esc Release/Capture Mouse\n"
+		+ "E Talk / Enter Vehicle   W/S Drive   A/D Steer\n"
 		+ "Speed: %.1f m/s   State: %s" % [horizontal_speed, floor_state]
 	)
+	if message_time_remaining > 0.0:
+		message_time_remaining -= delta
+		if message_time_remaining <= 0.0:
+			dialogue_label.text = ""
+			dialogue_label.visible = false
+
+
+func show_message(message: String) -> void:
+	dialogue_label.text = message
+	dialogue_label.visible = true
+	message_time_remaining = 5.0
