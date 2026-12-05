@@ -65,6 +65,19 @@ story_prioritise_delivery={
 "events": [Object(InputEventKey,"physical_keycode":50)]
 }
 
+save_game={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194334)]
+}
+load_game={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194338)]
+}
+
+[autoload]
+
+GameState="*res://scripts/core/game_state.gd"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
