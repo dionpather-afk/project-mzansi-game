@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-## Sprint 2 prototype controller for keyboard and mouse testing.
+## Lightweight third-person controller with procedural placeholder locomotion.
 
 @export var protagonist_profile: ProtagonistProfile
 @export var walk_speed: float = 4.0
@@ -11,10 +11,18 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.0025
 @export var minimum_camera_pitch: float = deg_to_rad(-45.0)
 @export var maximum_camera_pitch: float = deg_to_rad(25.0)
+@export var walk_cycle_speed: float = 8.0
+@export var run_cycle_speed: float = 11.0
+@export var limb_swing_amount: float = 0.48
 
 @onready var spring_arm: SpringArm3D = $SpringArm3D
+@onready var left_arm: Node3D = $LeftArm
+@onready var right_arm: Node3D = $RightArm
+@onready var left_leg: Node3D = $LeftLeg
+@onready var right_leg: Node3D = $RightLeg
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var gait_phase: float = 0.0
 
 
 func _ready() -> void:
@@ -100,6 +108,25 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+
+func _process(delta: float) -> void:
+	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	var movement_ratio := clampf(horizontal_speed / maxf(sprint_speed, 0.01), 0.0, 1.0)
+
+	if movement_ratio > 0.08 and is_on_floor():
+		var cycle_speed := run_cycle_speed if Input.is_action_pressed("sprint") else walk_cycle_speed
+		gait_phase += delta * cycle_speed
+		var swing := sin(gait_phase) * limb_swing_amount * movement_ratio
+		left_arm.rotation.x = swing
+		right_arm.rotation.x = -swing
+		left_leg.rotation.x = -swing
+		right_leg.rotation.x = swing
+	else:
+		gait_phase = 0.0
+		left_arm.rotation.x = lerp_angle(left_arm.rotation.x, 0.0, delta * 8.0)
+		right_arm.rotation.x = lerp_angle(right_arm.rotation.x, 0.0, delta * 8.0)
+		left_leg.rotation.x = lerp_angle(left_leg.rotation.x, 0.0, delta * 8.0)
+		right_leg.rotation.x = lerp_angle(right_leg.rotation.x, 0.0, delta * 8.0)
 
 
 func _on_character_switch_denied(reason: String) -> void:
