@@ -48,6 +48,10 @@ interact={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":69)]
 }
+switch_character={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194306)]
+}
 pause={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":4194305)]
