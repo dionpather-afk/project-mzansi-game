@@ -52,7 +52,7 @@ The project is designed to use free tools wherever practical. Check current lice
 - [Third-party asset register](docs/ASSET_REGISTER.md)
 
 ## Current status
-**Phase:** Sprint 1 local validation pending; Sprint 2 player prototype scaffold committed (local Godot test pending)  
+**Phase:** Sprint 1 local validation pending; Sprint 2 player prototype includes movement, mouse-look and live diagnostic HUD (local Godot test pending)  
 **Repository:** Private  
 **First target:** A playable Durban CBD vertical slice, designed as the starting point for the connected Greater Durban world.
 
