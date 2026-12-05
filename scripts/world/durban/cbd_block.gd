@@ -186,6 +186,7 @@ func _build_buildings() -> void:
 		_box(self, "Building_%02d" % index, dimensions, centre + Vector3(0, dimensions.y * 0.5, 0), BUILDING_COLOURS[colour_index], true)
 		_add_front_windows(index, centre, dimensions)
 		_add_shopfront(index, centre, dimensions)
+		_add_upper_facade(index, centre, dimensions)
 
 
 func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
@@ -225,13 +226,52 @@ func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -
 
 func _add_front_windows(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
 	var floors := maxi(2, int(dimensions.y / 3.2))
+	var road_facing := -sign(centre.x)
+	var face_x := centre.x + road_facing * (dimensions.x * 0.5 + 0.045)
 	for floor_index in range(floors):
 		var y := 2.0 + float(floor_index) * 3.0
 		if y > dimensions.y - 1.0:
 			continue
 		for window_index in range(3):
 			var z := centre.z - dimensions.z * 0.5 + 3.5 + float(window_index) * 4.0
-			_box(self, "Window_%02d_%02d_%02d" % [building_index, floor_index, window_index], Vector3(0.08, 1.25, 1.8), Vector3(centre.x + sign(centre.x) * (dimensions.x * 0.5 + 0.045), y, z), WINDOW, false)
+			_box(self, "Window_%02d_%02d_%02d" % [building_index, floor_index, window_index], Vector3(0.08, 1.25, 1.8), Vector3(face_x, y, z), WINDOW, false)
+
+
+func _add_upper_facade(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
+	# Alternating facade treatments keep the skyline from looking like repeated boxes.
+	var road_facing := -sign(centre.x)
+	var face_x := centre.x + road_facing * (dimensions.x * 0.5 + 0.12)
+	var trim_colour := Color(0.28, 0.30, 0.30) if building_index % 2 == 0 else Color(0.78, 0.72, 0.61)
+
+	# Strong vertical facade edges and a roof parapet.
+	for edge in [-1.0, 1.0]:
+		_box(self, "FacadePier_%02d_%s" % [building_index, edge], Vector3(0.24, dimensions.y - 3.2, 0.28), Vector3(face_x, (dimensions.y - 3.2) * 0.5 + 2.0, centre.z + edge * (dimensions.z * 0.5 - 0.45)), trim_colour, false)
+	_box(self, "RoofParapet_%02d" % building_index, Vector3(0.28, 0.85, dimensions.z + 0.5), Vector3(face_x, dimensions.y - 0.35, centre.z), trim_colour, false)
+
+	# Half of the buildings receive simple projecting balconies; the others get
+	# vertical sun-shading fins, a common practical facade treatment.
+	if building_index % 2 == 0:
+		var balcony_floors := maxi(1, int((dimensions.y - 3.5) / 5.0))
+		for balcony_index in range(balcony_floors):
+			var balcony_y := 4.0 + float(balcony_index) * 5.0
+			if balcony_y + 1.0 >= dimensions.y:
+				continue
+			var balcony_x := face_x + road_facing * 0.72
+			_box(self, "BalconySlab_%02d_%02d" % [building_index, balcony_index], Vector3(1.35, 0.16, dimensions.z * 0.72), Vector3(balcony_x, balcony_y, centre.z), Color(0.48, 0.48, 0.45), false)
+			_box(self, "BalconyFrontRail_%02d_%02d" % [building_index, balcony_index], Vector3(0.10, 0.82, dimensions.z * 0.72), Vector3(balcony_x + road_facing * 0.65, balcony_y + 0.48, centre.z), Color(0.18, 0.20, 0.20), false)
+			for rail_side in [-1.0, 1.0]:
+				_box(self, "BalconySideRail_%02d_%02d_%s" % [building_index, balcony_index, rail_side], Vector3(1.25, 0.82, 0.10), Vector3(balcony_x, balcony_y + 0.48, centre.z + rail_side * dimensions.z * 0.36), Color(0.18, 0.20, 0.20), false)
+	else:
+		for fin_index in range(4):
+			var fin_z := centre.z - dimensions.z * 0.38 + float(fin_index) * dimensions.z * 0.25
+			_box(self, "SunShadeFin_%02d_%02d" % [building_index, fin_index], Vector3(0.42, dimensions.y - 3.5, 0.22), Vector3(face_x + road_facing * 0.2, (dimensions.y - 3.5) * 0.5 + 2.0, fin_z), trim_colour, false)
+
+	# Small rooftop service units add a believable working-city silhouette.
+	for unit_index in range(2):
+		var unit_z := centre.z - 3.5 + float(unit_index) * 7.0
+		_box(self, "RooftopServiceUnit_%02d_%02d" % [building_index, unit_index], Vector3(2.0, 1.1, 1.8), Vector3(centre.x, dimensions.y + 0.55, unit_z), Color(0.40, 0.43, 0.43), false)
+
+
 
 
 func _build_street_furniture() -> void:
