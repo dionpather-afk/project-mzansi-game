@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
-**Document version:** 1.6  
-**Status:** Build-ahead approach approved; Sprint 1–3 implementation scaffolds in progress; full integration and local testing deferred until the planned sprint build is assembled  
+**Document version:** 1.7  
+**Status:** Build-ahead approach approved; prototype implementation through Sprint 11 committed; full integration and local testing deferred to Sprint 12  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -119,7 +119,7 @@ See [Sprint 2 – Player Movement](SPRINT_2_PLAYER_MOVEMENT.md).
 - Review third-party licences and credits.
 - Obtain Product Owner approval before any public upload or announcement.
 
-## Long-term systems after the first vertical slice
+## Sprint 12 – Full integration and acceptance\n\n**Status:** Planned; this is the deferred test and fix sprint approved by the Product Owner.\n\n- [ ] Open the complete project in Godot on the target Dell.\n- [ ] Test every scene, script, resource reference and input action.\n- [ ] Test player, camera, collision, vehicle, pedestrians, interactions, story, mission, economy, save/load and pause.\n- [ ] Fix errors and repeat failed tests.\n- [ ] Check performance and memory use on the actual hardware.\n- [ ] Review asset rights, credits and release safety.\n- [ ] Present the demo candidate for Product Owner acceptance.\n\nSee [Sprint 12 – Integration Test Plan](INTEGRATION_TEST_PLAN.md).\n\n## Long-term systems after the first vertical slice
 
 The following are recorded requirements, not commitments to implement in the initial prototype:
 - Complete the three-protagonist cast and regional story arcs.
@@ -142,6 +142,6 @@ Once the CBD vertical slice proves the technology, build the wider world in this
 
 This regional build sequence does not remove any of the four regions from the agreed first-world scope.
 
-## Deferred integration and test pass\n\nAt the Product Owner's direction, continue building through the planned sprints before the first full local test session. Do not describe any unrun feature as working or complete. Once the planned systems are assembled, carry out a dedicated integration pass covering project import, scene/resource references, scripts, controls, collisions, missions, vehicles, saving/loading, performance and bugs. Fix issues found before any demo or release.\n\n## Important planning limits
+## Deferred integration and test pass\n\nAt the Product Owner's direction, continue building through Sprint 11 before the first full local test session. Sprint 12 is reserved for integration, testing, bug fixes and acceptance. Do not describe any unrun feature as working or complete.\n\n## Important planning limits
 
 This roadmap targets a playable starting point and a staged path to a detailed Greater Durban world, not an immediate full-scale commercial production. Sprint duration and feature scope may change after the first hardware and engine tests. Do not commit to a release date until the work has been measured.
