@@ -131,6 +131,7 @@ const TAXI_STOPS := [
 	{"name": "Umlazi", "position": Vector3(10, 0.2, 330)}
 ]
 const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/characters/pedestrian.tscn")
+const AMBIENT_TRAFFIC_SCRIPT: Script = preload("res://scripts/vehicles/ambient_traffic_vehicle.gd")
 
 
 func _process(delta: float) -> void:
@@ -241,6 +242,58 @@ func _build_daily_life() -> void:
 	_spawn_region_pedestrians(get_node("Umlazi"), "Umlazi")
 	_build_transport_stops()
 	_build_moving_minibus_taxi()
+	_build_ambient_traffic()
+
+
+func _build_ambient_traffic() -> void:
+	# One low-cost vehicle per outlying corridor. Each vehicle uses the shared
+	# road graph and reverses along its route; no invented off-road fallback.
+	var traffic_routes := [
+		{
+			"name": "CBD_Cato_Traffic",
+			"destination": Vector3(-250, 0.2, 0),
+			"speed": 6.0,
+			"colour": Color(0.68, 0.30, 0.22)
+		},
+		{
+			"name": "CBD_KwaMashu_Traffic",
+			"destination": Vector3(0, 0.2, -330),
+			"speed": 7.2,
+			"colour": Color(0.72, 0.70, 0.60)
+		},
+		{
+			"name": "CBD_Umlazi_Traffic",
+			"destination": Vector3(0, 0.2, 330),
+			"speed": 6.6,
+			"colour": Color(0.26, 0.43, 0.34)
+		}
+	]
+	var traffic_root := Node3D.new()
+	traffic_root.name = "Ambient_Road_Traffic"
+	add_child(traffic_root)
+
+	for route_definition: Dictionary in traffic_routes:
+		var route_result: Dictionary = DurbanRoadNetwork.get_route_details(
+			Vector3(0, 0.2, 0),
+			route_definition["destination"],
+			65.0
+		)
+		if not route_result.get("success", false):
+			continue
+		var route: PackedVector3Array = route_result.get("path", PackedVector3Array())
+		if route.size() < 2 or float(route_result.get("total_cost", 0.0)) < 20.0:
+			continue
+		var start_index := clampi(int(float(route.size() - 1) * 0.42), 1, route.size() - 1)
+		var vehicle: Node3D = AMBIENT_TRAFFIC_SCRIPT.new()
+		vehicle.call(
+			"configure",
+			route,
+			float(route_definition["speed"]),
+			route_definition["colour"],
+			str(route_definition["name"]),
+			start_index
+		)
+		traffic_root.add_child(vehicle)
 
 
 func _spawn_region_pedestrians(region: Node3D, region_title: String) -> void:
