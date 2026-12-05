@@ -82,6 +82,7 @@ load_game={
 
 GameState="*res://scripts/core/game_state.gd"
 CharacterRoster="*res://scripts/characters/character_roster.gd"
+WantedSystem="*res://scripts/police/wanted_system.gd"
 
 [rendering]
 
