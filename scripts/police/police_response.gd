@@ -168,7 +168,8 @@ func _move_vehicle_towards_player(delta: float) -> void:
 
 func _steer_around_obstacles(origin: Vector3, direction: Vector3, distance: float, moving_body: Node3D) -> Vector3:
 	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * distance)
-	query.exclude = [moving_body.get_rid()]
+	if moving_body is CollisionObject3D:
+		query.exclude = [(moving_body as CollisionObject3D).get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		return direction
@@ -191,6 +192,8 @@ func _update_player_detection(delta: float) -> void:
 	if closest_distance <= OFFICER_WARNING_RANGE and has_line_of_sight and not warning_active:
 		warning_active = true
 		WantedSystem.wanted_message.emit("Police warning: stop and press G to comply.")
+	elif closest_distance > OFFICER_WARNING_RANGE * 1.8:
+		warning_active = false
 	if closest_distance <= CAPTURE_DISTANCE and has_line_of_sight:
 		capture_hold += delta
 		if capture_hold >= CAPTURE_HOLD_SECONDS and comply_window <= 0.0:
