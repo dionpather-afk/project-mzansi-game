@@ -307,11 +307,26 @@ See [Sprint 20 – Police Navigation and Player Reactions](SPRINT_20_POLICE_NAVI
 
 See [Sprint 21 – Police Road-Network Navigation](SPRINT_21_POLICE_ROAD_NETWORK_NAVIGATION.md).
 
+## Sprint 22 – Greater Durban GIS road import and validation
+
+**Status:** Official eThekwini Roads layer inspected; four area filters return 3,424 road features; repeatable paginated GeoJSON extraction tool committed. Full dataset download and spatial QA remain pending.
+
+- [x] Inspect official Roads layer metadata, geometry type, fields and query capabilities.
+- [x] Confirm source service has 31,273 road features and supports paginated GeoJSON queries.
+- [x] Count selected road features: CBD/Point 227; Cato Manor 279; KwaMashu/Bridge City 782; Umlazi 2,136.
+- [x] Inspect sample actual road geometry and attributes.
+- [x] Add standard-library extraction tool requesting WGS 84 output.
+- [ ] Run extraction and save the full selected-area GeoJSON dataset.
+- [ ] Inspect map alignment, duplicates, missing roads and connectivity.
+- [ ] Convert validated road geometry to game-space coordinates and build the replacement routable graph.
+
+See [Sprint 22 – Greater Durban GIS Road Import and Validation](SPRINT_22_GREATER_DURBAN_GIS_ROAD_IMPORT_AND_VALIDATION.md).
+
 ## Next planned build stages
 
 These stages extend the connected-world foundation. They are planned work, not yet implemented:
 
-- **Sprint 22 – Greater Durban GIS road import and validation:** extract the actual municipal road geometry, confirm its coordinate reference system and licensing, and replace the provisional waypoint graph only after map checks.
+- **Sprint 23 – Greater Durban road graph and map integration:** after Sprint 22's GeoJSON extraction and validation, build a routable graph and replace the provisional waypoint network.
 - Later stages deepen vehicles, businesses, properties, phone, activities, economy, radio/audio and story arcs.
 
 Sprint 12 remains the deferred validation gate. Build-ahead does not mean untested systems are considered working.
