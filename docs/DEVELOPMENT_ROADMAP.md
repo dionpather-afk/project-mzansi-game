@@ -1,7 +1,7 @@
 # Project Mzansi – Development Roadmap
 
 **Document version:** 1.3  
-**Status:** Initial planning baseline  
+**Status:** Active delivery roadmap – Sprint 1 in progress  
 **Sprint duration:** One week is a planning assumption, not a fixed promise.
 
 ## Delivery approach
@@ -29,10 +29,17 @@ The [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) is the pro
 
 ## Sprint 1 – Game foundation
 
-- Create the Godot project.
-- Establish the initial folder and scene structure.
-- Add basic project settings and input actions.
-- Confirm the project opens and runs on the target PC.
+**Status:** Project scaffold committed to GitHub; local Godot validation is still required.
+
+- [x] Create the Godot project configuration.
+- [x] Establish the initial scene and script structure.
+- [x] Add basic project settings and keyboard input actions.
+- [x] Add a lightweight 3D boot scene and startup confirmation.
+- [ ] Install/confirm Godot 4.x on the target PC.
+- [ ] Open the project, run the main scene and confirm there are no parse/resource errors.
+- [ ] Record the Godot version and test result.
+
+**Exit check:** The project opens and runs on the target PC, displays the Sprint 1 status screen and prints the startup confirmation. See [Sprint 1 – Game Foundation](SPRINT_1_GAME_FOUNDATION.md).
 
 ## Sprint 2 – Player
 
