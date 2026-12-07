@@ -103,7 +103,7 @@ func _apply_vehicle_spacing(direction: Vector3, desired_speed: float) -> float:
 			continue
 
 		# Only react to a vehicle travelling in broadly the same direction.
-		var other_forward := -other.global_transform.basis.z
+		var other_forward: Vector3 = -other.global_transform.basis.z
 		other_forward.y = 0.0
 		if other_forward.length_squared() > 0.01 and direction.dot(other_forward.normalized()) < 0.55:
 			continue

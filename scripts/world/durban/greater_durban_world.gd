@@ -176,7 +176,7 @@ func _process(delta: float) -> void:
 		return
 
 	var direction := offset / distance
-	var desired_speed := TRAFFIC_SIGNAL_APPROACH.calculate_safe_speed(get_tree(), _taxi_node.global_position, direction, TAXI_SPEED, _taxi_current_speed, 3.5)
+	var desired_speed: float = TRAFFIC_SIGNAL_APPROACH.calculate_safe_speed(get_tree(), _taxi_node.global_position, direction, TAXI_SPEED, _taxi_current_speed, 3.5)
 	_taxi_current_speed = move_toward(_taxi_current_speed, desired_speed, 3.5 * delta)
 	var movement := minf(_taxi_current_speed * delta, distance)
 	_taxi_node.global_position += direction * movement
@@ -312,7 +312,8 @@ func _spawn_region_pedestrians(region: Node3D, region_title: String) -> void:
 		var pedestrian: CharacterBody3D = PEDESTRIAN_SCENE.instantiate()
 		pedestrian.name = "%s_Pedestrian_%s" % [region.name, "A" if side < 0.0 else "B"]
 		pedestrian.position = Vector3(side * 6.5, 0.23, -12.0 if side < 0.0 else 12.0)
-		pedestrian.patrol_points = [Vector3(0, 0, -17), Vector3(0, 0, 17)]
+		var patrol_route: Array[Vector3] = [Vector3(0, 0, -17), Vector3(0, 0, 17)]
+		pedestrian.patrol_points = patrol_route
 		pedestrian.walking_speed = 1.15 if side < 0.0 else 1.4
 		pedestrian.display_name = "Resident of %s" % region_title
 		pedestrian.greeting = "Sawubona. Busy day in the neighbourhood."

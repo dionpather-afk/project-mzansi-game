@@ -217,7 +217,7 @@ func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -
 	var face_x: float = centre.x + road_facing * (dimensions.x * 0.5 + 0.10)
 	var glass_colour := Color(0.12, 0.27, 0.31, 0.88)
 	var frame_colour := Color(0.12, 0.14, 0.15)
-	var fascia_colour := [Color(0.12, 0.25, 0.34), Color(0.36, 0.18, 0.12), Color(0.18, 0.30, 0.22), Color(0.32, 0.25, 0.13)][building_index % 4]
+	var fascia_colour: Color = [Color(0.12, 0.25, 0.34), Color(0.36, 0.18, 0.12), Color(0.18, 0.30, 0.22), Color(0.32, 0.25, 0.13)][building_index % 4]
 
 	# Two display windows and a central entrance on the road-facing facade.
 	for bay_index in [0, 2]:
@@ -248,7 +248,7 @@ func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -
 
 func _add_front_windows(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
 	var floors := maxi(2, int(dimensions.y / 3.2))
-	var road_facing := -sign(centre.x)
+	var road_facing: float = -signf(centre.x)
 	var face_x: float = centre.x + road_facing * (dimensions.x * 0.5 + 0.045)
 	for floor_index in range(floors):
 		var y := 2.0 + float(floor_index) * 3.0
@@ -261,7 +261,7 @@ func _add_front_windows(building_index: int, centre: Vector3, dimensions: Vector
 
 func _add_upper_facade(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
 	# Alternating facade treatments keep the skyline from looking like repeated boxes.
-	var road_facing := -sign(centre.x)
+	var road_facing: float = -signf(centre.x)
 	var face_x: float = centre.x + road_facing * (dimensions.x * 0.5 + 0.12)
 	var trim_colour := Color(0.28, 0.30, 0.30) if building_index % 2 == 0 else Color(0.78, 0.72, 0.61)
 
@@ -278,7 +278,7 @@ func _add_upper_facade(building_index: int, centre: Vector3, dimensions: Vector3
 			var balcony_y := 4.0 + float(balcony_index) * 5.0
 			if balcony_y + 1.0 >= dimensions.y:
 				continue
-			var balcony_x := face_x + road_facing * 0.72
+			var balcony_x: float = face_x + road_facing * 0.72
 			_box(self, "BalconySlab_%02d_%02d" % [building_index, balcony_index], Vector3(1.35, 0.16, dimensions.z * 0.72), Vector3(balcony_x, balcony_y, centre.z), Color(0.48, 0.48, 0.45), false)
 			_box(self, "BalconyFrontRail_%02d_%02d" % [building_index, balcony_index], Vector3(0.10, 0.82, dimensions.z * 0.72), Vector3(balcony_x + road_facing * 0.65, balcony_y + 0.48, centre.z), Color(0.18, 0.20, 0.20), false)
 			for rail_side in [-1.0, 1.0]:
@@ -300,7 +300,7 @@ func _build_street_furniture() -> void:
 	for side in [-1.0, 1.0]:
 		for lamp_index in range(5):
 			var z := -48.0 + float(lamp_index) * 24.0
-			var x := side * 11.5
+			var x: float = side * 11.5
 			_box(self, "LampPost_%s_%02d" % [side, lamp_index], Vector3(0.18, 5.0, 0.18), Vector3(x, 2.5, z), Color(0.16, 0.17, 0.18), false)
 			_box(self, "LampHead_%s_%02d" % [side, lamp_index], Vector3(0.8, 0.18, 0.35), Vector3(x, 4.95, z), Color(0.86, 0.78, 0.54), false)
 

@@ -52,7 +52,7 @@ func build_bridge() -> bool:
 	# blockout input, not an inferred river depth or engineering foundation.
 	for index in range(support_count):
 		var fraction := 0.0 if support_count == 1 else float(index) / float(support_count - 1)
-		var x_position := lerp(-deck_length_m * 0.5, deck_length_m * 0.5, fraction)
+		var x_position: float = lerpf(-deck_length_m * 0.5, deck_length_m * 0.5, fraction)
 		_add_box_part(
 			"BridgeSupport_%02d" % index,
 			Vector3(maxf(0.35, deck_length_m * 0.025), support_depth_m, maxf(0.35, deck_width_m * 0.12)),
