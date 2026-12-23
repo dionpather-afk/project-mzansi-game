@@ -10,8 +10,9 @@ This is an early prototype. You need a computer with a keyboard and mouse. The f
 
 | Key | Action |
 |---|---|
-| Click the game, then move the mouse | Look around |
+| Click the game, then move the mouse | Look around. If that does nothing, hold the button and drag |
 | W A S D | Walk or drive |
+| Arrow keys | Up and down walk, left and right turn. They also drive the car |
 | Shift / Space | Run / jump, or brake while driving |
 | E | Talk, collect or deliver the parcel, get in or out of the car |
 | 1 or 2 | Make the opening choice |

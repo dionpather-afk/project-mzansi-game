@@ -18,8 +18,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		is_open = not is_open
 		panel.visible = is_open
 		get_tree().paused = is_open
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if is_open else Input.MOUSE_MODE_CAPTURED
-		instructions.text = "Press ESC to resume\nF5 Save   F9 Load\nWASD Move   Shift Run   Space Jump"
+		if is_open or OS.has_feature("web"):
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		instructions.text = "Press ESC to resume\nF5 Save   F9 Load\nWASD or Arrows Move   Shift Run   Space Jump"
 		get_viewport().set_input_as_handled()
 	elif is_open and event.is_action_pressed("save_game"):
 		instructions.text = "Game saved." if GameState.save_game() else "Could not save the game.\nPress ESC to resume."

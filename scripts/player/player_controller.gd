@@ -8,6 +8,7 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var acceleration: float = 18.0
 @export var mouse_sensitivity: float = 0.0025
+@export var keyboard_turn_speed: float = 2.2
 @export var minimum_camera_pitch: float = deg_to_rad(-45.0)
 @export var maximum_camera_pitch: float = deg_to_rad(25.0)
 @export var camera_follow_smoothing: float = 10.0
@@ -32,7 +33,9 @@ func _ready() -> void:
 		set_meta("character_id", protagonist_profile.character_id)
 	if not CharacterRoster.switch_denied.is_connected(_on_character_switch_denied):
 		CharacterRoster.switch_denied.connect(_on_character_switch_denied)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# Browsers only hand over the mouse after a click.
+	if not OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -67,7 +70,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	# Holding a mouse button and dragging also works, because some browsers
+	# do not allow a game to capture the mouse.
+	if event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or event.button_mask != 0):
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		spring_arm.rotation.x = clamp(
 			spring_arm.rotation.x - event.relative.y * mouse_sensitivity,
@@ -77,6 +82,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	rotate_y(Input.get_axis("turn_right", "turn_left") * keyboard_turn_speed * delta)
+
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	elif Input.is_action_just_pressed("jump"):

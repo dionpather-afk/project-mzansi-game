@@ -9,7 +9,9 @@ extends CharacterBody3D
 @export var braking_strength: float = 20.0
 @export var rolling_drag: float = 3.5
 @export var steering_rate: float = 1.7
+@export var mouse_sensitivity: float = 0.0025
 
+@onready var spring_arm: SpringArm3D = $SpringArm3D
 @onready var vehicle_camera: Camera3D = $SpringArm3D/Camera3D
 
 var current_speed: float = 0.0
@@ -31,7 +33,7 @@ func _physics_process(delta: float) -> void:
 
 	var throttle := Input.get_action_strength("move_forward")
 	var reverse := Input.get_action_strength("move_backward")
-	var steer := Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
+	var steer := clampf(Input.get_axis("move_left", "move_right") + Input.get_axis("turn_left", "turn_right"), -1.0, 1.0)
 
 	if Input.is_action_pressed("jump"):
 		current_speed = move_toward(current_speed, 0.0, braking_strength * delta)
@@ -45,6 +47,8 @@ func _physics_process(delta: float) -> void:
 	if absf(current_speed) > 0.2:
 		var direction_sign := signf(current_speed)
 		rotate_y(-steer * steering_rate * delta * direction_sign)
+		# Bring the camera back behind the car while it is moving.
+		spring_arm.rotation.y = lerp_angle(spring_arm.rotation.y, 0.0, 1.5 * delta)
 
 	var forward := -global_transform.basis.z
 	velocity.x = forward.x * current_speed
@@ -80,7 +84,13 @@ func _exit_vehicle() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if driver != null and event.is_action_pressed("interact"):
+	if driver == null:
+		return
+	if event is InputEventMouseButton and event.pressed and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or event.button_mask != 0):
+		spring_arm.rotation.y -= event.relative.x * mouse_sensitivity
+	if event.is_action_pressed("interact"):
 		if absf(current_speed) < 1.5:
 			_exit_vehicle()
 		get_viewport().set_input_as_handled()

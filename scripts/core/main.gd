@@ -53,9 +53,9 @@ func _process(delta: float) -> void:
 	var floor_state := "Grounded" if player.is_on_floor() else "Airborne"
 	status_label.text = (
 		"PROJECT MZANSI  |  GREATER DURBAN PROTOTYPE\n"
-		+ ("Click the game to look around with the mouse\n" if OS.has_feature("web") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED else "")
-		+ "WASD Move   Shift Run   Space Jump\n"
-		+ "E Talk / Enter Vehicle   W/S Drive   A/D Steer\n"
+		+ ("Click the game, then move or drag the mouse to look\n" if OS.has_feature("web") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED else "")
+		+ "WASD or Arrows Move   Shift Run   Space Jump\n"
+		+ "E Talk / Enter Vehicle   WASD or Arrows Drive\n"
 		+ "Character: %s\n" % CharacterRoster.get_active_character_data().get("display_title", "Protagonist")
 		+ "%s\n" % WantedSystem.get_hud_text()
 		+ ("G Comply when police are close\n" if WantedSystem.wanted_stars > 0 else "")
