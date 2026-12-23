@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -12,9 +12,37 @@
 [ext_resource type="PackedScene" path="res://scenes/cities/durban/greater_durban_world.tscn" id="10_world"]
 [ext_resource type="Script" path="res://scripts/police/police_response.gd" id="11_police"]
 
+[sub_resource type="ProceduralSkyMaterial" id="Sky_material_durban"]
+sky_top_color = Color(0.22, 0.45, 0.78, 1)
+sky_horizon_color = Color(0.68, 0.78, 0.86, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.70, 0.78, 0.85, 1)
+ground_horizon_color = Color(0.70, 0.78, 0.85, 1)
+sun_angle_max = 18.0
+
+[sub_resource type="Sky" id="Sky_durban"]
+sky_material = SubResource("Sky_material_durban")
+
 [sub_resource type="Environment" id="Environment_main"]
-background_mode = 1
-background_color = Color(0.035, 0.055, 0.08, 1)
+background_mode = 2
+sky = SubResource("Sky_durban")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.85
+ambient_light_energy = 0.9
+reflected_light_source = 2
+tonemap_mode = 2
+tonemap_exposure = 1.05
+tonemap_white = 6.0
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.04
+fog_enabled = true
+fog_light_color = Color(0.70, 0.78, 0.85, 1)
+fog_density = 0.0007
+fog_aerial_perspective = 0.6
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_saturation = 1.08
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -23,9 +51,12 @@ script = ExtResource("1_main")
 environment = SubResource("Environment_main")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-55, -25, 0)
+rotation_degrees = Vector3(-48, -35, 0)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 1.35
 shadow_enabled = true
-light_energy = 1.0
+shadow_blur = 1.5
+directional_shadow_max_distance = 260.0
 
 [node name="DurbanCBDPrototypeBlock" parent="." instance=ExtResource("3_cbd")]
 

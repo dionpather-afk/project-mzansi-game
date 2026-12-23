@@ -7,7 +7,6 @@ extends CharacterBody3D
 @export var sprint_speed: float = 6.5
 @export var jump_velocity: float = 4.5
 @export var acceleration: float = 18.0
-@export var rotation_speed: float = 10.0
 @export var mouse_sensitivity: float = 0.0025
 @export var minimum_camera_pitch: float = deg_to_rad(-45.0)
 @export var maximum_camera_pitch: float = deg_to_rad(25.0)
@@ -94,7 +93,8 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 1.0:
 		direction = direction.normalized()
 
-	# Movement follows the character's current facing direction.
+	# The camera is attached to the character, so the mouse sets the facing
+	# direction and the keys walk forwards, backwards and sideways from it.
 	var world_direction := global_transform.basis * direction
 	world_direction.y = 0.0
 	world_direction = world_direction.normalized()
@@ -103,10 +103,6 @@ func _physics_process(delta: float) -> void:
 	var target_velocity := world_direction * target_speed
 	velocity.x = move_toward(velocity.x, target_velocity.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * delta)
-
-	if world_direction.length_squared() > 0.001:
-		var target_angle := atan2(-world_direction.x, -world_direction.z)
-		rotation.y = lerp_angle(rotation.y, target_angle, rotation_speed * delta)
 
 	move_and_slide()
 

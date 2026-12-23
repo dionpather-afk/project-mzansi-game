@@ -15,3 +15,6 @@ Desktop.ini
 # Temporary files and logs
 *.tmp
 *.log
+
+# Browser demo output
+/build/

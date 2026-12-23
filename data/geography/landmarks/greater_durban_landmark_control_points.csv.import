@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dwwksuwgfdyub"
+
+[deps]
+
+files=["res://data/geography/landmarks/greater_durban_landmark_control_points.region.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.name.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.category.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.priority.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.address.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.verification.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.notes.translation"]
+
+source_file="res://data/geography/landmarks/greater_durban_landmark_control_points.csv"
+dest_files=["res://data/geography/landmarks/greater_durban_landmark_control_points.region.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.name.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.category.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.priority.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.address.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.verification.translation", "res://data/geography/landmarks/greater_durban_landmark_control_points.notes.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

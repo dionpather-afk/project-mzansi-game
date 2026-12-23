@@ -15,6 +15,18 @@ func _ready() -> void:
 	print("Project Mzansi: player, CBD block, vehicle and pedestrian systems loaded.")
 	print("Controls: WASD move, Shift run, Space jump, mouse look, E interact/vehicle.")
 	WantedSystem.wanted_message.connect(show_message)
+	if OS.has_feature("web"):
+		_use_browser_settings()
+
+
+func _use_browser_settings() -> void:
+	# Browsers have less graphics headroom, so use shorter shadows and no glow.
+	var sun: DirectionalLight3D = $DirectionalLight3D
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_max_distance = 70.0
+	var environment: Environment = $WorldEnvironment.environment
+	environment.glow_enabled = false
+	get_viewport().scaling_3d_scale = 0.8
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -41,6 +53,7 @@ func _process(delta: float) -> void:
 	var floor_state := "Grounded" if player.is_on_floor() else "Airborne"
 	status_label.text = (
 		"PROJECT MZANSI  |  GREATER DURBAN PROTOTYPE\n"
+		+ ("Click the game to look around with the mouse\n" if OS.has_feature("web") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED else "")
 		+ "WASD Move   Shift Run   Space Jump\n"
 		+ "E Talk / Enter Vehicle   W/S Drive   A/D Steer\n"
 		+ "Character: %s\n" % CharacterRoster.get_active_character_data().get("display_title", "Protagonist")

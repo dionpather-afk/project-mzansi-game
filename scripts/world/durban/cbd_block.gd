@@ -34,6 +34,8 @@ func _ready() -> void:
 	_build_bus_stop()
 	_build_public_realm_details()
 	_build_street_activity()
+	# Merge before the signals are added: their lamps change colour while playing.
+	StaticSceneryMerger.merge(self)
 	_build_traffic_signals()
 	_update_traffic_signals()
 
@@ -125,10 +127,11 @@ func _build_roads() -> void:
 	_box(self, "MainStreet", Vector3(14.0, 0.12, 130.0), Vector3(0, 0.02, 0), ROAD_DARK, true)
 	_box(self, "CrossStreet", Vector3(110.0, 0.12, 14.0), Vector3(0, 0.025, 0), ROAD_DARK, true)
 
-	# Raised pavements on both sides of the north-south street.
+	# Raised pavements beside both streets, left open where the roads cross.
 	for side in [-1.0, 1.0]:
-		_box(self, "Pavement_Main_%s" % side, Vector3(5.0, 0.3, 130.0), Vector3(side * 9.5, 0.15, 0), PAVEMENT, true)
-		_box(self, "Pavement_Cross_%s" % side, Vector3(110.0, 0.3, 5.0), Vector3(0, 0.15, side * 9.5), PAVEMENT, true)
+		for end in [-1.0, 1.0]:
+			_box(self, "Pavement_Main_%s_%s" % [side, end], Vector3(5.0, 0.3, 58.0), Vector3(side * 9.5, 0.15, end * 36.0), PAVEMENT, true)
+			_box(self, "Pavement_Cross_%s_%s" % [side, end], Vector3(43.0, 0.3, 5.0), Vector3(end * 33.5, 0.15, side * 9.5), PAVEMENT, true)
 
 	# Painted centre dashes, deliberately simple and readable.
 	for dash_index in range(18):
@@ -206,7 +209,11 @@ func _build_buildings() -> void:
 		var dimensions: Vector3 = item[1]
 		var colour_index: int = item[2]
 		_box(self, "Building_%02d" % index, dimensions, centre + Vector3(0, dimensions.y * 0.5, 0), BUILDING_COLOURS[colour_index], true)
-		_add_front_windows(index, centre, dimensions)
+		# Sprint 46: window grids now come from the facade material on every side,
+		# replacing the three floating front windows per floor.
+		var building_mesh := get_node("Building_%02d" % index) as MeshInstance3D
+		building_mesh.material_override = DurbanMaterials.facade(BUILDING_COLOURS[colour_index], index % 3)
+		_box(self, "RoofCap_%02d" % index, Vector3(dimensions.x + 0.3, 0.3, dimensions.z + 0.3), centre + Vector3(0, dimensions.y + 0.15, 0), CONCRETE, false)
 		_add_shopfront(index, centre, dimensions)
 		_add_upper_facade(index, centre, dimensions)
 
@@ -235,15 +242,7 @@ func _add_shopfront(building_index: int, centre: Vector3, dimensions: Vector3) -
 	_box(self, "ShopAwning_%02d" % building_index, Vector3(1.15, 0.14, dimensions.z * 0.86), Vector3(face_x + road_facing * 0.48, 2.72, centre.z), fascia_colour, false)
 
 	var shop_names := ["CORNER MART", "CITY CAFE", "REPAIRS", "TAKEAWAY", "FASHION", "PHONE SHOP", "GROCER", "SERVICES"]
-	var sign_text := Label3D.new()
-	sign_text.name = "ShopSign_%02d" % building_index
-	sign_text.text = shop_names[building_index % shop_names.size()]
-	sign_text.font_size = 42
-	sign_text.pixel_size = 0.01
-	sign_text.outline_size = 5
-	sign_text.position = Vector3(face_x + road_facing * 0.205, 3.12, centre.z)
-	sign_text.rotation.y = -road_facing * PI * 0.5
-	add_child(sign_text)
+	_add_board_text(self, "ShopSign_%02d" % building_index, shop_names[building_index % shop_names.size()], Vector3(face_x + road_facing * 0.08, 3.12, centre.z), Vector3(road_facing, 0, 0), 0.125, 42, 0.01, 5)
 
 
 func _add_front_windows(building_index: int, centre: Vector3, dimensions: Vector3) -> void:
@@ -321,15 +320,7 @@ func _build_street_signs() -> void:
 
 func _add_street_name_blade(parent: Node3D, wording: String, local_position: Vector3) -> void:
 	_box(parent, "StreetNameBlade", Vector3(2.8, 0.48, 0.12), local_position, Color(0.035, 0.22, 0.34), false)
-	var lettering := Label3D.new()
-	lettering.name = "StreetNameText"
-	lettering.text = wording
-	lettering.font_size = 48
-	lettering.pixel_size = 0.01
-	lettering.outline_size = 5
-	lettering.modulate = Color(1, 1, 1)
-	lettering.position = local_position + Vector3(0, 0, -0.075)
-	parent.add_child(lettering)
+	_add_board_text(parent, "StreetNameText", wording, local_position, Vector3(0, 0, -1), 0.075, 48, 0.01, 5)
 
 
 func _build_bus_stop() -> void:
@@ -347,14 +338,7 @@ func _build_bus_stop() -> void:
 	_box(shelter, "BenchSupport", Vector3(2.45, 0.55, 0.12), Vector3(0, 0.32, 0.35), frame_colour, false)
 	_box(shelter, "BusStopPost", Vector3(0.12, 2.8, 0.12), Vector3(2.25, 1.4, -0.7), frame_colour, false)
 	_box(shelter, "BusStopPanel", Vector3(0.8, 0.75, 0.12), Vector3(2.25, 2.35, -0.7), Color(0.035, 0.22, 0.34), false)
-	var stop_text := Label3D.new()
-	stop_text.name = "BusStopText"
-	stop_text.text = "BUS STOP"
-	stop_text.font_size = 42
-	stop_text.pixel_size = 0.01
-	stop_text.outline_size = 4
-	stop_text.position = Vector3(2.25, 2.35, -0.78)
-	shelter.add_child(stop_text)
+	_add_board_text(shelter, "BusStopText", "BUS STOP", Vector3(2.25, 2.35, -0.7), Vector3(0, 0, -1), 0.075, 42, 0.01, 4)
 
 
 func _build_public_realm_details() -> void:
@@ -429,14 +413,7 @@ func _add_vendor_stall(centre: Vector3, stall_label: String) -> void:
 		_box(stall, "CanopySupport_%s" % leg_x, Vector3(0.10, 2.25, 0.10), Vector3(leg_x, 1.55, -0.42), frame, false)
 	_box(stall, "Canopy", Vector3(2.9, 0.16, 1.65), Vector3(0, 2.72, 0), Color(0.68, 0.30, 0.16), false)
 	_box(stall, "FrontApron", Vector3(2.5, 0.38, 0.08), Vector3(0, 0.68, -0.59), Color(0.20, 0.32, 0.25), false)
-	var sign := Label3D.new()
-	sign.name = "VendorLabel"
-	sign.text = stall_label
-	sign.font_size = 34
-	sign.pixel_size = 0.012
-	sign.outline_size = 4
-	sign.position = Vector3(0, 1.32, -0.64)
-	stall.add_child(sign)
+	_add_board_text(stall, "VendorLabel", stall_label, Vector3(0, 1.32, -0.62), Vector3(0, 0, -1), 0.03, 34, 0.012, 4)
 	# Simple colourful produce/stock shapes: decorative only, not interactive.
 	for stock_index in range(5):
 		var stock_x := -0.85 + float(stock_index) * 0.42
@@ -450,15 +427,7 @@ func _add_a_frame_board(centre: Vector3, wording: String) -> void:
 	add_child(board)
 	_box(board, "BoardFace", Vector3(0.10, 1.05, 0.72), Vector3(0, 0.78, 0), Color(0.16, 0.25, 0.23), false)
 	_box(board, "BoardFoot", Vector3(0.55, 0.10, 0.9), Vector3(0, 0.12, 0), Color(0.13, 0.14, 0.13), false)
-	var lettering := Label3D.new()
-	lettering.name = "BoardText"
-	lettering.text = wording
-	lettering.font_size = 25
-	lettering.pixel_size = 0.009
-	lettering.outline_size = 4
-	lettering.position = Vector3(0.065, 0.83, 0)
-	lettering.rotation.y = PI * 0.5
-	board.add_child(lettering)
+	_add_board_text(board, "BoardText", wording, Vector3(0, 0.83, 0), Vector3(1, 0, 0), 0.065, 25, 0.009, 4)
 
 
 func _add_display_crates(centre: Vector3) -> void:
@@ -522,10 +491,7 @@ func _box(parent: Node3D, node_name: String, dimensions: Vector3, centre: Vector
 	var mesh := BoxMesh.new()
 	mesh.size = dimensions
 	mesh_instance.mesh = mesh
-	var material := StandardMaterial3D.new()
-	material.albedo_color = colour
-	material.roughness = 0.92
-	mesh_instance.material_override = material
+	mesh_instance.material_override = _material_for(colour)
 
 	if solid:
 		var body := StaticBody3D.new()
@@ -541,3 +507,37 @@ func _box(parent: Node3D, node_name: String, dimensions: Vector3, centre: Vector
 	else:
 		mesh_instance.position = centre
 	parent.add_child(mesh_instance)
+
+
+## Sprint 46: realistic surfaces. Known palette colours map to shared textured
+## materials; anything else becomes a plain painted finish.
+func _material_for(colour: Color) -> Material:
+	if colour == ROAD_DARK:
+		return DurbanMaterials.asphalt()
+	if colour == PAVEMENT:
+		return DurbanMaterials.pavement()
+	if colour == CONCRETE:
+		return DurbanMaterials.concrete()
+	if colour == WINDOW or (colour.a < 1.0 and colour.b > colour.r):
+		return DurbanMaterials.glass()
+	if BUILDING_COLOURS.has(colour):
+		return DurbanMaterials.plaster(colour)
+	return DurbanMaterials.paint(colour, 0.75)
+
+
+## Sign lettering readable from both sides. Label3D text is drawn mirrored when
+## seen from behind, so each face of a board gets its own one-sided label.
+## `normal` is the board's horizontal facing direction in the parent's space.
+func _add_board_text(parent: Node3D, node_name: String, wording: String, board_centre: Vector3, normal: Vector3, offset: float, font_size: int, pixel_size: float, outline: int) -> void:
+	for face in [1.0, -1.0]:
+		var direction: Vector3 = normal * face
+		var label := Label3D.new()
+		label.name = node_name + ("_Front" if face > 0.0 else "_Back")
+		label.text = wording
+		label.font_size = font_size
+		label.pixel_size = pixel_size
+		label.outline_size = outline
+		label.double_sided = false
+		label.position = board_centre + direction * offset
+		label.rotation.y = atan2(direction.x, direction.z)
+		parent.add_child(label)
