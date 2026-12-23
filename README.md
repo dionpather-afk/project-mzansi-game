@@ -10,7 +10,6 @@ All four regions are part of the agreed first world. They will be developed in s
 
 The game takes inspiration from the broad freedom and systemic gameplay of the open-world genre. The target is **familiar breadth of gameplay, slimline depth and scale**. All characters, stories, missions, dialogue, art, audio, interfaces and designs must be original or properly licensed.
 
-
 ## Long-term protagonist design
 
 The planned main cast has three regionally rooted protagonists: a black South African Zulu man from Durban, a Coloured South African man from Cape Town, and a white South African man from Gauteng. Character switching, story restrictions, independent character routines and a layered wanted/police-response system are recorded as later requirements.
@@ -29,11 +28,19 @@ The first vertical slice is intended to contain:
 
 The current CBD block and connected district layout are prototypes with placeholder dimensions and positions, not a geographically verified Durban map. All four Greater Durban regions are represented in the framework, but accurate roads, landmarks, terrain and regional detail remain to be built.
 
+## Running the prototype
+
+1. Install [Godot 4.7](https://godotengine.org/download) or later (standard version).
+2. Download or clone this repository.
+3. In Godot, choose **Import**, select `project.godot`, then press **F5** to run.
+
+See the [player quick-start guide](docs/PLAYER_QUICK_START.md) for controls.
+
 ## Technology direction
 
 - **Engine:** Godot 4.
 - **3D creation:** Blender.
-- **Version control:** Git and private GitHub repository.
+- **Version control:** Git and GitHub.
 - **Code editor:** Visual Studio Code.
 - **2D art:** GIMP / Krita.
 - **Audio editing:** Audacity.
@@ -101,8 +108,12 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Sprint 1–11 prototype scaffolds, Sprint 13 connected Greater Durban framework, Sprint 14 GIS pipeline documentation, Sprint 15 landmark silhouettes, Sprint 16 living-world prototype, Sprint 17 Durban protagonist framework and Sprint 18 police/wanted logic and Sprint 19 visible police-response, Sprint 20 police-reaction and Sprint 21 provisional road-navigation Sprint 22 GIS extraction-pipeline and Sprint 23 road-graph conversion and Sprint 24 GIS QA and Sprint 25 GIS runtime-loader and Sprint 26 road-connectivity QA and Sprint 27 extraction-audit and Sprint 28 landmark-control-point and Sprint 29 terrain-pipeline and Sprint 30 water/coast prototypes and Sprint 31 river-crossing/bridge-screening foundation and Sprint 32 crossing-verification and Sprint 33 crossing game-geometry preparation and Sprint 34 procedural bridge blockout and Sprint 35 bridge road-approach and Sprint 36 bridge-terrain alignment QA, Sprint 37 road/bridge integration QA, Sprint 38 explicit connection registry and Sprint 39 route-planning and Sprint 40 police vehicle route-following and Sprint 41 minibus taxi route-service and Sprint 42 ambient road-traffic and Sprint 43 traffic-behaviour prototypes committed. Sprint 12 remains reserved for full integration, testing and fixes.  
-**Repository:** Private.  
-**Release:** Not exported or published. Product Owner approval is required before distribution.
+**Phase:** Prototype. Work for Sprints 1–11 and 13–45 is committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Release:** No playable build has been released yet.
 
 All features remain unverified until tested in Godot on the target Dell.
+
+
+## Licence
+
+The code is open source under the [MIT License](LICENSE). The Project Mzansi name, story, characters, dialogue and design documents are not covered by it and remain reserved. See [what the licence covers](LICENSE-CONTENT.md).

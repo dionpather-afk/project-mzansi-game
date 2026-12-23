@@ -12,7 +12,7 @@ The [Master Game Features Register](MASTER_GAME_FEATURES_REGISTER.md) remains th
 
 ## Sprint 0 – Foundation
 
-- [x] Establish private GitHub repository and working rules.
+- [x] Establish GitHub repository and working rules.
 - [x] Record target PC specifications and free-tool direction.
 - [x] Establish the project overview, architecture and feature register.
 - [x] Confirm Greater Durban as the first world: CBD/beachfront, Cato Manor, KwaMashu and Umlazi.

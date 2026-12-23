@@ -26,4 +26,4 @@ This is a simple proximity check for the prototype. It is not physical collision
 
 ## Test status
 
-The code and documentation are committed to the private GitHub repository. They have not been parsed or run in Godot. Runtime behaviour and performance remain unverified.
+The code and documentation are committed to the GitHub repository. They have not been parsed or run in Godot. Runtime behaviour and performance remain unverified.

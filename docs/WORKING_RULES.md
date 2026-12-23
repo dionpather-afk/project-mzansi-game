@@ -19,7 +19,7 @@
 
 ## 3. Repository safety
 
-- Keep the repository private while original project material is being developed.
+- Treat everything committed here as public. Keep unreleased or sensitive material out of the repository.
 - Never commit passwords, access tokens, private keys, personal identity documents or other secrets.
 - Do not modify unrelated repositories.
 - Use clear commit messages.

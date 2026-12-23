@@ -3,7 +3,6 @@
 **Document version:** 1.1  
 **Status:** Approved long-term design requirement; initial roster/switching-gate prototype committed in Sprint 17 and six-level wanted/evidence framework committed in Sprint 18  
 **Priority:** Core game design  
-**Benchmark research checked:** 5 December 2026  
 **Implementation:** Not part of Sprint 0 or the first vertical slice
 
 ## 1. Purpose

@@ -44,4 +44,4 @@ Make the ambient road traffic feel less like isolated moving props by introducin
 
 ## Test status
 
-The code and documentation are committed to the private GitHub repository. They have not been parsed or run in Godot, and no gameplay, collision or performance tests have been completed. Sprint 12 remains the planned full integration and testing stage.
+The code and documentation are committed to the GitHub repository. They have not been parsed or run in Godot, and no gameplay, collision or performance tests have been completed. Sprint 12 remains the planned full integration and testing stage.

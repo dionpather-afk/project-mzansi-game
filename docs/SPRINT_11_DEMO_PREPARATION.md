@@ -28,7 +28,7 @@ The intended first demo includes:
 
 - Do not publish or distribute a build without Product Owner approval.
 - Do not include unlicensed third-party models, images, music, fonts or code.
-- Confirm the repository remains private.
+- Confirm only approved material is published.
 - Confirm no credentials, tokens or private data are included.
 - Record the exact Godot version and export template version used.
 - A successful export is not proof of a stable or playable game.
