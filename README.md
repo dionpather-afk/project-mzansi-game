@@ -6,7 +6,7 @@ An original South African open-world, single-player adventure game.
 
 ![The Durban beachfront in Project Mzansi, with palm trees, beach umbrellas and the city skyline](docs/screenshots/beachfront.jpg)
 
-This is an early prototype. You need a computer with a keyboard and mouse. The first load is about 42 MB, and there is no sound yet.
+This is an early prototype. You need a computer with a keyboard and mouse. The first load is about 12 MB, and there is no sound yet.
 
 | Key | Action |
 |---|---|
