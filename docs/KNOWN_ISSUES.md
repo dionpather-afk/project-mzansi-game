@@ -4,8 +4,8 @@ This file keeps unfinished and untested work visible. Do not remove an item unti
 
 ## Critical – local project validation
 
-- The project has not yet been opened and run in Godot on the target Dell.
-- All scripts, scenes, input actions and resource references remain unverified in the actual engine.
+- The project loads and runs in Godot 4.7.2 on the target Dell. The first delivery, saving, loading, walking and driving passed an automated check, but a full hands-on play-test is still needed.
+- The browser demo ran at about 30 frames per second at 1280 x 720 on the target Dell. It has no sound and no touch controls.
 - No Windows export has been created.
 - Sprint 19–21 police response has not been tested in Godot; officer and vehicle movement, obstacle avoidance, line of sight, compliance, arrest, search reacquisition, route following and cleanup are unverified.
 - Sprint 21's Greater Durban road graph is a hand-authored provisional game-space network. It is not based on exported municipal road geometry and must not be treated as an accurate Durban map.

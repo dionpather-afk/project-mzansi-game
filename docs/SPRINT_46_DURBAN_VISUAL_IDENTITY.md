@@ -1,6 +1,6 @@
 # Sprint 46 – Durban Visual Identity
 
-**Status:** Built and tested; awaiting Product Owner review
+**Status:** Approved and included in the browser demo
 **Budget:** R0. No paid tools, downloads or third-party assets.
 
 ## Goal

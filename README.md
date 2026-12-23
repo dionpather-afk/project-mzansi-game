@@ -2,6 +2,25 @@
 
 An original South African open-world, single-player adventure game.
 
+## [▶ Play the demo in your browser](https://dionpather-afk.github.io/project-mzansi-game/)
+
+![The Durban beachfront in Project Mzansi, with palm trees, beach umbrellas and the city skyline](docs/screenshots/beachfront.jpg)
+
+This is an early prototype. You need a computer with a keyboard and mouse. The first load is about 42 MB, and there is no sound yet.
+
+| Key | Action |
+|---|---|
+| Click the game, then move the mouse | Look around |
+| W A S D | Walk or drive |
+| Shift / Space | Run / jump, or brake while driving |
+| E | Talk, collect or deliver the parcel, get in or out of the car |
+| 1 or 2 | Make the opening choice |
+| Esc | Release the mouse or pause |
+
+| City centre | Stadium |
+|---|---|
+| ![A street in the city centre](docs/screenshots/cbd.jpg) | ![The stadium and its arch](docs/screenshots/stadium.jpg) |
+
 ## Vision
 
 Project Mzansi aims to create a memorable open-world experience rooted in South African places, culture, everyday life and original storytelling. The first world is a connected, fictionalised **Greater Durban**, including Durban CBD and beachfront, Cato Manor / Umkhumbane, KwaMashu and Umlazi.
@@ -108,12 +127,14 @@ Prefer free tools. No paid services, subscriptions or asset purchases without ex
 
 ## Current status
 
-**Phase:** Prototype. Work for Sprints 1–11 and 13–45 is committed. Sprint 12 remains reserved for full integration, testing and fixes.  
-**Release:** No playable build has been released yet.
+**Phase:** Prototype. Work for Sprints 1–11 and 13–46 is committed. Sprint 12 remains reserved for full integration, testing and fixes.  
+**Release:** An early [browser demo](https://dionpather-afk.github.io/project-mzansi-game/) is available. There is no downloadable build yet.
 
-All features remain unverified until tested in Godot on the target Dell.
+The demo loads and its first delivery, saving and driving have been tested automatically in Godot 4.7.2. Most other features still need play-testing.
 
 
 ## Licence
 
 The code is open source under the [MIT License](LICENSE). The Project Mzansi name, story, characters, dialogue and design documents are not covered by it and remain reserved. See [what the licence covers](LICENSE-CONTENT.md).
+
+The browser demo includes [Godot Engine](https://dionpather-afk.github.io/project-mzansi-game/GODOT_LICENSES.txt), used under its own MIT licence.
